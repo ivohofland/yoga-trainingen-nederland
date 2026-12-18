@@ -23,7 +23,7 @@ registrations:
     verified_in_register: unknown
     source: site-2026-06
 depth: listed
-last_verified: "2026-07-12"
+last_verified: "2026-12-18"
 sources:
   - id: site-2026-06
     type: website
@@ -75,6 +75,32 @@ sources:
     public_archive:
       kind: archived
       url: https://web.archive.org/web/20260712131118/https://www.blikopener.info/yoga-opleidingen/hatha-raja-yoga-opleiding/
+  - id: site-2026-12
+    type: website
+    url: https://www.blikopener.info/
+    public_archive:
+      kind: archived
+      url: https://web.archive.org/web/20261218210649/https://www.blikopener.info/
+    captured: "2026-12-18"
+    local_snapshot: data/archives/de-blikopener/site-2026-12-2026-12-18.pdf
+    note: >
+      Homepage, hercapture. Noemt de start van 31 aug 2026 NIET meer en nog geen
+      datum voor een eerstejaarsgroep in 2027; alleen bijscholingen (jan-mrt
+      2027) staan onder "Binnenkort".
+  - id: uren-2026-12
+    type: website
+    url: https://www.blikopener.info/yoga-opleidingen/yoga-opleidingen-372-u-500u/
+    public_archive:
+      kind: not_yet
+    captured: "2026-12-18"
+    local_snapshot: data/archives/de-blikopener/uren-2026-12-2026-12-18.pdf
+    note: >
+      De pagina "Uren opleiding" waar de opleidingspagina naar verwijst.
+      Letterlijk, over het 500 u-traject: "De uren bestaan uit: opleidingsdagen
+      plus intervisie (280 u), Yogaweekenden (80 u), stages/oefenlessen (10 u),
+      extra yogatrainingen (100 u), bijscholingen (30 u). In overleg kan een
+      andere verdeling van de uren worden gemaakt (m.u.v. de opleidingsdagen en
+      de Yogaweekenden)." Voor het 372 u-traject staat er geen uitsplitsing.
 
 # TWEE OPLEIDINGEN, GEEN ÉÉN. De opleidingspagina (opleiding-2026-07) beschrijft twee
 # trajecten met een eigen omvang, een eigen duur en een eigen afsluiting: "De
@@ -153,23 +179,22 @@ programs:
         `exempt_crkbo`, die op geen bron rustte."
       source: tarieven-2026-07
     hours_claimed:
-      # "De Hatha-Raja Yoga opleiding bestaat uit 500 u (zie ook: Uren opleiding),
-      # verspreid over vier jaar." (opleiding-2026-07)
       total: 500
       contact: null
       self_study: null
       supervised_teaching_practice: null
-      # `unknown`, NIET `not_published`: de opleidingspagina linkt naar een pagina
-      # "Uren opleiding" die wij nog niet hebben vastgelegd. Zeggen dat zij geen
-      # urenuitsplitsing publiceren zou een bevinding zijn over een met naam genoemd
-      # bedrijf die het bewijs juist tegenspreekt. Dit is een gat bij ONS.
-      breakdown_published: unknown
-      contact_published: unknown
-      source: opleiding-2026-07
-      note: "500 u over vier jaar (opleidingspagina). De pagina verwijst voor de
-        uitsplitsing naar een aparte pagina 'Uren opleiding'; die is nog niet
-        vastgelegd, dus over de contact-/zelfstudie-uren doen wij geen
-        uitspraak."
+      breakdown_published: yes
+      contact_published: not_published
+      source: uren-2026-12
+      note: >
+        500 u over vier jaar, uitgesplitst naar ACTIVITEIT: opleidingsdagen plus
+        intervisie 280 u, yogaweekenden 80 u, stages/oefenlessen 10 u, extra
+        yogatrainingen 100 u, bijscholingen 30 u; de student houdt de uren zelf
+        bij. Een contacturental noemt de school niet, en wij tellen er geen op
+        uit deze posten: intervisie, stages en extra trainingen zijn niet als
+        contacturen aangeduid. De 10 u "stages/oefenlessen" staat niet onder
+        begeleide lespraktijk, omdat de pagina niet zegt of er begeleiding bij
+        is.
     assessment_described:
       exists: "yes"
       final: "yes"
@@ -193,7 +218,12 @@ programs:
         start: "2026-08"
         status: announced
         source: site-2026-06
-        note: "1e jaar start 31 aug 2026; proeflessen mei/juni, open dag 23 aug"
+        note: >
+          1e jaar start 31 aug 2026; proeflessen mei/juni, open dag 23 aug.
+          Stand 2026-12-18: de school noemt deze start niet meer en publiceert
+          nog geen datum voor 2027 (de opleidingspagina zegt alleen "eind
+          augustus of begin september"). Niet als gedraaid vastgelegd: wij
+          vonden geen pagina die zegt dat deze editie heeft plaatsgevonden (§8).
 
   # ---- 3-jarig, 372 u ----
   - id: hatha-raja-opleiding-3-jarig
@@ -254,18 +284,17 @@ programs:
         `unknown` (spec §4.11)."
       source: tarieven-2026-07
     hours_claimed:
-      # "Het is ook mogelijk om de 3-jarige opleiding te volgen van 372 u."
-      # (opleiding-2026-07)
       total: 372
       contact: null
       self_study: null
       supervised_teaching_practice: null
-      breakdown_published: unknown
-      contact_published: unknown
-      source: opleiding-2026-07
-      note: "372 u over drie jaar (opleidingspagina). Voor de uitsplitsing verwijst de
-        pagina naar een aparte pagina 'Uren opleiding'; die is nog niet
-        vastgelegd."
+      breakdown_published: not_published
+      contact_published: not_published
+      source: uren-2026-12
+      note: >
+        372 u over drie jaar. De pagina "Uren opleiding" splitst alleen het 500
+        u-traject uit; voor de 372 u staat er geen verdeling en geen
+        contacturental.
     assessment_described:
       exists: "yes"
       final: "yes"
@@ -288,7 +317,12 @@ programs:
         start: "2026-08"
         status: announced
         source: site-2026-06
-        note: "gedeelde start van het 1e jaar: 31 aug 2026"
+        note: >
+          gedeelde start van het 1e jaar: 31 aug 2026. Stand 2026-12-18: de
+          school noemt deze start niet meer en publiceert nog geen datum voor
+          2027 (de opleidingspagina zegt alleen "eind augustus of begin
+          september"). Niet als gedraaid vastgelegd: wij vonden geen pagina die
+          zegt dat deze editie heeft plaatsgevonden (§8).
 
 people:
   - id: hans-t-hart
