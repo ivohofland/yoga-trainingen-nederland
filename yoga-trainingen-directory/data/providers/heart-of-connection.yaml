@@ -49,7 +49,7 @@ founded_year:
   note: "The Heart of Connection bestaat blijkens Selma's YA-profiel sinds feb
     2023; de YA-RYS dateert van jan 2025."
 depth: listed
-last_verified: "2026-06-28"
+last_verified: "2026-12-18"
 sources:
   - id: ya-register-2026-06
     type: register
@@ -132,6 +132,28 @@ sources:
       Gefilterde (lege) snapshots zijn het bewijs; Wayback overgeslagen voor
       crkbo.nl/Register/*.
     local_snapshot: data/archives/heart-of-connection/crkbo-register-2026-06-2026-06-28.pdf
+  - id: site-hatha-2026-12
+    type: website
+    url: https://theheartofconnection.com/hatha-yoga-teacher-training/
+    public_archive:
+      kind: not_yet
+    captured: "2026-12-18"
+    local_snapshot: data/archives/heart-of-connection/site-hatha-2026-12-2026-12-18.pdf
+    note: >
+      200u Hatha, editie 2027-2028: 1-3 okt, 22-28 nov, 10-12 dec 2027 en 17-23
+      jan 2028 (Hof van Kairos). Prijzen ongewijzigd (early bird €3500 nu zonder
+      einddatum, regulier €3895, 3 × €1350). Geen btw-vermelding. De data van
+      2026-2027 staan er niet meer.
+  - id: site-yin-2026-12
+    type: website
+    url: https://theheartofconnection.com/yin-teacher-training/
+    public_archive:
+      kind: not_yet
+    captured: "2026-12-18"
+    local_snapshot: data/archives/heart-of-connection/site-yin-2026-12-2026-12-18.pdf
+    note: >
+      75u Yin: twee edities in 2027 (15-21 maart en 8-14 november). Prijs: "Tot
+      1 januari € 1.800,-" en "Regulier €1.950,-". Geen btw-vermelding.
 
 programs:
   - id: 200-hatha
@@ -166,17 +188,20 @@ programs:
     price:
       amount_eur: 3895
       variants:
-        - { label: "early bird (aanmelden vóór 1 aug 2026)", amount_eur: 3500 }
-        - { label: "regulier", amount_eur: 3895 }
-        - { label: "in 3 termijnen (3×€1350)", amount_eur: 4050 }
+        - label: "early bird"
+          amount_eur: 3500
+        - label: "regulier"
+          amount_eur: 3895
+        - label: "in 3 termijnen (3×€1350)"
+          amount_eur: 4050
       vat: unknown
       published: yes
       includes: "verblijf op Hof van Kairos (alle blokken), maaltijden, manual,
         trainingsmateriaal en certificaat"
       note: >
-        Regulier €3895; early bird €3500 (vóór 1 aug 2026); in 3 termijnen
-        €4050. Geen btw-vermelding → vat unknown (§4.11).
-      source: site-hatha-2026-06
+        Regulier €3895; early bird €3500 (zonder einddatum op de pagina); in 3
+        termijnen €4050. Geen btw-vermelding → vat unknown (§4.11).
+      source: site-hatha-2026-12
     hours_claimed:
       total: 200
       contact: null
@@ -209,8 +234,22 @@ programs:
         source: site-hatha-2026-06
         language: nl
         lead_teachers: [ selma-van-der-graaf ]
-        note: "4 blokken: 16-18 okt, 16-22 nov, 11-13 dec 2026, 11-17 jan 2027 (Hof van
-          Kairos). Early bird vóór 1 aug 2026."
+        note: >
+          4 blokken: 16-18 okt, 16-22 nov, 11-13 dec 2026, 11-17 jan 2027 (Hof
+          van Kairos). Early bird vóór 1 aug 2026. Stand 2026-12-18: de pagina
+          toont alleen nog de editie 2027-2028. Niet als gedraaid vastgelegd:
+          wij vonden geen pagina die zegt dat deze editie heeft plaatsgevonden
+          (§8).
+      - id: hatha-2027-10
+        start: "2027-10"
+        end: "2028-01"
+        status: announced
+        source: site-hatha-2026-12
+        language: nl
+        lead_teachers:
+          - selma-van-der-graaf
+        note: "4 blokken: 1-3 okt, 22-28 nov, 10-12 dec 2027, 17-23 jan 2028 (Hof van
+          Kairos)."
     teachers:
       - person_id: selma-van-der-graaf
         role: "hoofddocent / oprichter"
@@ -239,12 +278,20 @@ programs:
       je al eens Yin hebt beoefend. Voor docenten die zich willen verdiepen én
       voor wie Yin beter wil begrijpen en doorgeven."
     price:
-      amount_eur: 1800
+      amount_eur: 1950
+      variants:
+        - label: "tot 1 januari"
+          amount_eur: 1800
+        - label: "regulier"
+          amount_eur: 1950
       vat: unknown
       published: yes
       includes: "verblijf, maaltijden, manual, trainingsmateriaal en certificaat"
-      note: "€1800; geen btw-vermelding → vat unknown (§4.11)."
-      source: site-yin-2026-06
+      note: >
+        PRIJS BEWOGEN: voor de editie van november 2026 stond er één prijs,
+        €1800 (site-yin-2026-06); voor 2027 geldt die nog tot 1 januari, daarna
+        €1950. Geen btw-vermelding → vat unknown (§4.11).
+      source: site-yin-2026-12
     hours_claimed:
       total: 75
       contact: null
@@ -267,7 +314,32 @@ programs:
         source: site-yin-2026-06
         language: nl
         lead_teachers: [ selma-van-der-graaf ]
-        note: "2-8 november (residentiële week, Hof van Kairos)."
+        note: >
+          2-8 november 2026 (residentiële week, Hof van Kairos). Niet als
+          gedraaid vastgelegd: wij vonden geen pagina die zegt dat deze editie
+          heeft plaatsgevonden (§8).
+        price_at_time:
+          amount_eur: 1800
+          vat: unknown
+        end: "2026-11"
+      - id: yin-2027-03
+        start: "2027-03"
+        end: "2027-03"
+        status: announced
+        source: site-yin-2026-12
+        language: nl
+        lead_teachers:
+          - selma-van-der-graaf
+        note: "Lente-editie: 15-21 maart 2027."
+      - id: yin-2027-11
+        start: "2027-11"
+        end: "2027-11"
+        status: announced
+        source: site-yin-2026-12
+        language: nl
+        lead_teachers:
+          - selma-van-der-graaf
+        note: "Herfsteditie: 8-14 november 2027."
     teachers:
       - person_id: selma-van-der-graaf
         role: "hoofddocent / oprichter"
