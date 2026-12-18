@@ -263,28 +263,28 @@ test("every provider id matches its filename slug", () => {
 test("DERIVED: €/contactuur is the whole-course price over the published CONTACT hours", () => {
   // The golden case, by name and by hand. De Yogaschool (Enschede) publishes NEITHER of
   // the two numbers this line divides — and publishes both of their parts:
-  //   price  "per 1 januari 2026: €1530,00 per jaar" × "drie jaar"  → € 4.590 is OURS (v0.8)
+  //   price  "€ 1.590,00 per jaar (per 1 september 2026)" × "drie jaar"  → € 4.770 is OURS (v0.8)
   //   hours  "360 uren" + "minimale zelfstudie van 240 uur"         → 600 u   is OURS (v0.6)
-  // € 4.590 / 360 contacturen = € 12,75. The numerator is `totalPrice`, the denominator
+  // € 4.770 / 360 contacturen = € 13,25. The numerator is `totalPrice`, the denominator
   // is `contact` — never an hours total, derived or stored, as asserted below.
   const provider = providerOf("de-yogaschool-enschede");
   const prog = programOf("de-yogaschool-enschede", "docentenopleiding-raja");
   // guards: if the record changes, this test must not quietly pass on other numbers
-  assert.equal(prog.price.amount_eur, 1530, "the record stores the JAARPRIJS they print");
+  assert.equal(prog.price.amount_eur, 1590, "the record stores the JAARPRIJS they print");
   assert.equal(prog.price.period, "per_year");
   assert.equal(prog.price.periods, 3);
   assert.equal(prog.hours_claimed.contact, 360);
   assert.equal(prog.hours_claimed.self_study, 240);
 
   const pph = pricePerContactHour(provider, prog);
-  assert.equal(pph.value, 12.75,
-    "€4.590 over 360 contacturen is €12,75 — any other figure is a number we invented about a named business");
+  assert.equal(pph.value, 13.25,
+    "€4.770 over 360 contacturen is €13,25 — any other figure is a number we invented about a named business");
 
   // The three mutations this pins, spelled out:
-  assert.notEqual(pph.value, Math.round(12.75 * 1.21 * 100) / 100, "the price is not marked up with VAT here");
-  assert.notEqual(pph.value, Math.round((4590 / 600) * 100) / 100,
+  assert.notEqual(pph.value, Math.round(13.25 * 1.21 * 100) / 100, "the price is not marked up with VAT here");
+  assert.notEqual(pph.value, Math.round((4770 / 600) * 100) / 100,
     "self-study hours are not contact hours — dividing by the total flatters every provider that pads it");
-  assert.notEqual(pph.value, Math.round((1530 / 360) * 100) / 100,
+  assert.notEqual(pph.value, Math.round((1590 / 360) * 100) / 100,
     "dividing the YEARLY fee by the hours of a three-year training understates the rate threefold (v0.5)");
 });
 
@@ -339,12 +339,12 @@ test("DERIVED: every computable €/contactuur equals the WHOLE-COURSE price ÷ 
 test("TOTAL: a whole-course price IS the provider's own figure — derived: false", () => {
   // The common case, and the schema's default. `derived: false` is the licence to print
   // the number in the provider's own ink — and printing THEIR figure as OURS is the same
-  // falsehood pointing the other way, no smaller. Wahé publishes € 2.495 for its 200-hour
+  // falsehood pointing the other way, no smaller. Wahé publishes € 2.750 for its 200-hour
   // opleiding, in as many words, on the page we cite.
   const provider = providerOf("wahe");
   const prog = programOf("wahe", "200-vinyasa-ayurveda");
   assert.equal(prog.price.period, "total", "guard: the default period is a whole-course total");
-  assert.deepEqual(totalPrice(provider, prog), { kind: "published", value: 2495 },
+  assert.deepEqual(totalPrice(provider, prog), { kind: "published", value: 2750 },
     "Wahé PUBLISHES this figure — a `kind: \"computed\"` here would tell every surface and every " +
     "API consumer that we made up a price the school states itself");
   // AND IT CARRIES NO `working`. The key set IS the claim: a working exists only on a figure
@@ -620,11 +620,11 @@ test("HOURS: what consumes an hours total consumes the DERIVED one — contactRa
     "the ratio arrived with no working: a number of ours the reader cannot check");
 
   // And €/contactuur is UNAFFECTED, because it divides by `contact` and never by a total.
-  // Pinned rather than assumed: routing it through totalHours would quietly turn €12,75
-  // (4590/360) into €7,65 (4590/600) — a third off the published rate of a named business.
+  // Pinned rather than assumed: routing it through totalHours would quietly turn €13,25
+  // (4770/360) into €7,95 (4770/600) — a third off the published rate of a named business.
   const pph = pricePerContactHour(providerOf("de-yogaschool-enschede"), prog);
-  assert.equal(pph.value, 12.75, "€/contactuur divides by CONTACT hours, never by the total");
-  assert.notEqual(pph.value, Math.round((4590 / 600) * 100) / 100);
+  assert.equal(pph.value, 13.25, "€/contactuur divides by CONTACT hours, never by the total");
+  assert.notEqual(pph.value, Math.round((4770 / 600) * 100) / 100);
 });
 
 test("HOURS: a stored total that equals contact + zelfstudie must be one the SCHOOL prints", () => {
@@ -708,11 +708,11 @@ test("DERIVED: no bundle delta is invented from a module price we do not hold", 
 
 /* ---------- total_path_cost: what it costs to QUALIFY here (spec v0.9, §6) ----------
  *
- * The fourth costume of the same disease. de Yogaschool's Docentenopleiding is € 1.530 ×
- * 3 = € 4.590 and you may not start it without first completing their Basisopleiding
+ * The fourth costume of the same disease. de Yogaschool's Docentenopleiding is € 1.590 ×
+ * 3 = € 4.770 and you may not start it without first completing their Basisopleiding
  * (€ 1.590) — a gate the record ALREADY carried, in `prerequisites_claimed`, as PROSE,
- * where no comparison could reach it. The site published € 4.590. Qualifying costs € 6.180.
- * The Meesteropleiding sits behind the Docentenopleiding: € 10.770, also shown as € 4.590.
+ * where no comparison could reach it. The site published € 4.770. Qualifying costs € 6.360.
+ * The Meesteropleiding sits behind the Docentenopleiding: € 11.130, also shown as € 4.770.
  */
 
 test("PATH: a training you must BUY first is added — and the sum is ours, with its working", () => {
@@ -729,13 +729,13 @@ test("PATH: a training you must BUY first is added — and the sum is ours, with
   assert.equal(gate?.periods, 1);
   assert.ok(gate?.source, "what you are forced to buy is a fact about the price — it needs a page that states it");
 
-  assert.equal(totalPrice(provider, prog).value, 4590, "guard: the course itself is 3 × € 1.530");
+  assert.equal(totalPrice(provider, prog).value, 4770, "guard: the course itself is 3 × € 1.590");
 
   const path = totalPathCost(provider, prog);
-  assert.equal(path.value, 6180, "€ 4.590 + the mandatory € 1.590 Basisopleiding is € 6.180");
+  assert.equal(path.value, 6360, "€ 4.770 + the mandatory € 1.590 Basisopleiding is € 6.360");
   assert.equal(path.kind, "computed",
-    "the PATH is never the school's figure — € 6.180 appears on no page they publish, even though " +
-    "€ 1.530 and € 1.590 both do. There is no `published` variant for it, and there must not be");
+    "the PATH is never the school's figure — € 6.360 appears on no page they publish, even though " +
+    "€ 1.590 and € 1.590 both do. There is no `published` variant for it, and there must not be");
   const pathWorking = ourWorking(path) ?? "";
   assert.match(pathWorking, /Basisopleiding/, "the working must name what was added");
   assert.match(pathWorking, /1\.590/, "…and for how much, so the reader can check the sum");
@@ -743,15 +743,15 @@ test("PATH: a training you must BUY first is added — and the sum is ours, with
 
 test("PATH: the chain is walked RECURSIVELY — Meester → Docenten → Basis", () => {
   // Three links, and the middle one is itself gated. Summing only the direct prerequisite
-  // would publish € 9.180 — closer than € 4.590, and just as false.
+  // would publish € 9.540 — closer than € 4.770, and just as false.
   const provider = providerOf("de-yogaschool-enschede");
   const prog = programOf("de-yogaschool-enschede", "meesteropleiding-raja");
   assert.equal(prog.prerequisite?.[0]?.program, "docentenopleiding-raja",
     "guard: the gate is the OTHER programme on this record, so its own gate must come with it");
 
   const path = totalPathCost(provider, prog);
-  assert.equal(path.value, 10770, "€ 4.590 (Meester) + € 4.590 (Docenten) + € 1.590 (Basis)");
-  assert.deepEqual(path.gates.map((g) => g.total), [1590, 4590],
+  assert.equal(path.value, 11130, "€ 4.770 (Meester) + € 4.770 (Docenten) + € 1.590 (Basis)");
+  assert.deepEqual(path.gates.map((g) => g.total), [1590, 4770],
     "the gates come out in the order a student must buy them — Basis first");
   assert.equal(path.kind, "computed");
 });

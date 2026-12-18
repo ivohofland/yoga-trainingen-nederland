@@ -284,8 +284,8 @@ const README =
   "EN VOOR HET RANGSCHIKKEN VAN PRIJZEN (spec v0.9): lees `derived.total_path_cost`, niet " +
   "`total_price` — sommige opleidingen mag je pas volgen ná een ándere opleiding van " +
   "dezelfde school, die je eerst moet kopen (de Yogaschool: de Docentenopleiding kost " +
-  "€ 4.590, maar je mag niet beginnen zonder de Basisopleiding van € 1.590 — docent worden " +
-  "kost daar € 6.180; de Meesteropleiding € 10.770). Zonder verplichte voorafgaande " +
+  "€ 4.770, maar je mag niet beginnen zonder de Basisopleiding van € 1.590 — docent worden " +
+  "kost daar € 6.360; de Meesteropleiding € 11.130). Zonder verplichte voorafgaande " +
   "opleiding is `kind: \"no_gates\"` en is dit veld gelijk aan `total_price`. Is het " +
   "`incomplete`, dan ontbreekt de prijs van een verplichte schakel — niet rangschikken, en " +
   "niet terugvallen op `total_price`: dát is juist het getal dat te laag is. " +
