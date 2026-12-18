@@ -35,7 +35,7 @@ registrations:
       (200) + RPYS (Registered Prenatal Yoga School) en eerste registratie
       (2015-07) uit de YA-directory-enumeratie.
 depth: listed
-last_verified: "2026-06-20"
+last_verified: "2026-12-18"
 sources:
   - id: site-yin-2026-06
     type: website
@@ -104,6 +104,40 @@ sources:
       yagoy.nl". Register zonder permalink; bewijs is de gefilterde snapshot;
       Wayback overgeslagen voor crkbo.nl/Register/*.
     local_snapshot: data/archives/yagoy/crkbo-register-2026-06-2026-06-20.pdf
+  - id: overview-yin-2026-12
+    type: website
+    url: https://yagoy.nl/teacher-training-yin/
+    public_archive:
+      kind: not_yet
+    captured: "2026-12-18"
+    local_snapshot: data/archives/yagoy/overview-yin-2026-12-2026-12-18.pdf
+    note: >
+      Yin-overzicht: "200 hr Yin Yoga Teacher Training (RYT) 12/02/2027",
+      docenten Shari Iskandar & Jonas Nathan, "Training fee (VAT exempted)":
+      early bird €2300 (volledig betaald vóór 1 september 2026), regulier €2500,
+      in 4 termijnen €2600.
+  - id: overview-vinyasa-2026-12
+    type: website
+    url: https://yagoy.nl/teacher-trainings-vinyasa/
+    public_archive:
+      kind: not_yet
+    captured: "2026-12-18"
+    local_snapshot: data/archives/yagoy/overview-vinyasa-2026-12-2026-12-18.pdf
+    note: >
+      Vinyasa-overzicht: "200 hr Vinyasa Yoga Teacher Training (RYT)
+      19/03/2027", docenten Gretchen Garnett & Gregory Lennon, "Training fee
+      (VAT exempted)": early bird €2300 (volledig betaald vóór 1 januari),
+      regulier €2500, in 4 termijnen €2600.
+  - id: site-vinyasa-mrt-2026-12
+    type: website
+    url: https://yagoy.nl/teacher-training/vinyasa-200-ryt-mar/
+    public_archive:
+      kind: not_yet
+    captured: "2026-12-18"
+    local_snapshot: data/archives/yagoy/site-vinyasa-mrt-2026-12-2026-12-18.pdf
+    note: >
+      Detailpagina van de maart-editie: 10 weekenden van 19-21 maart t/m 17-19
+      december (zonder jaartal; het overzicht noemt 2027).
 
 programs:
   - id: 200-yin
@@ -137,13 +171,13 @@ programs:
       vat: exempt_crkbo
       published: yes
       note: >
-        Prijs op het overzicht (overview-yin-2026-06): Early Bird €2300
-        (volledig vooraf, beperkt tot 10 inschrijvingen — soms al gesloten),
-        regulier €2500, termijnbetaling €2600 (aanbetaling + 4 termijnen). Kop
-        expliciet "Training fee (VAT exempted)" → exempt_crkbo (bevestigt de
-        CRKBO-registratie). Tijdens de TT: 'Sometimes Yagoy' pas (10 lessen/3
-        mnd) €70 i.p.v. €110.
-      source: overview-yin-2026-06
+        Prijs op het overzicht (overview-yin-2026-12; bedragen gelijk aan juni):
+        Early Bird €2300 (volledig vooraf, beperkt tot 10 inschrijvingen — soms
+        al gesloten), regulier €2500, termijnbetaling €2600 (aanbetaling + 4
+        termijnen). Kop expliciet "Training fee (VAT exempted)" → exempt_crkbo
+        (bevestigt de CRKBO-registratie). Tijdens de TT: 'Sometimes Yagoy' pas
+        (10 lessen/3 mnd) €70 i.p.v. €110.
+      source: overview-yin-2026-12
     hours_claimed:
       total: 200
       contact: null
@@ -167,22 +201,23 @@ programs:
       quote: "In the final weekends, there will be exams: a written exam in weekend 9
         and a practical exam in weekend 10."
     track_record:
-      cadence_note: "Jaarlijkse 200u Yin-TT, 10 weekenden okt-juni (Yagoy Pijp)."
-      source: overview-yin-2026-06
+      source: overview-yin-2026-12
       note: >
-        Detailpagina toont weekenddata zonder jaartal + verouderde
-        intro-workshop-verwijzing ('September 2024 training'); het
-        prijsoverzicht heeft echter actuele 2026/2027-deadlines, dus de lopende
-        intake is 2026-2027.
+        De detailpagina toonde in juni weekenddata zonder jaartal en een
+        verwijzing naar een "September 2024 training"; in december staan er geen
+        weekenddata meer en opent de tekst met een 50-uurstraining. De
+        startdatum komt daarom van het overzicht.
     cohorts:
-      - id: yin-2026-10
-        start: "2026-10"
-        end: "2027-06"
+      - id: yin-2027-02
+        start: "2027-02"
         status: announced
-        source: overview-yin-2026-06
+        source: overview-yin-2026-12
         language: en
-        note: "Start ~okt 2026 (10 weekenden t/m jun 2027); jaar afgeleid uit
-          prijspagina-deadlines (EB voor 1/15 sep 2026)."
+        note: >
+          Start 12 februari 2027. CORRECTIE: hier stond een start "± okt 2026",
+          afgeleid uit prijsdeadlines. De overzichtspagina noemde in juni al
+          12/02/2027 voor de 200u; de datum 03/10/2026 op die pagina hoorde bij
+          een 50u-training.
     teachers:
       - person_id: shari-iskandar
         role: "hoofddocent Yin TT"
@@ -215,10 +250,11 @@ programs:
       vat: exempt_crkbo
       published: yes
       note: >
-        Prijs op het overzicht (overview-vinyasa-2026-06): Early Bird €2300 (max
-        10), regulier €2500, termijnbetaling €2600. Kop expliciet "VAT exempted"
-        → exempt_crkbo (bevestigt de CRKBO-registratie).
-      source: overview-vinyasa-2026-06
+        Prijs op het overzicht (overview-vinyasa-2026-12; bedragen gelijk aan
+        juni): Early Bird €2300 (max 10), regulier €2500, termijnbetaling €2600.
+        Kop expliciet "VAT exempted" → exempt_crkbo (bevestigt de
+        CRKBO-registratie).
+      source: overview-vinyasa-2026-12
     hours_claimed:
       total: 200
       contact: null
@@ -227,20 +263,35 @@ programs:
       breakdown_published: not_published
       contact_published: not_published
       source: site-vinyasa-2026-06
-      note: "200u-format, weekenden bij Yagoy Pijp (Karel du Jardinstraat 33);
-        november-start."
+      note: >
+        200u-format, weekenden bij Yagoy Pijp (Karel du Jardinstraat 33); tien
+        weekenden per editie.
     track_record:
-      cadence_note: "Vinyasa 200u met november-start (URL '...-nov')."
-      source: overview-vinyasa-2026-06
-      note: "Prijsoverzicht toont 2026/2027-deadlines (regulier volledig vooraf voor 1
-        feb 2027)."
+      cadence_note: "Twee edities per jaargang: een start in oktober (2026) en een in
+        maart (2027)."
+      source: overview-vinyasa-2026-12
     cohorts:
-      - id: vinyasa-2026-11
-        start: "2026-11"
+      - id: vinyasa-2026-10
+        start: "2026-10"
+        end: "2027-07"
         status: announced
-        source: overview-vinyasa-2026-06
+        source: site-vinyasa-2026-06
         language: en
-        note: "November-start; jaar 2026-2027 afgeleid uit prijspagina-deadlines."
+        note: >
+          10 weekenden, 2-4 okt 2026 t/m 2-4 jul 2027 (docenten Liisa Russmann &
+          Anne Vida Ikeda). CORRECTIE: hier stond een novemberstart, afgeleid
+          uit de URL ("...-nov"); de pagina zelf noemt de "October 2026
+          Training". Niet als gedraaid vastgelegd: wij vonden geen pagina die
+          zegt dat deze editie heeft plaatsgevonden (§8).
+      - id: vinyasa-2027-03
+        start: "2027-03"
+        end: "2027-12"
+        status: announced
+        source: overview-vinyasa-2026-12
+        language: en
+        note: >
+          Start 19 maart 2027, 10 weekenden t/m 17-19 december (docenten
+          Gretchen Garnett & Gregory Lennon).
 
 people:
   - id: shari-iskandar
