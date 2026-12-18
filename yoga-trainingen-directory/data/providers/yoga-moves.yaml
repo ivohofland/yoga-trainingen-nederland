@@ -76,7 +76,7 @@ founded_year:
   note: "YA-RYS sinds 2005 (oudste NL-RYS); '20+ years' op de site — studio
     mogelijk ouder."
 depth: listed
-last_verified: "2026-06-18"
+last_verified: "2026-12-18"
 sources:
   - id: site-200-2026-06
     type: website
@@ -140,6 +140,53 @@ sources:
       de gedateerde lokale snapshot van het gefilterde resultaat; Wayback wordt
       voor dit domein overgeslagen (zie archive-script).
     local_snapshot: data/archives/yoga-moves/crkbo-register-2026-06-2026-06-18.pdf
+  - id: site-200-2026-12
+    type: website
+    url: https://www.yogamoves.nl/yoga-moves-vinyasa-200hr
+    public_archive:
+      kind: not_yet
+    captured: "2026-12-18"
+    local_snapshot: data/archives/yoga-moves/site-200-2026-12-2026-12-18.pdf
+    note: >
+      200u Vinyasa: weekendprogramma vanaf 22 januari 2027, donderdagprogramma
+      vanaf 30 september 2027. "Regular Price is €2860 in January"; voor het
+      najaar van 2027 alleen een vroegboekladder (€2.480 tot €2,980), geen
+      reguliere prijs. "Prices are exempt from VAT (BTW)".
+  - id: site-300-2026-12
+    type: website
+    url: https://www.yogamoves.nl/advanceyouryoga
+    public_archive:
+      kind: not_yet
+    captured: "2026-12-18"
+    local_snapshot: data/archives/yoga-moves/site-300-2026-12-2026-12-18.pdf
+    note: >
+      300u, sterk herzien: nieuwe ronde april 2027 - november 2028 met 11
+      modules, "Everything is now included. No electives to track down."
+      Volledig pakket €3.495 tot €3.995. Over de lopende ronde: "Our current
+      cohort is still mid-journey — deep in their Personal Projects". Het
+      eerdere "245+ contact hours" staat er niet meer.
+  - id: site-ashtanga-2026-12
+    type: website
+    url: https://www.yogamoves.nl/ashtanga-teacher-training
+    public_archive:
+      kind: not_yet
+    captured: "2026-12-18"
+    local_snapshot: data/archives/yoga-moves/site-ashtanga-2026-12-2026-12-18.pdf
+    note: >
+      Ashtanga TT, editie 8 oktober 2027 - 11 juni 2028; "€2850 Regular",
+      vroegboek vanaf €2350, termijnen €2900.
+  - id: ya-register-ym-2026-12
+    type: register
+    url: https://app.yogaalliance.org/schoolpublicprofile?id=0013g000002pgfOAAQ&sid=0013g000002nmHJAAY&name=Yoga-Moves-studio-ONE
+    public_archive:
+      kind: impossible
+      reason: "JS-shell (Salesforce): Wayback bewaart header/footer zonder
+        registergegevens"
+    captured: "2026-12-18"
+    local_snapshot: data/archives/yoga-moves/ya-register-ym-2026-12-2026-12-18.pdf
+    note: >
+      Salesforce-LWC, browser-gerenderd. "Upcoming Training Dates": RYS 200 "Sep
+      24, 2026 - May 26, 2027" en "Jan 22, 2027 - Jul 10, 2027".
 
 programs:
   - id: 200-vinyasa
@@ -170,10 +217,13 @@ programs:
         studieboeken (±€70), reiskosten, lunch, extra
         (vinyasa-/alignment-)lessen; €100 niet-restitueerbare aanmeldkosten
       note: >
-        Regulier €2860 (+ €50 admin bij termijnbetaling). Vroegboek-ladder
-        afhankelijk van inschrijfdatum: aflopend tot €2360 (tiers €2760/2660/
-        2560/2460/2360 per deadline, per start-editie).
-      source: site-200-2026-06
+        Regulier €2860 voor de start van januari 2027 (+ €25 administratiekosten
+        bij termijnbetaling), vroegboek vanaf €2360. Voor de start van september
+        2027 publiceert de school alleen vroegboektarieven, van €2480 (vóór 1
+        april) tot €2980 (vóór 1 september): het laatste vroegboektarief ligt
+        daar al boven de reguliere januariprijs, en een reguliere najaarsprijs
+        staat er niet.
+      source: site-200-2026-12
     hours_claimed:
       total: 200
       contact: null
@@ -199,19 +249,29 @@ programs:
       - id: 200-do-2026-09
         start: "2026-09"
         status: announced
-        source: site-200-2026-06
+        source: ya-register-ym-2026-12
         language: en
         lead_teachers: [ "Jasmijn Koelink", "Caitlin Lindsey", "Hilary Brown" ]
-        note: "Donderdagprogramma, start 24 sep 2026, ~3 donderdagen/maand, Studio ONE."
+        note: >
+          Donderdagprogramma, start 24 sep 2026; het YA-register noemt 24 sep
+          2026 - 26 mei 2027. Het register geeft de data, niet dat de groep is
+          begonnen; niet als gedraaid vastgelegd (§8).
+        end: "2027-05"
       - id: 200-we-2027-01
         start: "2027-01"
         end: "2027-07"
         status: announced
-        source: site-200-2026-06
+        source: site-200-2026-12
         language: en
         lead_teachers: [ "Jasmijn Koelink", "Caitlin Lindsey", "Hilary Brown" ]
         note: "Weekendprogramma, start 22 jan 2027, 8 weekenden vr-za-zo, Fly Studio,
           eindigt begin juli."
+      - id: 200-do-2027-09
+        start: "2027-09"
+        status: announced
+        source: site-200-2026-12
+        language: en
+        note: "Donderdagprogramma 2027-2028, start 30 september 2027."
 
   - id: 300-advance
     name: "Advance Your Yoga — Teacher Training RYT 300 Hour"
@@ -235,7 +295,7 @@ programs:
     delivery:
       mode: hybrid
       structure: modular
-      duration_months_min: 12
+      duration_months_min: 20
       duration_months_max: 36
       language: en
     prerequisites_claimed: "200-hour certificate from a recognised school;
@@ -250,60 +310,68 @@ programs:
           verplichte aankoop bij Yoga Moves (die zelf een 200u van € 2.860
           verkoopt), dus geen bedrag opgeteld.
     price:
-      amount_eur: 3950
+      amount_eur: 3995
       variants:
-        - { label: "volledig programma", amount_eur: 3950 }
-        - { label: "vroegboek (volledig betaald voor 2 jan)", amount_eur: 3700 }
+        - label: "volledig pakket, na 1 maart 2027"
+          amount_eur: 3995
+        - label: "volledig pakket, vóór 1 maart 2027"
+          amount_eur: 3895
+        - label: "volledig pakket, vóór 1 januari 2027"
+          amount_eur: 3695
+        - label: "drie 25-uursmodules naar keuze"
+          amount_eur: 965
       vat: exempt_crkbo
       published: yes
       includes: >
-        alle foundation-modules + retraite (accommodatie & eten), handleidingen
-        per module, evaluatie per module, 2 jaar gratis online videotheek
-      excludes: "transport, boeken, lunch, incidentals retraite, keuze-uren
-        (electives); €50 admin bij termijn; €55 per uitgestelde module"
+        alle 11 modules, handleiding en evaluatie per module, 2 jaar online
+        videotheek, €100 aanmeldkosten
+      excludes: >
+        accommodatie en maaltijden van de Inner Compass-retraite (€570 incl.
+        btw); transport, boeken, lunch
       note: >
-        Ook deel-instap mogelijk: eerste 4 modules incl. Inner Compass los €2745
-        (aanbod €2545), eerste 3 modules €1545 (aanbod €1395).
-      source: site-300-2026-06
+        Vroegboekladder van €3.495 (vóór 1 nov 2026) tot €3.895 (vóór 1 mrt
+        2027), daarna €3.995. PRIJS EN INHOUD BEWOGEN: de ronde van 2026 kostte
+        €3950 inclusief verblijf en eten tijdens de retraite, met 45 keuze-uren
+        die de student zelf moest invullen; nu zijn alle modules inbegrepen,
+        maar kost het retraiteverblijf €570 extra.
+      source: site-300-2026-12
     hours_claimed:
       total: 300
-      contact: 245
+      contact: null
       self_study: null
       supervised_teaching_practice: null
       breakdown_published: yes
-      contact_published: yes
-      source: site-300-2026-06
+      contact_published: not_published
+      source: site-300-2026-12
       note: >
-        "245+ contact hours in 8 required modules" + 45 keuze-uren (electives) +
-        "OmWork" (persoonlijke praktijk ±15-20u/maand, 25 te geven lesuren,
-        eindproject). Begeleide lespraktijk niet als apart urental; wel Module 7
-        "The Art of Reading Bodies" (adjustments) en 25 lesuren als
-        afstudeereis.
+        Uitgesplitst per MODULE: negen modules van 25 uur, Inner Compass 50 uur
+        en Integration 30 uur. Samen is dat 305, onze optelling; de school noemt
+        300. Daarnaast wordt minimaal 16 uur eigen praktijk per maand gevraagd.
+        De pagina van juni 2026 noemde "245+ contact hours in 8 required
+        modules"; een contacturental staat er voor de nieuwe ronde niet, dus het
+        oude getal is niet overgenomen.
     composition:
-      type: free_assembly
+      type: fixed_modular
     coherence_signals:
-      required_sequence: not_published
-      required_sequence_note: "8 modules met data feb-dec, maar 'electives at your own
-        timing' en af te ronden over 1-3 jaar; elke module draait elke 12-18
-        mnd."
+      required_sequence: no
+      required_sequence_note: '"11 Modules in order planned", maar instappen kan bij
+        elke module en alles is ook los te volgen, af te ronden in 20 maanden
+        tot 3 jaar.'
       single_cohort_intake: no
-      single_cohort_intake_note: "Modulair; aangekondigde start feb 2026 maar modules
-        afzonderlijk en gespreid te volgen."
+      single_cohort_intake_note: Nieuwe ronde vanaf april 2027; eerder beginnen met losse modules kan.
       integrative_assessment: yes
-      integrative_assessment_note: "Eindproject (gedeeld in laatste weekend) overspant
-        het traject; daarnaast per-module evaluatie."
+      integrative_assessment_note: Module Integration (30 uur) met een Personal
+        Project dat het traject afsluit; daarnaast evaluatie per module.
       continuous_lead_teacher: no
-      continuous_lead_teacher_note: "Samengestelde faculty (Doug Keller, Shiva Rea,
-        Simon Rowe, Nele van Poucke, Hilary Brown, Marianne van Wetter); geen
-        doorlopende hoofddocent."
+      continuous_lead_teacher_note: Samengestelde faculty (Hilary Brown, Simon Rowe,
+        Nele van Poucke, Doug Keller, Marianne van Wetter, Jorien Langedijk).
       modules_sold_separately: yes
-      modules_sold_separately_note: "\"individual modules can also be booked
-        separately\"; elke module heeft eigen prijs/pagina."
-      bundle_price_below_sum: unknown
-      bundle_price_below_sum_note: "Modulprijzen nog niet alle uitgelezen;
-        deel-aanbiedingen (€2545 vs €2745) suggereren korting maar volledige som
-        nog te berekenen."
-      source: site-300-2026-06
+      modules_sold_separately_note: '"Individual Modules: attend the specific module
+        that speaks to you"; elke module heeft een eigen prijs.'
+      bundle_price_below_sum: yes
+      bundle_price_below_sum_note: '"The full package always costs less than buying
+        every module separately" (bewering van de school, niet nagerekend).'
+      source: site-300-2026-12
     assessment_described:
       exists: yes
       continuous: yes
@@ -332,15 +400,30 @@ programs:
     track_record:
       first_seen_year: 2026
       source: site-300-2026-06
-      note: "Als 'NEW' aangekondigd, start feb 2026; school heeft RYS sinds 2005 maar
-        dit specifieke 300u-traject is nieuw."
+      note: >
+        Eerste ronde gestart in 2026, tweede aangekondigd voor april 2027;
+        school heeft RYS sinds 2005 maar dit specifieke 300u-traject is nieuw.
     cohorts:
       - id: 300-2026-02
         start: "2026-02"
-        status: announced
-        source: site-300-2026-06
+        status: confirmed_ran
+        source: site-300-2026-12
         language: en
-        note: "Modulair, start feb 2026, af te ronden in 1-3 jaar."
+        note: >
+          De eerste ronde, gestart in 2026. De school schrijft in december 2026:
+          "Our current cohort is still mid-journey — deep in their Personal
+          Projects". De startmaand februari is de in juni aangekondigde.
+        price_at_time:
+          amount_eur: 3950
+          vat: exempt_crkbo
+      - id: 300-2027-04
+        start: "2027-04"
+        end: "2028-11"
+        status: announced
+        source: site-300-2026-12
+        language: en
+        note: "Nieuwe ronde, 11 modules: 23-25 apr 2027 (Connections) t/m 24-26 nov 2028
+          (Integration)."
 
   - id: ashtanga-tt
     name: "Ashtanga Yoga Teacher Training"
@@ -379,16 +462,23 @@ programs:
           geen voorafgaande opleiding. Een echte drempel — met een prijs die
           niemand publiceert, dus zonder bedrag.
     price:
-      amount_eur: 2750
+      amount_eur: 2850
       variants:
-        - { label: "regulier", amount_eur: 2750 }
-        - { label: "vroegboek (tot 1 feb)", amount_eur: 2650 }
-        - { label: "termijnbetaling", amount_eur: 2800 }
+        - label: "regulier"
+          amount_eur: 2850
+        - label: "vroegboek (vóór 1 mei 2027)"
+          amount_eur: 2350
+        - label: "vroegboek (vóór 1 sep 2027)"
+          amount_eur: 2750
+        - label: "termijnbetaling"
+          amount_eur: 2900
       vat: exempt_crkbo
       published: yes
-      excludes: "studieboeken (5 verplichte titels)"
-      note: "Btw-vrij via Yoga Moves' CRKBO."
-      source: site-ashtanga-2026-06
+      excludes: "studieboeken"
+      note: >
+        Btw-vrij via Yoga Moves' CRKBO. PRIJS BEWOGEN: de editie van maart 2026
+        kostte regulier €2750.
+      source: site-ashtanga-2026-12
     hours_claimed:
       total: null
       contact: null
@@ -410,8 +500,9 @@ programs:
     track_record:
       first_seen_year: null
       source: site-ashtanga-2026-06
-      note: "Eerdere edities blijkens testimonials/foto's (o.a. 2022); huidige cohort
-        start 7 maart 2026."
+      note: >
+        Eerdere edities blijkens testimonials/foto's (o.a. 2022); aangekondigd
+        voor maart 2026 en opnieuw voor oktober 2027.
     cohorts:
       - id: ashtanga-2026-03
         start: "2026-03"
@@ -419,8 +510,26 @@ programs:
         source: site-ashtanga-2026-06
         language: en
         lead_teachers: [ "Marilou van Hoek" ]
-        note: "Start 7 maart 2026 (oorspronkelijk 6 maart; inhaaldag 20 juni); 8
-          weekenden vr-za-zo 11:30-18:30, Fly Studio."
+        note: >
+          Start 7 maart 2026 (oorspronkelijk 6 maart; inhaaldag 20 juni); 8
+          weekenden vr-za-zo 11:30-18:30, Fly Studio. Stand 2026-12-18: de
+          pagina toont alleen nog de editie 2027-2028. Niet als gedraaid
+          vastgelegd: wij vonden geen pagina die zegt dat deze editie heeft
+          plaatsgevonden (§8).
+        price_at_time:
+          amount_eur: 2750
+          vat: exempt_crkbo
+      - id: ashtanga-2027-10
+        start: "2027-10"
+        end: "2028-06"
+        status: announced
+        source: site-ashtanga-2026-12
+        language: en
+        lead_teachers:
+          - Marilou van Hoek
+        note: >
+          8 weekenden vr-za-zo 11:30-18:30: 8-10 okt, 12-14 nov, 3-5 dec 2027,
+          28-30 jan, 25-27 feb, 24-26 mrt, 21-23 apr, 9-11 jun 2028, Fly Studio.
 
 claims:
   - id: ya-international-200
