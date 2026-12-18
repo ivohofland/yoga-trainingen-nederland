@@ -55,7 +55,8 @@ sources:
     type: website
     url: https://yogapoint.nl/yoga-docenten-opleiding/yoga-verdiepingsopleiding-300-uur/
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261218214057/https://yogapoint.nl/yoga-docenten-opleiding/yoga-verdiepingsopleiding-300-uur/
     captured: "2026-12-18"
     local_snapshot: data/archives/yogapoint/site-2026-12-2026-12-18.pdf
     note: >
@@ -67,7 +68,8 @@ sources:
     type: website
     url: https://yogapoint.nl/yoga-docenten-opleiding/
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261218214130/https://yogapoint.nl/yoga-docenten-opleiding/
     captured: "2026-12-18"
     local_snapshot: data/archives/yogapoint/overzicht-2026-12-2026-12-18.pdf
     note: >

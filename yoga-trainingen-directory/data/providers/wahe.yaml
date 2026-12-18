@@ -190,7 +190,8 @@ sources:
     type: website
     url: https://wahe-by-gitty.nl/vinyasa-flow-yoga-opleiding/
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261218213144/https://wahe-by-gitty.nl/vinyasa-flow-yoga-opleiding/
     captured: "2026-12-18"
     local_snapshot: data/archives/wahe/site-vinyasa200-2026-12-2026-12-18.pdf
     note: >
@@ -202,7 +203,8 @@ sources:
     type: website
     url: https://wahe-by-gitty.nl/lunar-flow-yin-pad/
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261218213225/https://wahe-by-gitty.nl/lunar-flow-yin-pad/
     captured: "2026-12-18"
     local_snapshot: data/archives/wahe/site-yin150-2026-12-2026-12-18.pdf
     note: >
@@ -212,7 +214,8 @@ sources:
     type: website
     url: https://wahe-by-gitty.nl/restorative-yoga-opleiding/
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261218213327/https://wahe-by-gitty.nl/restorative-yoga-opleiding/
     captured: "2026-12-18"
     local_snapshot: data/archives/wahe/site-restorative100-2026-12-2026-12-18.pdf
     note: >
@@ -222,7 +225,8 @@ sources:
     type: website
     url: https://wahe-by-gitty.nl/overzicht-yoga-opleidingen/
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261218213405/https://wahe-by-gitty.nl/overzicht-yoga-opleidingen/
     captured: "2026-12-18"
     local_snapshot: data/archives/wahe/site-overview-2026-12-2026-12-18.pdf
     note: >

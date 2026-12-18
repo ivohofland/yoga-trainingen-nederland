@@ -51,7 +51,8 @@ sources:
     type: website
     url: https://samsara.nl/opleidingen/
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261218212657/https://samsara.nl/opleidingen/
     captured: "2026-12-18"
     local_snapshot: data/archives/samsara/site-2026-12-2026-12-18.pdf
     note: >
@@ -62,7 +63,8 @@ sources:
     type: website
     url: https://samsara.nl/wp-content/uploads/2026/07/26-27-Concept-planning.pdf
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261218212732/https://samsara.nl/wp-content/uploads/2026/07/26-27-Concept-planning.pdf
     captured: "2026-12-18"
     local_snapshot: data/archives/samsara/planning-2026-12-2026-12-18.pdf
     note: >

@@ -91,7 +91,8 @@ sources:
     type: website
     url: https://www.blikopener.info/yoga-opleidingen/yoga-opleidingen-372-u-500u/
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261218211201/https://www.blikopener.info/yoga-opleidingen/yoga-opleidingen-372-u-500u/
     captured: "2026-12-18"
     local_snapshot: data/archives/de-blikopener/uren-2026-12-2026-12-18.pdf
     note: >

@@ -144,7 +144,8 @@ sources:
     type: website
     url: https://www.yogamoves.nl/yoga-moves-vinyasa-200hr
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261218214517/https://www.yogamoves.nl/yoga-moves-vinyasa-200hr
     captured: "2026-12-18"
     local_snapshot: data/archives/yoga-moves/site-200-2026-12-2026-12-18.pdf
     note: >
@@ -156,7 +157,8 @@ sources:
     type: website
     url: https://www.yogamoves.nl/advanceyouryoga
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261218213848/https://www.yogamoves.nl/advanceyouryoga
     captured: "2026-12-18"
     local_snapshot: data/archives/yoga-moves/site-300-2026-12-2026-12-18.pdf
     note: >
@@ -169,7 +171,8 @@ sources:
     type: website
     url: https://www.yogamoves.nl/ashtanga-teacher-training
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261218213651/https://www.yogamoves.nl/ashtanga-teacher-training
     captured: "2026-12-18"
     local_snapshot: data/archives/yoga-moves/site-ashtanga-2026-12-2026-12-18.pdf
     note: >

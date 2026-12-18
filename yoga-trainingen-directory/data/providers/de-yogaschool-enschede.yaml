@@ -175,7 +175,8 @@ sources:
     type: website
     url: https://yogaschool.nl/yoga-opleiding/
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261218211700/https://yogaschool.nl/yoga-opleiding/
     captured: "2026-12-18"
     local_snapshot: data/archives/de-yogaschool-enschede/site-basis-2026-12-2026-12-18.pdf
     note: >
@@ -187,7 +188,8 @@ sources:
     type: website
     url: https://yogaschool.nl/basisopleiding/
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261218211836/https://yogaschool.nl/basisopleiding/
     captured: "2026-12-18"
     local_snapshot: data/archives/de-yogaschool-enschede/site-basisopleiding-2026-12-2026-12-18.pdf
     note: >
@@ -198,7 +200,8 @@ sources:
     type: website
     url: https://yogaschool.nl/docentenopleiding/
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261218211546/https://yogaschool.nl/docentenopleiding/
     captured: "2026-12-18"
     local_snapshot: data/archives/de-yogaschool-enschede/site-docenten-2026-12-2026-12-18.pdf
     note: >
@@ -211,7 +214,8 @@ sources:
     type: website
     url: https://yogaschool.nl/meesteropleiding/
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261218212011/https://yogaschool.nl/meesteropleiding/
     captured: "2026-12-18"
     local_snapshot: data/archives/de-yogaschool-enschede/site-meester-2026-12-2026-12-18.pdf
     note: >

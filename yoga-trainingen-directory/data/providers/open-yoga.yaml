@@ -92,7 +92,8 @@ sources:
     type: website
     url: https://openyoga.nl/basis-yoga-opleiding/
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261218212527/https://openyoga.nl/basis-yoga-opleiding/
     captured: "2026-12-18"
     local_snapshot: data/archives/open-yoga/site-basis-2026-12-2026-12-18.pdf
     note: >
@@ -105,7 +106,8 @@ sources:
     type: website
     url: https://openyoga.nl/fundamental-yoga-teacher-training/
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261218214559/https://openyoga.nl/fundamental-yoga-teacher-training/
     captured: "2026-12-18"
     local_snapshot: data/archives/open-yoga/site-fundamental-2026-12-2026-12-18.pdf
     note: >

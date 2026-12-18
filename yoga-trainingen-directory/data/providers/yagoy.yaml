@@ -108,7 +108,8 @@ sources:
     type: website
     url: https://yagoy.nl/teacher-training-yin/
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261218213509/https://yagoy.nl/teacher-training-yin/
     captured: "2026-12-18"
     local_snapshot: data/archives/yagoy/overview-yin-2026-12-2026-12-18.pdf
     note: >
@@ -120,7 +121,8 @@ sources:
     type: website
     url: https://yagoy.nl/teacher-trainings-vinyasa/
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261218214344/https://yagoy.nl/teacher-trainings-vinyasa/
     captured: "2026-12-18"
     local_snapshot: data/archives/yagoy/overview-vinyasa-2026-12-2026-12-18.pdf
     note: >
@@ -132,7 +134,8 @@ sources:
     type: website
     url: https://yagoy.nl/teacher-training/vinyasa-200-ryt-mar/
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261218214649/https://yagoy.nl/teacher-training/vinyasa-200-ryt-mar/
     captured: "2026-12-18"
     local_snapshot: data/archives/yagoy/site-vinyasa-mrt-2026-12-2026-12-18.pdf
     note: >

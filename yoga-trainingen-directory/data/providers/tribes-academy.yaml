@@ -255,7 +255,8 @@ sources:
     type: website
     url: https://www.tribesacademy.nl/training/modern-vinyasa-200h
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261218212817/https://www.tribesacademy.nl/training/modern-vinyasa-200h
     captured: "2026-12-18"
     local_snapshot: data/archives/tribes-academy/site-vinyasa200-2026-12-2026-12-18.pdf
     note: >
@@ -269,7 +270,8 @@ sources:
     type: website
     url: https://www.tribesacademy.nl/training/yin-art
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261218212932/https://www.tribesacademy.nl/training/yin-art
     captured: "2026-12-18"
     local_snapshot: data/archives/tribes-academy/site-yin-art-2026-12-2026-12-18.pdf
     note: >
@@ -282,7 +284,8 @@ sources:
     type: website
     url: https://www.tribesacademy.nl/training/modern-vinyasa-300h
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261218213007/https://www.tribesacademy.nl/training/modern-vinyasa-300h
     captured: "2026-12-18"
     local_snapshot: data/archives/tribes-academy/site-vinyasa300-2026-12-2026-12-18.pdf
     note: >

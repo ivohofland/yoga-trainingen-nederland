@@ -157,7 +157,8 @@ sources:
     type: website
     url: https://denieuweyogaschool.nl/dnys-academie/vinyasa-yoga-opleiding-200-uur/
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261218211240/https://denieuweyogaschool.nl/dnys-academie/vinyasa-yoga-opleiding-200-uur/
     captured: "2026-12-18"
     local_snapshot: data/archives/de-nieuwe-yogaschool/site-vinyasa-2026-12-2026-12-18.pdf
     note: >
@@ -169,7 +170,8 @@ sources:
     type: website
     url: https://denieuweyogaschool.nl/dnys-academie/yin-yoga-opleiding-200-uur/
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261218211336/https://denieuweyogaschool.nl/dnys-academie/yin-yoga-opleiding-200-uur/
     captured: "2026-12-18"
     local_snapshot: data/archives/de-nieuwe-yogaschool/site-yin-2026-12-2026-12-18.pdf
     note: >
@@ -190,7 +192,8 @@ sources:
     type: website
     url: https://club-yoga.nl/teacher-training/
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261218211416/https://club-yoga.nl/teacher-training/
     captured: "2026-12-18"
     local_snapshot: data/archives/de-nieuwe-yogaschool/club-yoga-2026-12-2026-12-18.pdf
     note: >

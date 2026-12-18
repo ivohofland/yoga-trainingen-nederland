@@ -284,7 +284,8 @@ sources:
     type: website
     url: https://www.yogaden.nl/ytt/training/
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261218214438/https://www.yogaden.nl/ytt/training/
     captured: "2026-12-18"
     local_snapshot: data/archives/yoga-den/site-ytt-200-2026-12-2026-12-18.pdf
     note: >
