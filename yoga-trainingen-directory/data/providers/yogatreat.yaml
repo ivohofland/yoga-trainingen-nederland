@@ -49,7 +49,7 @@ founded_year:
   note: "YA-RYS sinds nov 2015 (10e editie van de opleiding); José internationaal
     docent sinds 2006."
 depth: listed
-last_verified: "2026-06-28"
+last_verified: "2026-12-19"
 sources:
   - id: ya-register-2026-06
     type: register
@@ -115,6 +115,19 @@ sources:
       Register zonder permalink; bewijs is de gefilterde snapshot; Wayback
       overgeslagen voor crkbo.nl/Register/*.
     local_snapshot: data/archives/yogatreat/crkbo-register-2026-06-2026-06-28.pdf
+  - id: site-yin200-2026-12
+    type: website
+    url: https://www.yogatreat.eu/online-yin-yoga-teacher-training
+    public_archive:
+      kind: not_yet
+    captured: "2026-12-19"
+    local_snapshot: data/archives/yogatreat/site-yin200-2026-12-2026-12-19.pdf
+    note: >
+      Nieuwe editie: "Starts 15 January 2027 · 11 months · Online". Prijs nu
+      gepubliceerd: opleidingsgeld € 1650 ("Exempt from VAT") plus twee modules
+      bij YogaEasy Academy (€ 450 en € 300, samen € 637,50, "Prices include
+      VAT"); totaal zonder eerdere modules "€ 2287,50". 80 uur online modules +
+      120 uur live online training.
 
 programs:
   - id: 200-functional-yin
@@ -153,35 +166,41 @@ programs:
       willen verdiepen of Yin willen leren lesgeven; geen strikte ervaringseis
       genoemd."
     price:
-      amount_eur: null
-      # GECORRIGEERD naar `unknown` (was `exempt_crkbo`). De geciteerde bron —
-      # de waitlist-pagina — noemt geen prijs en geen btw; de vrijstelling was
-      # afgeleid uit de CRKBO-registratie van de instelling, en spec §4.11 verbiedt
-      # precies die afleiding. Een btw-behandeling is een DIRECT WAARNEEMBAAR feit
-      # (§10): staat het er niet, dan weten wij het niet.
+      amount_eur: 2287.5
+      variants:
+        - label: "zonder eerdere modules (alles)"
+          amount_eur: 2287.5
+        - label: "30-uursmodule al in bezit"
+          amount_eur: 2100
+        - label: "50-uursmodule al in bezit"
+          amount_eur: 1950
+        - label: "alleen YogaTreat-opleidingsgeld"
+          amount_eur: 1650
       vat: unknown
-      published: not_published
+      published: yes
       note: >
-        Geen prijs op de pagina (momenteel waitlist / "accept applications
-        again"), en geen btw-vermelding. `vat: unknown` — de eerdere waarde
-        `exempt_crkbo` was afgeleid uit de CRKBO-registratie van de instelling
-        en rustte op geen enkele bron over DEZE opleiding (spec §4.11).
-      source: site-yin200-2026-06
+        € 2287,50 is het totaal dat de school zelf noemt voor wie nog geen van
+        beide modules heeft. De betaling gaat naar twee partijen met een
+        verschillende btw-behandeling: € 1650 aan YogaTreat ("Exempt from VAT")
+        en € 637,50 aan YogaEasy Academy ("Prices include VAT"). Eén btw-waarde
+        voor het geheel zou dus onjuist zijn → vat unknown. In drie termijnen
+        kost het YogaTreat-deel € 1725. In juni 2026 stond er geen prijs op de
+        pagina.
+      source: site-yin200-2026-12
     hours_claimed:
       total: 200
       contact: null
       self_study: null
       supervised_teaching_practice: null
-      breakdown_published: not_published
+      breakdown_published: yes
       contact_published: not_published
-      source: site-yin200-2026-06
+      source: site-yin200-2026-12
       note: >
-        "Training at a glance": 80u online learning (50u Yin & Anatomy + 30u Yin
-        & Meridians, pre-recorded) + live adjustment & teaching-practice sessies
-        (Zoom) + live mentoring (whole-group + study-group) + maandelijkse
-        90-min live Yin-les (verplicht) + quizzes/homework/closure assignments.
-        De volledige 200u-decompositie en de live-/lespraktijk-uren zijn niet
-        als getallen gepubliceerd.
+        Uitgesplitst naar leervorm: 80 uur online modules (50u Yin & Anatomy +
+        30u Yin & Meridians, vooraf opgenomen) en 120 uur "live online
+        training", waaronder groepssessies, oefenen met adjustments, lespraktijk
+        en feedback. De school noemt dit live-uren, geen contacturen; de
+        lespraktijk is niet apart beziferd.
     composition:
       type: single_program
     assessment_described:
@@ -194,13 +213,24 @@ programs:
       first_seen_year: 2015
       source: ya-register-2026-06
       note: >
-        10e editie; RYS sinds nov 2015; 22 YA-reviews (4.73, NPS 8.6). Momenteel
-        waitlist (geen open inschrijfdatum) — geen dated cohort opgenomen.
+        10e editie; RYS sinds nov 2015; 22 YA-reviews (4.73, NPS 8.6). In juni
+        2026 was er een wachtlijst; sindsdien is een editie voor januari 2027
+        aangekondigd.
     teachers:
       - person_id: jose-de-groot-de-haan
         role: "oprichter / lead teacher"
       - person_id: jasmijn-koelink
         role: "docent (YA teaching staff)"
+    cohorts:
+      - id: yin-2027-01
+        start: "2027-01"
+        end: "2027-12"
+        status: announced
+        source: site-yin200-2026-12
+        language: en
+        note: >
+          Start 15 januari 2027, 11 maanden, examen in december. Gaat door bij
+          minimaal 10 deelnemers; de school beslist daarover op 1 januari 2027.
 
 people:
   - id: jose-de-groot-de-haan
