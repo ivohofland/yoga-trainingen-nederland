@@ -56,7 +56,7 @@ founded_year:
   note: "YA-RYS sinds dec 2005; Dru claimt 45+ jaar internationale
     opleidingservaring."
 depth: listed
-last_verified: "2026-06-18"
+last_verified: "2026-12-19"
 sources:
   - id: site-2026-06
     type: website
@@ -101,6 +101,28 @@ sources:
       is de gedateerde lokale snapshot van het gefilterde resultaat; Wayback
       overgeslagen voor crkbo.nl/Register/*.
     local_snapshot: data/archives/dru-yoga/crkbo-register-2026-06-2026-06-18.pdf
+  - id: site-2026-12
+    type: website
+    url: https://www.druyogaopleiding.nl
+    public_archive:
+      kind: not_yet
+    captured: "2026-12-19"
+    local_snapshot: data/archives/dru-yoga/site-2026-12-2026-12-19.pdf
+    note: >
+      Vernieuwde pagina voor de groep die start op 6-7 februari 2027: "€ 3.028 +
+      € 250 inschrijving" ineens, of "€ 257" in 12 termijnen + € 250
+      inschrijving; 220 contacturen; data t/m januari 2029. Geen btw-vermelding.
+  - id: checkout-2026-12
+    type: website
+    url: https://drunetherlands.plugandpay.nl/checkout/dydo2027-aanbetaling
+    public_archive:
+      kind: not_yet
+    captured: "2026-12-19"
+    local_snapshot: data/archives/dru-yoga/checkout-2026-12-2026-12-19.pdf
+    note: >
+      Betaalpagina voor de aanbetaling van € 250,00 (editie 2027), met de regel
+      "0% btw". Dat gaat over de aanbetaling; de opleidingspagina zelf noemt bij
+      de prijs geen btw.
 
 programs:
   - id: 200-dru
@@ -129,21 +151,25 @@ programs:
     prerequisites_claimed: "enige yoga-ervaring (bijv. wekelijkse yogales);
       intakegesprek maakt deel uit van de toelatingsprocedure"
     price:
-      amount_eur: 2961
+      amount_eur: 3028
       variants:
-        - { label: "ineens (voor start opleiding)", amount_eur: 2961 }
-        - { label: "12 maandtermijnen (€254/mnd)", amount_eur: 3048 }
+        - label: "ineens"
+          amount_eur: 3028
+        - label: "12 maandtermijnen (€257/mnd)"
+          amount_eur: 3084
       vat: unknown
       published: yes
-      includes: "alle offline trainingen, video's, studieboeken, lesgeld en het examen"
-      excludes: "3-daagse retraite in module 5 (€125, verplicht onderdeel) + eigen
-        accommodatie voor de retraite"
+      includes: "studieboeken, videoplatform en het examen"
+      excludes: >
+        € 250 inschrijving, die nu uitdrukkelijk bovenop de prijs komt ("€ 3.028
+        + € 250 inschrijving")
       note: >
-        €250 niet-restitueerbare inschrijving (onderdeel van het totaal).
-        Restbedrag ineens €2961 (2,7% goedkoper) of 12×€254 = €3048. Betaling
-        via drunetherlands.plugandpay.nl (Dru Health & Wellbeing). Geen
-        btw-vermelding.
-      source: site-2026-06
+        PRIJS BEWOGEN: voor de groep van 2026 was het € 2961 ineens of 12 × €
+        254. Geen btw-vermelding op de opleidingspagina → vat unknown (§4.11);
+        de betaalpagina van de aanbetaling toont "0% btw" (checkout-2026-12). In
+        juni noemde de pagina € 125 extra voor de retraite; dat bedrag staat er
+        nu niet meer.
+      source: site-2026-12
     hours_claimed:
       total: null
       contact: 220
@@ -151,12 +177,12 @@ programs:
       supervised_teaching_practice: null
       breakdown_published: yes
       contact_published: yes
-      source: site-2026-06
+      source: site-2026-12
       note: >
-        "De opleiding zelf bestaat uit 220 contacturen" — expliciet vermeld.
-        Daarnaast 5-7 uur/week eigen praktijk + zelfstudie (geen totaal).
-        Lesgeven is onderdeel (groepsles mogelijk na module 3), maar niet als
-        urental geïsoleerd. Module 5 bevat een 3-daagse retraite.
+        "220 contacturen, verspreid over twee jaar". Daarnaast gemiddeld 5 tot 7
+        uur per week eigen beoefening en zelfstudie (geen totaal). Lesgeven is
+        onderdeel, maar niet als urental geïsoleerd. Module 5 bevat een
+        driedaagse retraite.
     composition:
       type: fixed_modular
     coherence_signals:
@@ -201,8 +227,9 @@ programs:
     track_record:
       first_seen_year: 2005
       source: ya-register-2026-06
-      note: "YA-RYS sinds 2005-12 (International School of Dru Yoga); cohort 2026
-        start 28 mrt 2026."
+      note: >
+        YA-RYS sinds 2005-12 (International School of Dru Yoga); groepen
+        aangekondigd voor maart 2026 en februari 2027.
     cohorts:
       - id: dru-2026-03
         start: "2026-03"
@@ -210,8 +237,22 @@ programs:
         status: announced
         source: site-2026-06
         language: nl
-        note: "Start 28 & 29 mrt 2026; 6 modules; weekenden za-zo 9:30-16:30; 2027-data
-          onder voorbehoud."
+        note: >
+          Start 28 & 29 mrt 2026; 6 modules; weekenden za-zo 9:30-16:30. Stand
+          2026-12-19: de pagina toont alleen nog de groep van 2027. Niet als
+          gedraaid vastgelegd: wij vonden geen pagina die zegt dat deze editie
+          heeft plaatsgevonden (§8).
+        price_at_time:
+          amount_eur: 2961
+          vat: unknown
+      - id: dru-2027-02
+        start: "2027-02"
+        end: "2029-01"
+        status: announced
+        source: site-2026-12
+        language: nl
+        note: "6-7 februari 2027 t/m diplomadag 14 januari 2029, Wageningen; één groep,
+          30 plekken."
 
 claims:
   - id: ya-garant
