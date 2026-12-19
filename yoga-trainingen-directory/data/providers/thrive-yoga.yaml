@@ -45,7 +45,7 @@ founded_year:
   note: "Thrive opgericht in 2012 door Marco; Marco leidt yogadocenten op sinds
     2018 (= jaar YA-RYS)."
 depth: listed
-last_verified: "2026-06-20"
+last_verified: "2026-12-19"
 sources:
   - id: site-2026-06
     type: website
@@ -83,6 +83,19 @@ sources:
       Amsterdam". Register zonder permalink; bewijs is de gefilterde snapshot;
       Wayback overgeslagen voor crkbo.nl/Register/*.
     local_snapshot: data/archives/thrive-yoga/crkbo-register-2026-06-2026-06-20.pdf
+  - id: site-2026-12
+    type: website
+    url: https://thriveyoga.nl/events/vinyasa-yoga-opleiding-amsterdam/
+    public_archive:
+      kind: archived
+      url: https://web.archive.org/web/20261219103641/https://thriveyoga.nl/events/vinyasa-yoga-opleiding-amsterdam/
+    captured: "2026-12-19"
+    local_snapshot: data/archives/thrive-yoga/site-2026-12-2026-12-19.pdf
+    note: >
+      Editie 2027-2028: start vrijdag 29 oktober 2027, negen weekenden t/m 10-11
+      juni 2028, Engelstalig ("taught in English"). Prijsladder € 2.595 (t/m 31
+      januari 2027), € 2.695, € 2.795, € 2.950 (vanaf 1 augustus 2027); in
+      termijnen € 3.050. "Vrijgesteld van btw (CRKBO)."
 
 programs:
   - id: 200-vinyasa
@@ -105,21 +118,30 @@ programs:
       mode: in_person
       structure: weekends
       duration_months_min: 9
-      language: nl
+      language: en
     prerequisites_claimed: "enige yoga-ervaring (lessen of eigen practice);
       gemotiveerd; geschikt voor aankomend docent én verdieping eigen practice"
     price:
-      amount_eur: 3050
+      amount_eur: 2950
+      variants:
+        - label: "early bird t/m 31 januari 2027"
+          amount_eur: 2595
+        - label: "t/m 31 maart 2027"
+          amount_eur: 2695
+        - label: "t/m 31 juli 2027"
+          amount_eur: 2795
+        - label: "vanaf 1 augustus 2027"
+          amount_eur: 2950
+        - label: "in termijnen"
+          amount_eur: 3050
       vat: exempt_crkbo
       published: yes
-      includes: "reader; tijdens de training 10% korting op maandabonnement of 20% op
-        strippenkaart"
-      excludes: "overige boeken + het volgen van yogalessen buiten de weekenden"
+      includes: "reader"
+      excludes: "boeken en de lessen buiten de weekenden"
       note: >
-        €3050 reguliere prijs; €250 aanbetaling bij inschrijving, restant
-        uiterlijk 4 weken voor aanvang; betaling in 4 termijnen mogelijk (+€50
-        toeslag). EXPLICIET btw-vrij (CRKBO).
-      source: site-2026-06
+        Aanbetaling €250. PRIJS BEWOGEN: in juni 2026 was de reguliere prijs
+        €3.050, met €50 toeslag voor termijnen. "Vrijgesteld van btw (CRKBO)".
+      source: site-2026-12
     hours_claimed:
       total: 200
       contact: null
@@ -153,18 +175,27 @@ programs:
       - id: vinyasa-2025-10
         start: "2025-10"
         end: "2026-06"
-        status: confirmed_ran
+        status: started
         source: site-2026-06
         language: nl
-        note: "Najaar 2025–jun 2026 ('De 2026 training is al begonnen'); volledige
-          datumlijst gepubliceerd, laatste weekend 5-7 jun 2026."
+        note: >
+          Najaar 2025 - juni 2026, laatste weekend 5-7 juni 2026 volgens de
+          datumlijst. De pagina van juni zegt "De 2026 training is al begonnen":
+          dat is een begin, geen afronding (v0.16). In december staat er een
+          ervaring met het label "Vinyasa TT 2025-2026"; ook dat zegt niet dat
+          de opleiding is afgerond.
+        price_at_time:
+          amount_eur: 3050
+          vat: exempt_crkbo
       - id: vinyasa-2027-10
         start: "2027-10"
         status: announced
-        source: site-2026-06
-        language: nl
-        note: "Vinyasa Yoga Opleiding 2027, opent medio 2026; ook Engelstalige variant
-          ('International Teacher Training, English Spoken')."
+        source: site-2026-12
+        language: en
+        note: >
+          Openingsavond 29 oktober 2027, negen weekenden van 6-7 november 2027
+          t/m 10-11 juni 2028, praktijkexamen in juni. Inschrijving open.
+        end: "2028-06"
     teachers:
       - person_id: marco
         role: "hoofddocent / oprichter Thrive"

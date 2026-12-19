@@ -52,7 +52,7 @@ founded_year:
   note: "YA-RYS sinds nov 2018; Esther Scheen geeft naar eigen zeggen >20 jaar
     yogales."
 depth: listed
-last_verified: "2026-06-21"
+last_verified: "2026-12-19"
 sources:
   - id: site-200-2026-06
     type: website
@@ -119,6 +119,17 @@ sources:
       bewijs is de gefilterde snapshot; Wayback overgeslagen voor
       crkbo.nl/Register/*.
     local_snapshot: data/archives/pure-energy-yoga/crkbo-register-2026-06-2026-06-21.pdf
+  - id: site-event-200-2026-12
+    type: website
+    url: https://pureenergyyoga.nl/event/yin-yoga-opleiding-200h-ya-januari2026-april-2027-amsterdam-intensive/
+    public_archive:
+      kind: archived
+      url: https://web.archive.org/web/20261219102712/https://pureenergyyoga.nl/event/yin-yoga-opleiding-200h-ya-januari2026-april-2027-amsterdam-intensive/
+    captured: "2026-12-19"
+    local_snapshot: data/archives/pure-energy-yoga/site-event-200-2026-12-2026-12-19.pdf
+    note: >
+      Nieuwe editie "Yintensive Januari – April 2027 Amsterdam": 8 januari - 3
+      april 2027, €2897. Geen btw-vermelding.
 
 programs:
   - id: 200-yin
@@ -150,10 +161,8 @@ programs:
     price:
       amount_eur: 2897
       variants:
-        - { label: "1 module (50u)", amount_eur: 847 }
-        - { label: "2 modules (100u)", amount_eur: 1547 }
-        - { label: "3 modules (150u)", amount_eur: 2159 }
-        - { label: "4 modules (200u, volledige opleiding)", amount_eur: 2897 }
+        - label: "4 modules (200u, volledige opleiding)"
+          amount_eur: 2897
       vat: unknown
       published: yes
       includes: >
@@ -163,10 +172,12 @@ programs:
         (eventueel) het online examen
       excludes: "'The Complete Guide to Yin Yoga' (Bernie Clark) — zelf aanschaffen"
       note: >
-        €2897 voor de volledige 200u (4 modules), of per pakket/module
-        afzonderlijk; termijnbetaling mogelijk. GEEN btw-vermelding op de site →
-        vat unknown (§4.11), ondanks CRKBO-docentregistratie van Esther Scheen.
-      source: site-event-200-2026-06
+        €2897 voor de volledige 200u, ongewijzigd. In juni publiceerde de school
+        ook pakketprijzen per 1, 2 of 3 modules (€847 / €1547 / €2159,
+        site-event-200-2026-06); op de nieuwe evenementpagina staan die niet.
+        Geen btw-vermelding → vat unknown (§4.11), ondanks
+        CRKBO-docentregistratie van Esther Scheen.
+      source: site-event-200-2026-12
     hours_claimed:
       total: 200
       contact: null
@@ -227,7 +238,17 @@ programs:
           Gebundeld 20-daags 200u-cohort, Yogaschool Noord Amsterdam (25 sep
           2026 - 17 apr 2027): Basis (sep-okt) → Energie (okt-nov) → MFR/Myoyin
           (jan-feb 2027) → Qi Gong (apr 2027). Inschrijving + booking via host
-          yogaschoolnoord.nl; lead Esther Scheen + gastdocenten.
+          yogaschoolnoord.nl; lead Esther Scheen + gastdocenten. Stand
+          2026-12-19: de evenementpagina van deze editie toont nu alleen nieuwe
+          data. Niet als gedraaid vastgelegd: wij vonden geen pagina die zegt
+          dat deze editie heeft plaatsgevonden (§8).
+      - id: yin-2027-01-amsterdam
+        start: "2027-01"
+        end: "2027-04"
+        status: announced
+        source: site-event-200-2026-12
+        language: nl
+        note: "Yintensive: 8 januari - 3 april 2027, Amsterdam."
     teachers:
       - person_id: esther-scheen
         role: "lead teacher / eigenaar"

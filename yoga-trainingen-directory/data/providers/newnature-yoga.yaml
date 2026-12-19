@@ -48,7 +48,7 @@ founded_year:
   source: ya-register-2026-06
   note: "YA-RYS sinds juli 2019."
 depth: listed
-last_verified: "2026-06-25"
+last_verified: "2026-12-19"
 sources:
   - id: site-hatha-2026-06
     type: website
@@ -112,6 +112,29 @@ sources:
       bewijs is de gefilterde snapshot; Wayback overgeslagen voor
       crkbo.nl/Register/*.
     local_snapshot: data/archives/newnature-yoga/crkbo-register-2026-06-2026-06-27.pdf
+  - id: site-hatha-2026-12
+    type: website
+    url: https://newnatureyoga.com/hatha-yoga-opleiding-200-uur/
+    public_archive:
+      kind: archived
+      url: https://web.archive.org/web/20261219110946/https://newnatureyoga.com/hatha-yoga-opleiding-200-uur/
+    captured: "2026-12-19"
+    local_snapshot: data/archives/newnature-yoga/site-hatha-2026-12-2026-12-19.pdf
+    note: >
+      Vernieuwde pagina: €599 in één keer ("normaal €749") of 2 × €374,50;
+      "levenslange toegang". Noemt nu de btw-behandeling: "geregistreerd bij het
+      … CRKBO. Hierdoor wordt onze opleiding vrijgesteld van btw aangeboden."
+  - id: site-yin-2026-12
+    type: website
+    url: https://newnatureyoga.com/200-uur-yin-yoga-opleiding/
+    public_archive:
+      kind: archived
+      url: https://web.archive.org/web/20261219102428/https://www.newnatureyoga.com/.well-known/sgcaptcha/?r=%2Fonline-yin-yoga-opleiding%2F&y=ipr:207.241.239.65:1797675867.919
+    captured: "2026-12-19"
+    local_snapshot: data/archives/newnature-yoga/site-yin-2026-12-2026-12-19.pdf
+    note: >
+      Vernieuwde pagina: €599 in één keer ("normaal €749") of 2 × €374,50;
+      "onbeperkte toegang". Zelfde btw-vermelding als de Hatha-pagina.
 
 programs:
   - id: 200-hatha-online
@@ -144,21 +167,25 @@ programs:
     prerequisites_claimed: "geen; voor beginners én gevorderden, en voor wie de
       eigen practice wil verdiepen"
     price:
-      amount_eur: 449
+      amount_eur: 599
       variants:
-        - { label: "reguliere prijs", amount_eur: 599 }
-        - { label: "actieprijs (25% korting, t.t.v. capture)", amount_eur: 449 }
-      vat: unknown
+        - label: "in één keer"
+          amount_eur: 599
+        - label: "in twee termijnen (2 × €374,50)"
+          amount_eur: 749
+      vat: exempt_crkbo
       published: yes
       includes: >
         6 modules incl. downloadbaar materiaal/handboek, regelmatige quizzen &
         opdrachten, ondersteuning tijdens én na de opleiding, min. 2 jaar
         onbeperkte toegang (verlengbaar), YA-erkend certificaat
       note: >
-        €449 (van €599) als eenmalige aankoop (add-to-cart); termijnbetaling op
-        aanvraag. Geen btw-vermelding bij de prijs → vat unknown (§4.11),
-        ondanks CRKBO-Instelling.
-      source: site-hatha-2026-06
+        €599 in één keer, door de school gepresenteerd als korting op €749; in
+        twee termijnen €749. PRIJS BEWOGEN: in juni 2026 was het €449 (actie)
+        met €599 als reguliere prijs. Btw: de pagina stelt nu zelf dat de
+        opleiding vrijgesteld van btw wordt aangeboden → exempt_crkbo
+        (waargenomen, §4.11); in juni stond er niets over btw.
+      source: site-hatha-2026-12
     hours_claimed:
       total: 200
       contact: null
@@ -229,21 +256,25 @@ programs:
     prerequisites_claimed: "geen; voor beginners én gevorderden, en voor wie de
       eigen Yin-practice wil verdiepen"
     price:
-      amount_eur: 449
+      amount_eur: 599
       variants:
-        - { label: "reguliere prijs", amount_eur: 599 }
-        - { label: "actieprijs (t.t.v. capture)", amount_eur: 449 }
-      vat: unknown
+        - label: "in één keer"
+          amount_eur: 599
+        - label: "in twee termijnen (2 × €374,50)"
+          amount_eur: 749
+      vat: exempt_crkbo
       published: yes
       includes: >
         6 modules incl. downloadbaar materiaal, handboek (250 pp), regelmatige
         quizzen & opdrachten, ondersteuning tijdens én na de opleiding, min. 2
         jaar onbeperkte toegang, YA-erkend certificaat
       note: >
-        €449 (van €599) als eenmalige aankoop; termijnbetaling mogelijk. Geen
-        btw-vermelding bij de prijs → vat unknown (§4.11), ondanks
-        CRKBO-Instelling.
-      source: site-yin-2026-06
+        €599 in één keer, door de school gepresenteerd als korting op €749; in
+        twee termijnen €749. PRIJS BEWOGEN: in juni 2026 was het €449 (actie)
+        met €599 als reguliere prijs. Btw: de pagina stelt nu zelf dat de
+        opleiding vrijgesteld van btw wordt aangeboden → exempt_crkbo
+        (waargenomen, §4.11); in juni stond er niets over btw.
+      source: site-yin-2026-12
     hours_claimed:
       total: 200
       contact: null

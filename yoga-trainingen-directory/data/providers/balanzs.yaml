@@ -53,7 +53,7 @@ founded_year:
   note: "Balanzs gestart in 2011 door Menno & Zsoka Bernard (1 studio Den Haag →
     100+ docenten/medewerkers); YA-RYS sinds 2016."
 depth: listed
-last_verified: "2026-06-20"
+last_verified: "2026-12-19"
 sources:
   - id: site-denhaag-2026-06
     type: website
@@ -139,6 +139,42 @@ sources:
       aanbetaling; annuleringsstaffel (≥12 wkn 50%, 6-12 wkn 50%, 1-6 wkn 70%,
       <1 wk geen restitutie).
     local_snapshot: data/archives/balanzs/terms-2026-06-2026-06-20.pdf
+  - id: site-denhaag-2026-12
+    type: website
+    url: https://balanzs.nl/trainingen/200h-den-haag/
+    public_archive:
+      kind: archived
+      url: https://web.archive.org/web/20261219101439/https://balanzs.nl/trainingen/200h-den-haag/
+    captured: "2026-12-19"
+    local_snapshot: data/archives/balanzs/site-denhaag-2026-12-2026-12-19.pdf
+    note: >
+      Den Haag, hercapture: data 2026-2027 en prijzen ongewijzigd.
+      Termijnbetaling heet hier nu "Prijs + € 100,-", terwijl de andere
+      locatiepagina's nog € 3.400,- noemen.
+  - id: site-utrecht-2026-12
+    type: website
+    url: https://balanzs.nl/trainingen/200h-utrecht/
+    public_archive:
+      kind: archived
+      url: https://web.archive.org/web/20261219101645/https://balanzs.nl/trainingen/200h-utrecht/
+    captured: "2026-12-19"
+    local_snapshot: data/archives/balanzs/site-utrecht-2026-12-2026-12-19.pdf
+    note: >
+      Utrecht: data gepubliceerd, start 5 maart 2027 (was "January 2027"),
+      laatste weekend 15-16 januari 2028. Vroegboek tot 13 februari 2027.
+  - id: site-rotterdam-2026-12
+    type: website
+    url: https://balanzs.nl/trainingen/200-hour-teacher-training/
+    public_archive:
+      kind: archived
+      url: https://web.archive.org/web/20261219101741/https://balanzs.nl/trainingen/200-hour-teacher-training/
+    captured: "2026-12-19"
+    local_snapshot: data/archives/balanzs/site-rotterdam-2026-12-2026-12-19.pdf
+    note: >
+      Rotterdam: data gepubliceerd, start 12 maart 2027 (was "January 2027"),
+      laatste weekend 22-23 januari 2028. Vroegboek t/m 12 februari 2027. De
+      pagina noemt twee regelingen voor termijnbetaling: € 3.400,- en "Prijs + €
+      100,-".
 
 programs:
   - id: 200-vinyasa-yin
@@ -259,21 +295,30 @@ programs:
         status: announced
         source: site-denhaag-2026-06
         language: nl
-        note: "Den Haag (Laan van NOI); online opening 6 okt, 10 weekenden okt 2026–jul
-          2027; examen 22 jan 2027; open dagen 5 jul/6 sep 2026."
-      - id: balanzs-utrecht-2027-01
-        start: "2027-01"
+        note: >
+          Den Haag (Laan van NOI); online opening 6 okt, 10 weekenden okt
+          2026–jul 2027; examen 22 jan 2027; open dagen 5 jul/6 sep 2026. Stand
+          2026-12-19: de data staan ongewijzigd op de pagina. Niet als gedraaid
+          vastgelegd: wij vonden geen pagina die zegt dat deze editie heeft
+          plaatsgevonden (§8).
+      - id: balanzs-utrecht-2027-03
+        start: "2027-03"
+        end: "2028-01"
         status: announced
-        source: site-utrecht-2026-06
+        source: site-utrecht-2026-12
         language: nl
-        note: "Utrecht (Oudegracht); start jan 2027, exacte data volgen later; open dag
-          8 feb."
-      - id: balanzs-rotterdam-2027-01
-        start: "2027-01"
+        note: >
+          Utrecht: 10 weekenden, 5-7 mrt 2027 t/m 15-16 jan 2028; examen 25 juni
+          2027. In juni was nog januari 2027 aangekondigd.
+      - id: balanzs-rotterdam-2027-03
+        start: "2027-03"
+        end: "2028-01"
         status: announced
-        source: site-rotterdam-2026-06
+        source: site-rotterdam-2026-12
         language: nl
-        note: "Rotterdam (Kleiweg); start jan 2027, exacte data volgen later."
+        note: >
+          Rotterdam: 10 weekenden, 12-14 mrt 2027 t/m 22-23 jan 2028; examen 9
+          juli 2027. In juni was nog januari 2027 aangekondigd.
     teachers:
       - person_id: andre-louis
         role: "TT-directeur; Vinyasa/Power/Hot"

@@ -70,6 +70,11 @@
       "lon": 4.293,
       "provincie": "Zuid-Holland"
     },
+    "Deventer": {
+      "lat": 52.2501,
+      "lon": 6.1927,
+      "provincie": "Overijssel"
+    },
     "Doorwerth": {
       "lat": 51.974,
       "lon": 5.7864,
@@ -209,6 +214,11 @@
       "lat": 52.8534,
       "lon": 6.6051,
       "provincie": "Drenthe"
+    },
+    "Wijlre": {
+      "lat": 50.8329,
+      "lon": 5.889,
+      "provincie": "Limburg"
     },
     "Woerden": {
       "lat": 52.0863,

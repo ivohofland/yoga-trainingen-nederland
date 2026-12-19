@@ -36,7 +36,7 @@
  * under this fixture: that record now prices € 1.530 PER STUDIEJAAR over three years (the
  * € 4.590 it used to carry was our own multiplication, stored). The guards below caught
  * that in as many words rather than silently constructing some other case — which is what
- * they are for. Re-based on Dru Yoga's 200-uurs, which publishes € 2.961 as a whole-course
+ * they are for. Re-based on Dru Yoga's 200-uurs, which publishes its price as a whole-course
  * total and 220 contacturen.
  *
  * The ids are nobody's: no assertion made against this fixture is a statement about a

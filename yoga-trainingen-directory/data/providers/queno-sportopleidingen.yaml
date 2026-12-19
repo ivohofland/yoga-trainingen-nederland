@@ -79,7 +79,7 @@ founded_year:
     Footer van de CYT-pagina: "QUENO Sportopleidingen is in 2005 opgericht door
     Annemiek Smegen…". Niet tegen KvK of een andere bron gecontroleerd.
 depth: listed
-last_verified: "2026-07-11"
+last_verified: "2026-12-19"
 
 sources:
   - id: site-cyt-2026-07
@@ -116,6 +116,20 @@ sources:
       API; het bewijs is de gefilterde, gedateerde lokale snapshot (§4.11).
       Wayback wordt overgeslagen voor crkbo.nl/Register/*.
     local_snapshot: data/archives/queno-sportopleidingen/crkbo-register-2026-07-2026-07-11.pdf
+  - id: agenda-2026-12
+    type: website
+    url: https://quenosportopleidingen.nl/agenda/
+    public_archive:
+      kind: archived
+      url: https://web.archive.org/web/20261219102840/https://quenosportopleidingen.nl/agenda/
+    captured: "2026-12-19"
+    local_snapshot: data/archives/queno-sportopleidingen/agenda-2026-12-2026-12-19.pdf
+    note: >
+      De agenda met prijzen, waar de trajectpagina naar verwijst en die in juli
+      nog niet was vastgelegd. "CYT Yin Yoga 200 uur Yoga Alliance International
+      €2.423,00" staat er als één product; voor de Hatha-, Power- en
+      500-uurstrajecten staan alleen losse opleidingen, zoals Docent Hatha Yoga
+      €598,00. Geen btw-vermelding bij de prijzen.
 
 # De losse opleidingen waaruit de trajecten zijn opgebouwd. Namen verbatim van de
 # CYT-pagina. GEEN uren en GEEN prijzen: de pagina noemt die niet (ze staan "zie
@@ -194,25 +208,15 @@ programs:
       mode: hybrid
       structure: modular
     price:
-      amount_eur: null
+      amount_eur: 2423
       vat: unknown
-      published: unknown
+      published: yes
       note: >
-        De pagina noemt GEEN opleidingsprijs: "De kosten die je maakt zijn de
-        kosten van de opleidingen (zie agenda) en €225,- voor je begeleiding
-        (small group gesprek bij de start) nakijken theorie en praktijk examen
-        en fee voor India." Wat je betaalt is dus: de losse opleidingen (prijzen
-        op de agenda-pagina, die NIET is gearchiveerd) plus €225 begeleiding.
-        Geen bedrag, geen totaal, geen prijsband. `period` blijft bewust op de
-        default (`total`) en NIET op `per_module`: dat laatste betekent in dit
-        model dat wij de moduleprijzen hébben en het totaal eruit optellen (§6,
-        v0.8) — en deze trajecten zijn een menu van los verkochte opleidingen
-        waarvan we geen enkele prijs hebben. `published: unknown` en NIET
-        `not_published`: dat zou een bevinding over QUENO zijn, en de agenda
-        hebben wíj niet onderzocht — het gat is het onze. `vat: unknown`
-        (§4.11): het artefact noemt btw nergens; de enige CRKBO-vermelding is
-        een footer-regel naast het straatadres, en dat is geen btw-uitspraak.
-      source: site-cyt-2026-07
+        €2.423,00 voor "CYT Yin Yoga 200 uur Yoga Alliance International" op de
+        agenda. Of de €225 voor begeleiding, examen en fee die de trajectpagina
+        noemt daarin zit, staat er niet. Geen btw-vermelding → vat unknown
+        (§4.11).
+      source: agenda-2026-12
     hours_claimed:
       total: 200
       contact: null
@@ -308,7 +312,10 @@ programs:
         betekenen dat wij de moduleprijzen hebben en het totaal optellen, en die
         hebben we niet. `published: unknown`, niet `not_published`: wij hebben
         de agenda niet onderzocht. `vat: unknown` (§4.11): geen btw-vermelding
-        op het artefact.
+        op het artefact. Stand 2026-12-19: de agenda is nu wel vastgelegd
+        (agenda-2026-12). Daar staat geen prijs voor dit traject als geheel,
+        alleen voor losse opleidingen; welke daarvan samen het traject vormen
+        hebben wij nog niet uitgezocht.
       source: site-cyt-2026-07
     hours_claimed:
       total: 200
@@ -396,7 +403,10 @@ programs:
         agenda-pagina. `period` blijft op de default (`total`), niet
         `per_module`: we hebben geen enkele moduleprijs, dus valt er niets op te
         tellen. `published: unknown` (ons gat, geen bevinding over QUENO); `vat:
-        unknown` (§4.11): geen btw-vermelding op het artefact.
+        unknown` (§4.11): geen btw-vermelding op het artefact. Stand 2026-12-19:
+        de agenda is nu wel vastgelegd (agenda-2026-12). Daar staat geen prijs
+        voor dit traject als geheel, alleen voor losse opleidingen; welke
+        daarvan samen het traject vormen hebben wij nog niet uitgezocht.
       source: site-cyt-2026-07
     hours_claimed:
       total: 200
@@ -482,7 +492,10 @@ programs:
         vastgelegd: geen bedrag, geen totaal, geen prijsband. `period` blijft op
         de default (`total`), niet `per_module`: er is geen enkele moduleprijs
         om mee op te tellen. `published: unknown` (ons gat); `vat: unknown`
-        (§4.11): geen btw-vermelding op het artefact.
+        (§4.11): geen btw-vermelding op het artefact. Stand 2026-12-19: de
+        agenda is nu wel vastgelegd (agenda-2026-12). Daar staat geen prijs voor
+        dit traject als geheel, alleen voor losse opleidingen; welke daarvan
+        samen het traject vormen hebben wij nog niet uitgezocht.
       source: site-cyt-2026-07
     hours_claimed:
       total: 500

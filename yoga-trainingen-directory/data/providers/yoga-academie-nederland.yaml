@@ -26,7 +26,7 @@ registrations:
     verified_in_register: "yes"
     source: vyn-register-2026-06
 depth: listed
-last_verified: "2026-06-12"
+last_verified: "2026-12-19"
 sources:
   - id: site-2026-06
     type: website
@@ -75,10 +75,23 @@ sources:
       gelinkte PDF is precies het artefact dat een aanbieder ongemerkt kan
       vervangen: de lokale kopie (+ SHA-256, gedateerd door git) is het bewijs.
       De eerste capture-poging op 2026-07-12 werd door Wayback geweigerd
-      ('already captured 1 times today, which is a daily limit we have set
-      for that Resource type'); een herindiening slaagde op 2026-07-14 (zie
+      ('already captured 1 times today, which is a daily limit we have set for
+      that Resource type'); een herindiening slaagde op 2026-07-14 (zie
       public_archive)."
     local_snapshot: data/archives/yoga-academie-nederland/datakosten-pdf-2026-07-2026-07-14.pdf
+  - id: datakosten-pdf-2026-12
+    type: website
+    url: https://yoga-academie.nl/.cm4all/uproc.php/0/YAN_datakosten.pdf
+    public_archive:
+      kind: archived
+      url: https://web.archive.org/web/20260714093940/https://yoga-academie.nl/.cm4all/mediadb/YAN_datakosten.pdf
+    captured: "2026-12-19"
+    local_snapshot: data/archives/yoga-academie-nederland/datakosten-pdf-2026-12-2026-12-19.pdf
+    note: >
+      Hercapture: tekst ongewijzigd ten opzichte van juli 2026. Alle prijzen
+      gelijk; "op dit moment zijn er geen data gepland voor nieuwe groepen". De
+      publieke kopie is die van 14 juli 2026: het bestand van 19 december is
+      daar byte voor byte gelijk aan (zelfde SHA-256).
 
 # Moduleprijzen: alle acht staan in de datakosten-PDF, onder "KOSTEN MODULES 300
 # UUR". Geen BTW-vermelding op het hele document — vat blijft dus `unknown`, óók
@@ -206,7 +219,7 @@ programs:
         vat blijft daarom `unknown` (spec §4.11: niet afleiden uit de
         CRKBO-registratie). Losse modules staan er ook in (zie modules[]): samen
         € 5.870,-, dus de bundel ligt € 775,- lager."
-      source: datakosten-pdf-2026-07
+      source: datakosten-pdf-2026-12
     hours_claimed:
       total: 300
       contact: null

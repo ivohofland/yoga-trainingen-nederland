@@ -7,6 +7,8 @@ status: active
 locations:
   - city: Amsterdam
     address: "Blankenstraat 166, 1018 SG"
+  - city: Deventer
+    note: de Yogatuin; tweede opleidingslocatie
 crkbo:
   registered: "yes"
   register: instelling
@@ -20,7 +22,7 @@ crkbo:
     site-vermelding; nog te bevestigen in CRKBO-register op juridische naam.
 registrations: [] # GEEN YA of VYN: eigen methode/certificering (CAY)
 depth: listed
-last_verified: "2026-06-13"
+last_verified: "2026-12-19"
 sources:
   - id: site-2026-06
     type: website
@@ -32,6 +34,20 @@ sources:
     note: "JS-gerenderd; uitgelezen via browser; lokale kopie via archiveerscript
       essentieel"
     local_snapshot: data/archives/critical-alignment/site-2026-06-2026-06-13.pdf
+  - id: site-2026-12
+    type: website
+    url: https://criticalalignment.nl/lerarenopleiding/yoga-lerarenopleiding/
+    public_archive:
+      kind: archived
+      url: https://web.archive.org/web/20261219101538/https://criticalalignment.nl/lerarenopleiding/yoga-lerarenopleiding/
+    captured: "2026-12-19"
+    local_snapshot: data/archives/critical-alignment/site-2026-12-2026-12-19.pdf
+    note: >
+      Hercapture. "In september 2027 start in de Yogatuin opnieuw de tweejarige
+      opleiding tot Critical Alignment Yogadocent" (Deventer; docenten Selle
+      Postma en Sonja Gerritsen). Voor Amsterdam: volgende start in 2028, kosten
+      en data nog niet bekend. De aankondiging van een Engelstalige opleiding in
+      oktober 2026 staat er niet meer.
 
 programs:
   - id: cay-lerarenopleiding
@@ -125,6 +141,14 @@ programs:
       bindende externe arbiter (Alma Netten). Dit is exact het materiaal dat
       elders ontbreekt. (editorial = expliciete observatie, gescheiden van de
       feiten hierboven)
+    cohorts:
+      - id: cay-deventer-2027-09
+        start: "2027-09"
+        status: announced
+        source: site-2026-12
+        language: nl
+        note: "Tweejarige opleiding in de Yogatuin, Deventer. Een prijs staat niet op
+          deze pagina."
 
 people:
   - id: gert-van-leeuwen

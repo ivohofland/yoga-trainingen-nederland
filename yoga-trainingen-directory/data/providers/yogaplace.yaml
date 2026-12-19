@@ -8,9 +8,10 @@ locations:
   - city: Sittard
     address: "Rijksweg Zuid 43"
     note: "studio + Academy; trainingsweekenden van de 200u-opleiding"
-  - city: Belfeld
-    address: "Landgoed Leonardushoeve"
-    note: "interne (residentiële) trainingsweek van de 200u-opleiding"
+  - city: Wijlre
+    address: "Hof de Brulle"
+    note: "interne (residentiële) trainingsweek van de 200u-opleiding in 2027; in
+      juni 2026 was Landgoed Leonardushoeve in Belfeld aangekondigd"
 crkbo:
   registered: unknown
   checked: "2026-06-20"
@@ -38,7 +39,7 @@ registrations:
 legal:
   legal_name: "Yogaplace Academy"
 depth: listed
-last_verified: "2026-06-20"
+last_verified: "2026-12-19"
 sources:
   - id: site-2026-06
     type: website
@@ -76,6 +77,19 @@ sources:
       permalink; bewijs is de gefilterde (lege) snapshot; Wayback overgeslagen
       voor crkbo.nl/Register/*.
     local_snapshot: data/archives/yogaplace/crkbo-register-2026-06-2026-06-20.pdf
+  - id: site-2026-12
+    type: website
+    url: https://yogaplace.nl/academy/opleidingen/yoga-docentenopleiding/
+    public_archive:
+      kind: archived
+      url: https://web.archive.org/web/20261219105111/https://yogaplace.nl/academy/opleidingen/yoga-docentenopleiding/
+    captured: "2026-12-19"
+    local_snapshot: data/archives/yogaplace/site-2026-12-2026-12-19.pdf
+    note: >
+      Opzet gewijzigd: "Tien maanden, met acht trainingsweekenden en één interne
+      trainingsweek" (was acht maanden en zeven weekenden), trainingsweek nu in
+      Hof de Brulle te Wijlre (was Belfeld). Data 2027 gepubliceerd. Prijs
+      ongewijzigd: € 3695,- all-in incl. 21% btw.
 
 programs:
   - id: 200-ashtanga
@@ -100,7 +114,7 @@ programs:
     delivery:
       mode: in_person
       structure: mixed
-      duration_months_min: 8
+      duration_months_min: 10
       language: nl
     prerequisites_claimed: "toelating via inschrijfprocedure; optionele Pre-teacher
       training vooraf (sep 2026)"
@@ -111,7 +125,7 @@ programs:
       includes: "all-in inclusief retreat (interne residentiële trainingsweek)"
       note: "€ 3695 all-in, incl. 21% btw. Studiebeurs mogelijk (1 mnd voor aanvang
         bekend)."
-      source: site-2026-06
+      source: site-2026-12
     hours_claimed:
       total: 200
       contact: null
@@ -119,12 +133,12 @@ programs:
       supervised_teaching_practice: null
       breakdown_published: not_published
       contact_published: not_published
-      source: site-2026-06
+      source: site-2026-12
       note: >
-        200u over 8 maanden: 7 trainingsweekenden (Sittard) + 1 interne
-        residentiële week (Belfeld). Geen uren-uitsplitsing gepubliceerd.
-        "Praktijkstage bij een erkende yogaschool" = begeleide lespraktijk, niet
-        gekwantificeerd. Bevat ook mentoring + intervisie.
+        200u over 10 maanden: 8 trainingsweekenden (Sittard) + 1 interne
+        trainingsweek (Wijlre). Geen uren-uitsplitsing gepubliceerd.
+        "Praktijkstage bij een erkende yogaschool" is begeleide lespraktijk,
+        niet gekwantificeerd.
     assessment_described:
       exists: not_published
       quote: "Na afronding van deze yogaopleiding ontvang je een officieel certificaat
@@ -138,10 +152,12 @@ programs:
       - id: yogaplace-2027-03
         start: "2027-03"
         status: announced
-        source: site-2026-06
+        source: site-2026-12
         language: nl
-        note: "Start maart 2027, 8 maanden; inschrijving sluit 5 feb 2027; optionele
-          Pre-teacher training sep 2026."
+        note: >
+          6-7 maart t/m 11-12 december 2027, interne trainingsweek 25 juni - 1
+          juli; inschrijving sluit 5 februari 2027.
+        end: "2027-12"
     teachers:
       - person_id: manon-simonis
         role: "founder, primary teacher & hoofddocent"

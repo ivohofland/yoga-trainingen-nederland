@@ -57,7 +57,7 @@ founded_year:
   note: "Jasper Kok richtte Gian Instituut op in 2015 (start met de Kundalini Yoga
     Coaching Level 1); de YA-RYS-200 dateert pas van okt 2023."
 depth: listed
-last_verified: "2026-06-27"
+last_verified: "2026-12-19"
 sources:
   - id: site-ytt-2026-06
     type: website
@@ -115,6 +115,18 @@ sources:
       Register zonder permalink; bewijs is de gefilterde snapshot; Wayback
       overgeslagen voor crkbo.nl/Register/*.
     local_snapshot: data/archives/gian-instituut/crkbo-register-2026-06-2026-06-28.pdf
+  - id: site-ytt-2026-12
+    type: website
+    url: https://gurugian.nl/ky-teachertraining/
+    public_archive:
+      kind: archived
+      url: https://web.archive.org/web/20261219102226/https://gurugian.nl/ky-teachertraining/
+    captured: "2026-12-19"
+    local_snapshot: data/archives/gian-instituut/site-ytt-2026-12-2026-12-19.pdf
+    note: >
+      Editie 2027-2028: 9-12 sep en 3-7 nov 2027, 20-26 mrt en 15-18 jun 2028.
+      "Early Bird prijs €3897,- … alleen geldig tot 1 mei!", normale prijs €
+      4197,-. Geen btw-vermelding.
 
 programs:
   - id: 200-ky-teachertraining
@@ -172,10 +184,15 @@ programs:
       excludes: "geen — gepresenteerd als all-in (studiemateriaal, overnachtingen,
         eten inbegrepen)"
       note: >
-        €4197 all-in; betaling in 6 of 12 termijnen mogelijk. Geen
-        btw-vermelding bij de prijs → vat unknown (§4.11), ondanks
-        CRKBO-Instelling.
-      source: site-ytt-2026-06
+        €4197 all-in (ongewijzigd), early bird €3897 tot 1 mei; betaling in 6 of
+        12 termijnen mogelijk. Geen btw-vermelding bij de prijs → vat unknown
+        (§4.11), ondanks CRKBO-Instelling.
+      source: site-ytt-2026-12
+      variants:
+        - label: "normale prijs"
+          amount_eur: 4197
+        - label: "early bird (tot 1 mei)"
+          amount_eur: 3897
     hours_claimed:
       total: 200
       contact: null
@@ -215,9 +232,21 @@ programs:
         status: announced
         source: site-ytt-2026-06
         language: nl
-        note: "4 blokken: 27-30 aug 2026, 8-12 nov 2026, 6-12 feb 2027, 17-20 jun 2027
-          (Dopersduin, Schoorl)."
+        note: >
+          4 blokken: 27-30 aug 2026, 8-12 nov 2026, 6-12 feb 2027, 17-20 jun
+          2027 (Dopersduin, Schoorl). Stand 2026-12-19: de pagina toont alleen
+          nog 2027-2028. Niet als gedraaid vastgelegd: wij vonden geen pagina
+          die zegt dat deze editie heeft plaatsgevonden (§8).
         lead_teachers: [ "jasper-kok" ]
+      - id: ky-2027-09
+        start: "2027-09"
+        end: "2028-06"
+        status: announced
+        source: site-ytt-2026-12
+        language: nl
+        lead_teachers:
+          - jasper-kok
+        note: "4 blokken: 9-12 sep 2027, 3-7 nov 2027, 20-26 mrt 2028, 15-18 jun 2028."
     teachers:
       - person_id: jasper-kok
         role: "hoofddocent / oprichter"
