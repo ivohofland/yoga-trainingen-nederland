@@ -287,14 +287,15 @@ programs:
           zegt dat deze editie heeft plaatsgevonden (§8).
       - id: vinyasa-2026-08-leeuwarden
         start: "2026-09"
-        status: confirmed_ran
+        status: started
         source: club-yoga-2026-12
         language: nl
         note: >
           Gastlocatie Club Yoga Leeuwarden meldt: "De laatste vinyasa opleiding
           is gestart in september 2026." In juni kondigde DNYS de start aan voor
           15 aug 2026; de startmaand hier volgt de pagina die zegt dat hij
-          begonnen is. DNYS noemt daarnaast een "Leeuwarden tweede start (9
+          begonnen is. Gestart, niet afgerond: de opleiding loopt nog (v0.16).
+          DNYS noemt daarnaast een "Leeuwarden tweede start (9
           oktober)"; of die groep is doorgegaan staat nergens.
       - id: vinyasa-2027-01-adam
         start: "2027-01"

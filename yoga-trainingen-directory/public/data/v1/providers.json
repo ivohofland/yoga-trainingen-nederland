@@ -1011,10 +1011,9 @@
             {
               "id": "c-2027-05",
               "start": "2027-05",
-              "end": "2027-05",
               "status": "announced",
               "source": "site-2026-12",
-              "note": "10 - 30 mei 2027 volgens de opleidingspagina; de datapagina (data-2026-12) noemt voor deze groep 17 mei - 6 juni 2027. Beide staan online; welke geldt is niet vast te stellen.\n"
+              "note": "10 - 30 mei 2027 volgens de opleidingspagina; de datapagina (data-2026-12) noemt voor deze groep 17 mei - 6 juni 2027. Beide staan online; welke geldt is niet vast te stellen, dus geen einddatum (v0.16).\n"
             },
             {
               "id": "c-2027-08",
@@ -2919,10 +2918,10 @@
             {
               "id": "vinyasa-2026-08-leeuwarden",
               "start": "2026-09",
-              "status": "confirmed_ran",
+              "status": "started",
               "source": "club-yoga-2026-12",
               "language": "nl",
-              "note": "Gastlocatie Club Yoga Leeuwarden meldt: \"De laatste vinyasa opleiding is gestart in september 2026.\" In juni kondigde DNYS de start aan voor 15 aug 2026; de startmaand hier volgt de pagina die zegt dat hij begonnen is. DNYS noemt daarnaast een \"Leeuwarden tweede start (9 oktober)\"; of die groep is doorgegaan staat nergens.\n"
+              "note": "Gastlocatie Club Yoga Leeuwarden meldt: \"De laatste vinyasa opleiding is gestart in september 2026.\" In juni kondigde DNYS de start aan voor 15 aug 2026; de startmaand hier volgt de pagina die zegt dat hij begonnen is. Gestart, niet afgerond: de opleiding loopt nog (v0.16). DNYS noemt daarnaast een \"Leeuwarden tweede start (9 oktober)\"; of die groep is doorgegaan staat nergens.\n"
             },
             {
               "id": "vinyasa-2027-01-adam",
@@ -4330,10 +4329,10 @@
               "id": "vinyasa-2026-03",
               "start": "2026-03",
               "end": "2026-12",
-              "status": "confirmed_ran",
+              "status": "announced",
               "source": "site-2026-06",
               "language": "nl",
-              "note": "21 mrt - 13 dec 2026, 10 weekenden; pagina markeert deze groep als VOL."
+              "note": "21 mrt - 13 dec 2026, 10 weekenden; pagina markeert deze groep als VOL. Vol is niet gestart: aangekondigd tot een bron zegt dat de groep begon (v0.16)."
             },
             {
               "id": "vinyasa-2027-03",
@@ -9610,7 +9609,7 @@
               "id": "hatha-2025-08",
               "start": "2025-08",
               "end": "2026-06",
-              "status": "confirmed_ran",
+              "status": "started",
               "source": "ya-register-2026-06",
               "language": "en",
               "note": "YA-register: 30 aug 2025 - 28 jun 2026 (Hatha & Tantra focus); loopt."
@@ -9619,7 +9618,7 @@
               "id": "hatha-2026-02",
               "start": "2026-02",
               "end": "2027-01",
-              "status": "confirmed_ran",
+              "status": "started",
               "source": "ya-register-2026-06",
               "language": "nl",
               "note": "YA-register: 7 feb 2026 - 10 jan 2027; gestart (feb 2026)."
@@ -11407,10 +11406,10 @@
               "id": "vinyasa-2025-10",
               "start": "2025-10",
               "end": "2026-05",
-              "status": "confirmed_ran",
+              "status": "announced",
               "source": "site-vinyasa-2026-06",
               "language": "en",
-              "note": "Start 4 okt 2025, 12 weekenden t/m examen/graduation 16-17 mei 2026; volledige datumlijst gepubliceerd. Pagina: 'This training is fully booked'."
+              "note": "Start 4 okt 2025, 12 weekenden t/m examen/graduation 16-17 mei 2026; volledige datumlijst gepubliceerd. Pagina: 'This training is fully booked'. Volgeboekt en een rooster zeggen niet dat de groep begon: aangekondigd (v0.16)."
             },
             {
               "id": "vinyasa-2026-10",
@@ -14529,7 +14528,7 @@
             "modules_sold_separately": "yes",
             "modules_sold_separately_note": "\"Individual Modules: attend the specific module that speaks to you\"; elke module heeft een eigen prijs.",
             "bundle_price_below_sum": "yes",
-            "bundle_price_below_sum_note": "\"The full package always costs less than buying every module separately\" (bewering van de school, niet nagerekend).",
+            "bundle_price_below_sum_note": "Nagerekend op de prijzen in site-300-2026-12 (onze som, niet hun cijfer): 9 modules van 25 uur (EB1 €325 t/m EB4 €395) + Inner Compass (EB1 €1.350 t/m regulier €1.500) + Integration (EB1 €425 t/m regulier €495) = €4.700 (alle laagste tarieven) tot €5.550 (alle hoogste). Het pakket kost €3.495 tot €3.995. Ook het duurste pakket ligt onder de goedkoopste modulesom (€3.995 < €4.700), dus \"yes\" in elke combinatie van tarieven. De besparingen die de school zelf noemt (\"up to €1.784 less at the earliest tier\", \"at the regular prices you save €2.125\") komen niet overeen met deze som (€1.205 en €1.555); wij nemen hun bedragen niet over.\n",
             "source": "site-300-2026-12"
           },
           "assessment_described": {
@@ -14566,14 +14565,14 @@
             {
               "id": "300-2026-02",
               "start": "2026-02",
-              "status": "confirmed_ran",
+              "status": "started",
               "source": "site-300-2026-12",
               "price_at_time": {
                 "amount_eur": 3950,
                 "vat": "exempt_crkbo"
               },
               "language": "en",
-              "note": "De eerste ronde, gestart in 2026. De school schrijft in december 2026: \"Our current cohort is still mid-journey — deep in their Personal Projects\". De startmaand februari is de in juni aangekondigde.\n"
+              "note": "De eerste ronde, gestart in 2026. De school schrijft in december 2026: \"Our current cohort is still mid-journey — deep in their Personal Projects\". De startmaand februari is de in juni aangekondigde. Gestart, niet afgerond (v0.16).\n"
             },
             {
               "id": "300-2027-04",

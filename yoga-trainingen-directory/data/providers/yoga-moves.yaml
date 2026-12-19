@@ -372,8 +372,16 @@ programs:
       modules_sold_separately_note: '"Individual Modules: attend the specific module
         that speaks to you"; elke module heeft een eigen prijs.'
       bundle_price_below_sum: yes
-      bundle_price_below_sum_note: '"The full package always costs less than buying
-        every module separately" (bewering van de school, niet nagerekend).'
+      bundle_price_below_sum_note: >
+        Nagerekend op de prijzen in site-300-2026-12 (onze som, niet hun cijfer):
+        9 modules van 25 uur (EB1 €325 t/m EB4 €395) + Inner Compass (EB1 €1.350
+        t/m regulier €1.500) + Integration (EB1 €425 t/m regulier €495) = €4.700
+        (alle laagste tarieven) tot €5.550 (alle hoogste). Het pakket kost €3.495
+        tot €3.995. Ook het duurste pakket ligt onder de goedkoopste modulesom
+        (€3.995 < €4.700), dus "yes" in elke combinatie van tarieven. De
+        besparingen die de school zelf noemt ("up to €1.784 less at the earliest
+        tier", "at the regular prices you save €2.125") komen niet overeen met
+        deze som (€1.205 en €1.555); wij nemen hun bedragen niet over.
       source: site-300-2026-12
     assessment_described:
       exists: yes
@@ -409,13 +417,14 @@ programs:
     cohorts:
       - id: 300-2026-02
         start: "2026-02"
-        status: confirmed_ran
+        status: started
         source: site-300-2026-12
         language: en
         note: >
           De eerste ronde, gestart in 2026. De school schrijft in december 2026:
           "Our current cohort is still mid-journey — deep in their Personal
           Projects". De startmaand februari is de in juni aangekondigde.
+          Gestart, niet afgerond (v0.16).
         price_at_time:
           amount_eur: 3950
           vat: exempt_crkbo

@@ -188,13 +188,13 @@ programs:
         note: "29 maart - 18 april 2027."
       - id: c-2027-05
         start: "2027-05"
-        end: "2027-05"
         status: announced
         source: site-2026-12
         note: >
           10 - 30 mei 2027 volgens de opleidingspagina; de datapagina
           (data-2026-12) noemt voor deze groep 17 mei - 6 juni 2027. Beide staan
-          online; welke geldt is niet vast te stellen.
+          online; welke geldt is niet vast te stellen, dus geen einddatum
+          (v0.16).
       - id: c-2027-08
         start: "2027-08"
         end: "2027-08"

@@ -823,6 +823,7 @@
                       "type": "string",
                       "enum": [
                         "announced",
+                        "started",
                         "confirmed_ran",
                         "cancelled",
                         "unknown"
