@@ -10,6 +10,7 @@ import {
   cohortLabel,
   nextCohortLabel,
   toProviderView,
+  priceVariantCount,
   type KeyValueRow,
 } from "./presenters";
 import { pphQuad, priceAmountIsOurGap, priceQuad } from "./rules";
@@ -1168,6 +1169,7 @@ test("RECORD: an announced cohort is never labelled as one that ran — on the r
   // constructible at all, and this test pins the one function that writes it.
   let announced = 0;
   let ran = 0;
+  let started = 0;
   let cancelled = 0;
   for (const p of providers) {
     for (const prog of toProviderView(p).programs) {
@@ -1187,6 +1189,13 @@ test("RECORD: an announced cohort is never labelled as one that ran — on the r
           assert.match(c.label, /gedraaid/, `${where}: confirmed to have run, and the label does not say so`);
           ran++;
         }
+        if (c.status === "started") {
+          // v0.16: begun is not completed — the label says it started, never that it ran.
+          assert.match(c.label, /gestart/, `${where}: started, and the label does not say so`);
+          assert.doesNotMatch(c.label, /gedraaid|aangekondigd/,
+            `${where}: a cohort that only STARTED, presented as one that ran or as an announcement`);
+          started++;
+        }
         if (c.status === "cancelled") cancelled++;
         // The date is still there — the status replaces nothing.
         assert.ok(c.label.includes(formatMonth(c.start.slice(0, 7))), `${where}: the label lost its date`);
@@ -1197,7 +1206,8 @@ test("RECORD: an announced cohort is never labelled as one that ran — on the r
   // "gedraaid" assertions vacuous, and an all-ran one the reverse.
   assert.ok(announced > 0, "no announced cohort on any record page — the trap direction is untested");
   assert.ok(ran > 0, "no confirmed_ran cohort any more — the branch that says 'this really happened' is dead");
-  assert.ok(announced + ran + cancelled > 0);
+  assert.ok(started > 0, "no started cohort any more — the v0.16 branch is untested");
+  assert.ok(announced + ran + started + cancelled > 0);
 });
 
 test("RECORD: the bundle delta says which SIDE of the sum the package price is on", () => {
@@ -2347,4 +2357,43 @@ test("record: a schedule with NO total at all → ceiling row present, disconnec
   assert.equal(rows.some((r) => r.label === nl.rowScheduleCeiling), true);
   assert.equal(rows.some((r) => r.label === nl.rowHoursDisconnect), false,
     "totalHours() is no_total with no total/contact/self_study at all, so hoursDisconnect is no_comparison");
+});
+
+test("COHORT: a STARTED cohort is labelled as started and never offered as the next start (v0.16)", () => {
+  // Begun is not completed. "bevestigd gedraaid" on a training still mid-way states
+  // something no page said; and a cohort that has begun can no longer be joined, so it
+  // is not the eerstvolgende start either.
+  const label = cohortLabel(cohort("s", "2026-09", "started"));
+  assert.match(label, /gestart/);
+  assert.doesNotMatch(label, /gedraaid|aangekondigd/);
+  const next = nextOf([cohort("s", "2026-07", "started"), cohort("a", "2026-10", "announced")]);
+  assert.equal(next?.status, "announced");
+  assert.equal(next?.start, "2026-10");
+  assert.equal(nextOf([cohort("s", "2026-07", "started")]), null);
+});
+
+test("PRICE: the variant count counts the base price once, whichever way variants are listed", () => {
+  // Alternatives beside the base: base + 2 = 3 tariffs.
+  assert.equal(priceVariantCount(3115, [{ amount_eur: 2650 }, { amount_eur: 3400 }]), 3);
+  // Full table with the base among them (Heart of Connection: €1.800 / €1.950): 2, not 3.
+  assert.equal(priceVariantCount(1950, [{ amount_eur: 1800 }, { amount_eur: 1950 }]), 2);
+  assert.equal(priceVariantCount(1950, []), 1);
+  assert.equal(priceVariantCount(1950, undefined), 1);
+  // And on the real listing: no programme claims more tariffs than it has distinct amounts + base.
+  for (const p of providers) {
+    for (const prog of p.programs) {
+      const pr = prog.price;
+      if (pr.amount_eur == null || !pr.variants?.length) continue;
+      const distinct = new Set([pr.amount_eur, ...pr.variants.map((v) => v.amount_eur)]).size;
+      const row = toListingRows([p], NOW).find((r) => r.programId === prog.id)!;
+      const m = row.priceDisplay?.match(/(\d+) varianten/);
+      const shown = m ? Number(m[1]) : 1;
+      assert.ok(shown <= pr.variants.length + 1 && shown >= distinct,
+        `${p.id}/${prog.id}: shows ${shown} tariffs for ${distinct} distinct amounts`);
+    }
+  }
+  const hoc = providers.find((p) => p.id === "heart-of-connection")!;
+  const yin = toListingRows([hoc], NOW).find((r) => r.priceDisplay?.includes("1.950"));
+  assert.ok(yin, "heart-of-connection Yin row not found");
+  assert.match(yin!.priceDisplay!, /2 varianten/);
 });
