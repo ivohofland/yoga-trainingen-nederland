@@ -22,7 +22,7 @@ registrations:
     verified_in_register: "yes"
     source: ya-register-2026-06
 depth: listed
-last_verified: "2026-06-12"
+last_verified: "2026-12-19"
 sources:
   - id: site-2026-06
     type: website
@@ -50,6 +50,18 @@ sources:
         de gezochte rij"
     captured: "2026-06-12"
     local_snapshot: data/archives/centre-body-mind/crkbo-register-2026-06-2026-06-12.pdf
+  - id: site-2026-12
+    type: website
+    url: https://www.centrebodymind.nl/opleidingen/yoga-docentenopleiding
+    public_archive:
+      kind: not_yet
+    captured: "2026-12-19"
+    local_snapshot: data/archives/centre-body-mind/site-2026-12-2026-12-19.pdf
+    note: >
+      Vernieuwde pagina, nog met de data van september 2026 t/m juli 2027. De
+      prijs staat er nu als kaal bedrag, "€ 2600": de vermelding "excl. btw",
+      het termijnbedrag (€290 per maand incl. btw), de vroegboekkorting en de
+      aanbetaling zijn verdwenen. Geen data voor een volgende editie.
 
 programs:
   - id: 200-yoga-docentenopleiding
@@ -78,15 +90,14 @@ programs:
           die je eerst moet kopen. Een echte hindernis, zonder bedrag.
     price:
       amount_eur: 2600
-      vat: excl
-      published: "yes"
-      excludes: "evtl. kosten stiltedagen"
+      vat: unknown
+      published: yes
       note: >
-        VAT-inconsistentie verbatim: eenmalig "€2600 excl. btw"; termijnen "10
-        maanden €290 per maand incl. btw" (= €2900 totaal; €2600 × 1,21 = €3146
-        — de twee prijsroutes reconciliëren niet zichtbaar). Early bird -€75;
-        aanbetaling €250.
-      source: site-2026-06
+        Alleen "€ 2600", zonder btw-vermelding → vat unknown (§4.11). In juni
+        2026 stond er "€2600,- voor 200 uur excl. btw" en daarnaast "10 maanden
+        lang €290 per maand incl. btw" (site-2026-06); een lezer kan nu niet
+        meer zien of er nog btw bij komt.
+      source: site-2026-12
     hours_claimed:
       total: 200
       contact: null
@@ -109,5 +120,11 @@ programs:
         start: "2026-09"
         end: "2027-07"
         status: announced
-        source: site-2026-06
-        note: "volledige datumlijst gepubliceerd incl. examendag 11 juli 2027"
+        source: site-2026-12
+        note: >
+          24 zondagen, 13 september 2026 t/m examendag 11 juli 2027. Niet als
+          gedraaid vastgelegd: wij vonden geen pagina die zegt dat deze editie
+          heeft plaatsgevonden (§8).
+        price_at_time:
+          amount_eur: 2600
+          vat: excl
