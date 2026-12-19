@@ -40,7 +40,7 @@ founded_year:
   source: ya-register-2026-06
   note: "YA-RYS sinds maart 2019."
 depth: listed
-last_verified: "2026-06-21"
+last_verified: "2026-12-19"
 sources:
   - id: site-2026-06
     type: website
@@ -82,6 +82,17 @@ sources:
       relevante treffer in Docenten. Gefilterde (lege) snapshot is het bewijs;
       Wayback overgeslagen voor crkbo.nl/Register/*.
     local_snapshot: data/archives/neo-yoga-delft/crkbo-register-2026-06-2026-06-25.pdf
+  - id: site-2026-12
+    type: website
+    url: https://neoyogatrainingen.nl/yoga-teacher-training/
+    public_archive:
+      kind: not_yet
+    captured: "2026-12-19"
+    local_snapshot: data/archives/neo-yoga-delft/site-2026-12-2026-12-19.pdf
+    note: >
+      Hercapture: "START DONDERDAG 7 JANUARI 2027 – NOG 1 PLEK BESCHIKBAAR!".
+      Prijs €2885 regulier; de vroegboekkorting is verlopen. De tegenstrijdige
+      februaridata (11-14 feb en 25-28 feb) staan er nog.
 
 programs:
   - id: 200-hatha
@@ -112,8 +123,8 @@ programs:
     price:
       amount_eur: 2885
       variants:
-        - { label: "regulier tarief", amount_eur: 2885 }
-        - { label: "vroegboek (boeken voor 1 sep 2026)", amount_eur: 2785 }
+        - label: "regulier tarief"
+          amount_eur: 2885
       vat: unknown
       published: yes
       includes: >
@@ -122,9 +133,10 @@ programs:
         observeren van ervaren docenten; reader; boekenpakket; certificaat
         (waarmee je je bij Yoga Alliance kunt inschrijven als RYT 200)
       note: >
-        €2885 regulier, €2785 bij vroegboeken (voor 1 sep 2026). Termijnbetaling
-        mogelijk zonder extra kosten. Geen btw-vermelding → vat unknown (§4.11).
-      source: site-2026-06
+        €2885 regulier. De vroegboekprijs van €2785 (boeken vóór 1 september
+        2026) is verlopen. Termijnbetaling mogelijk zonder extra kosten. Geen
+        btw-vermelding → vat unknown (§4.11).
+      source: site-2026-12
     hours_claimed:
       total: 200
       contact: 180
@@ -169,14 +181,15 @@ programs:
         start: "2027-01"
         end: "2027-04"
         status: announced
-        source: site-2026-06
+        source: site-2026-12
         language: nl
         note: >
           Do 7 jan - za 10 apr 2027; 8 weekenden (mix van lange 4-daagse blokken
           en korte vr/za). LET OP interne datum-inconsistentie op de site: het
           DATA-blok noemt 'do 11 - zo 14 feb' terwijl het programma-blok 'do 25
           - zo 28 feb' noemt; ook één jaartal-typfout ('za 10 april 2026' i.p.v.
-          2027).
+          2027). Stand 2026-12-19: nog één plek beschikbaar; de tegenstrijdige
+          februaridata zijn niet hersteld.
     teachers:
       - person_id: david-van-der-gaag
         role: "lead teacher / eigenaar"
