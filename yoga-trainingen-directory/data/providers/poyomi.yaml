@@ -51,7 +51,7 @@ founded_year:
   source: ya-register-2026-06
   note: "YA-RYS sinds mei 2023; Leonie van der Linden YA-docent sinds 2017."
 depth: listed
-last_verified: "2026-06-25"
+last_verified: "2026-12-19"
 sources:
   - id: site-overview-2026-06
     type: website
@@ -114,11 +114,36 @@ sources:
       Linden' → geen relevante treffer in Docenten. Gefilterde (lege) snapshot
       is het bewijs; Wayback overgeslagen voor crkbo.nl/Register/*."
     local_snapshot: data/archives/poyomi/crkbo-register-2026-06-2026-06-27.pdf
+  - id: site-overview-2026-12
+    type: website
+    url: https://poyomicenter.nl/pages/the-awakening-yoga-soul-teacher-training-retreat
+    public_archive:
+      kind: not_yet
+    captured: "2026-12-19"
+    local_snapshot: data/archives/poyomi/site-overview-2026-12-2026-12-19.pdf
+    note: >
+      Nieuwe editie vanaf mei 2027: vier weekenden in de studio in Waalwijk
+      (21-23 mei, 25-27 juni, 17-19 sep, 19-21 nov), Zoom-avonden, examens 11 en
+      12 december. "De opleiding kost €2.895 per persoon." Geen btw-vermelding,
+      geen retraite bij Jack & James.
+  - id: site-product-2026-12
+    type: website
+    url: https://poyomicenter.nl/products/the-aweking-yoga-soul-teacher-training-retreat
+    public_archive:
+      kind: not_yet
+    captured: "2026-12-19"
+    local_snapshot: data/archives/poyomi/site-product-2026-12-2026-12-19.pdf
+    note: >
+      De webshoppagina verkoopt de opleiding nog met een driedaagse retraite
+      voor €2.400 (gedeelde kamer) of €2.700, en zegt zowel "Start in mei 2027"
+      als "De huidige informatie noemt geen bevestigde volgende startdatum".
+      TWEE PAGINA'S, TWEE PRIJZEN: de opleidingspagina noemt €2.895 en geen
+      retraite.
 
 programs:
   - id: 200-awakening
     name: "The Awakening Yoga Soul Teacher Training & Retreat (200u)"
-    url: https://poyomicenter.nl/products/the-aweking-yoga-soul-teacher-training-retreat
+    url: https://poyomicenter.nl/pages/the-awakening-yoga-soul-teacher-training-retreat
     format_label: "200"
     style_claimed: "Drie stijlen: Kundalini (expliciet NIET volgens Yogi Bhajan,
       i.v.m. zijn omstreden verleden), Easy Vinyasa Power Flow en Yin, plus
@@ -146,21 +171,17 @@ programs:
     prerequisites_claimed: "HBO werk- en denkniveau; voor wie wil verdiepen,
       transformeren en/of les wil gaan geven"
     price:
-      amount_eur: 2700
-      variants:
-        - { label: "gedeelde kamer", amount_eur: 2400 }
-        - { label: "eenpersoonskamer (beperkte beschikbaarheid)", amount_eur: 2700 }
+      amount_eur: 2895
       vat: unknown
       published: yes
-      includes: >
-        online leeromgeving + studiemateriaal, opgenomen/live online lessen +
-        live lessen op locatie, 3-daags retreatweekend incl. ontbijt/lunch/diner
-      excludes: "maaltijden bij gewone live-lesdagen (overnachting B&B exclusief
-        maaltijden); boekenlijst zelf aanschaffen"
       note: >
-        €2400 (gedeelde kamer) / €2700 (eenpersoons), volledig betaald; max 8
-        termijnen mogelijk. Geen btw-vermelding → vat unknown (§4.11).
-      source: site-product-2026-06
+        €2.895 per persoon voor de editie van mei 2027 (de pagina die de data
+        noemt); betalen in termijnen mogelijk. De webshoppagina van dezelfde
+        school noemt nog €2.400 / €2.700 met retraite (site-product-2026-12).
+        PRIJS BEWOGEN: de editie van september 2026 kostte €2.400 (gedeelde
+        kamer) of €2.700 (eenpersoonskamer), inclusief retraiteweekend. Geen
+        btw-vermelding → vat unknown (§4.11).
+      source: site-overview-2026-12
     hours_claimed:
       total: 200
       contact: null
@@ -168,13 +189,11 @@ programs:
       supervised_teaching_practice: null
       breakdown_published: not_published
       contact_published: not_published
-      source: site-product-2026-06
+      source: site-overview-2026-12
       note: >
-        200u training & coaching over ~7 maanden (hybride). 3 lesweekenden
-        (Waalwijk/Veen) + 3 zoom-avonden + 3-daags retreatweekend + 2
-        praktijkdagen + 2 examendagen. Daarnaast wekelijks zelf een les geven
-        aan familie/vrienden + wekelijks zelf een les volgen. Geen geïsoleerd
-        contact-/lespraktijk-urental.
+        200-uurs opleiding over ~7 maanden (hybride): vier weekenden in Waalwijk
+        en vrijdagavonden live via Zoom, met theorie- en praktijkexamen. Geen
+        afzonderlijk contact- of lespraktijk-urental.
     composition:
       type: fixed_modular
     assessment_described:
@@ -193,8 +212,24 @@ programs:
         status: announced
         source: site-product-2026-06
         language: nl
-        note: "25 sep 2026 - 4 apr 2027; 3 weekenden + zoom-avonden + retreat (12-14 mrt
-          2027) + praktijkdagen (19/26 mrt) + examens (3-4 apr 2027)."
+        note: >
+          25 sep 2026 - 4 apr 2027; 3 weekenden + zoom-avonden + retreat (12-14
+          mrt 2027) + praktijkdagen (19/26 mrt) + examens (3-4 apr 2027). Stand
+          2026-12-19: deze data staan niet meer op de site. Niet als gedraaid
+          vastgelegd: wij vonden geen pagina die zegt dat deze editie heeft
+          plaatsgevonden (§8).
+        price_at_time:
+          amount_eur: 2700
+          vat: unknown
+      - id: awakening-2027-05
+        start: "2027-05"
+        end: "2027-12"
+        status: announced
+        source: site-overview-2026-12
+        language: nl
+        note: >
+          21-23 mei, 25-27 jun, 17-19 sep, 19-21 nov 2027, plus Zoom-avonden;
+          theorie-examen 11 dec, praktijkexamen 12 dec 2027.
     teachers:
       - person_id: leonie-van-der-linden
         role: "lead teacher / eigenaar"
