@@ -3,8 +3,9 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import crypto from "node:crypto";
 import { parseDocument } from "yaml";
-import { captureNode, finishCapture, type CaptureDeps, type Capture } from "../../scripts/archive";
+import { captureNode, finishCapture, saveDirectFile, verifiedDigest, type CaptureDeps, type Capture } from "../../scripts/archive";
 
 /** A source-like node from YAML text. A provider's is an item in `sources[]`;
  *  a reference's IS the document root — both are a YAMLMap, which is the point. */
@@ -480,4 +481,90 @@ test("HALF-RECORD: a failed capture must not let Wayback write alone", () => {
     assert.equal(node.get("local_snapshot"), undefined);
     assert.equal(r.changed, false, "nothing was written, so nothing needs saving");
   });
+});
+
+test("FINISH: an .html that landed short is never given a sidecar at all", () => {
+  // Reading it back is NOT enough on its own, and this fixture is why. A sidecar that
+  // DISAGREES with its body is caught loudly by the sync's Rule 1. Hash the file alone and
+  // they AGREE — a truncated capture ships with a receipt that fits it. The one thing the
+  // sync cannot catch is a body that agrees with its own receipt.
+  const { base } = captureWith(".html"); // captureWith writes the literal text "body.html"
+
+  assert.throws(() => finishCapture(base, "iets heel anders"), /niet wat we vastlegden/);
+  assert.ok(
+    !fs.existsSync(`${base}.sha256`),
+    "no receipt may exist for a body we could not vouch for — the throw must precede the write",
+  );
+});
+
+test("FINISH: a MISSING .html is a throw, not a hash line for a body nobody wrote", () => {
+  // The .html line has no existsSync guard, unlike the .pdf and .png lines — so an absent
+  // .html used to get a hash line anyway. The error is the read's own ENOENT rather than our
+  // sentence: a missing file is a different failure from a mismatched one.
+  const { base } = captureWith(".pdf"); // no .html at all
+
+  assert.throws(() => finishCapture(base, "wat we dachten te schrijven"), /ENOENT/);
+  assert.ok(!fs.existsSync(`${base}.sha256`));
+});
+
+test("FINISH: a failed re-capture leaves an EXISTING receipt exactly as it was", () => {
+  // --force on the same day overwrites the body under the same dated name, beside a sidecar
+  // from the earlier run. If that write lands short, the old receipt must stay: it disagrees
+  // with the body, so the sync refuses it loudly. Rewriting or removing it would turn a loud
+  // contradiction into either a false receipt or a quiet gap.
+  const { base } = captureWith(".html");
+  const earlier = `${"a".repeat(64)}  site-2026-08-02.html\n`;
+  fs.writeFileSync(`${base}.sha256`, earlier);
+
+  assert.throws(() => finishCapture(base, "iets heel anders"), /niet wat we vastlegden/);
+  assert.equal(fs.readFileSync(`${base}.sha256`, "utf8"), earlier);
+});
+
+test("DIGEST: verifiedDigest returns the hash of the file as it is ON DISK", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "digest-"));
+  const file = path.join(dir, "site-2026-08-06.html");
+  // The lone surrogate is the false-positive risk: a page can contain one, utf8 cannot, and
+  // both writeFileSync and crypto must replace it the same way or a healthy capture throws.
+  const page = "de pagina zoals een lezer hem zag — € 1.590 \ud83d";
+  fs.writeFileSync(file, page);
+
+  assert.equal(
+    verifiedDigest(file, page),
+    crypto.createHash("sha256").update(fs.readFileSync(file)).digest("hex"),
+  );
+});
+
+test("DIGEST: what LANDED disagreeing with what we meant to write is a throw, not a hash", () => {
+  // The bodies are gitignored, so the hash is the only part that ships. A digest taken from
+  // the string in memory attests to what we INTENDED to write, which nobody can check.
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "digest-"));
+  const file = path.join(dir, "site-2026-08-06.html");
+  fs.writeFileSync(file, "de pagi"); // a short write
+
+  assert.throws(
+    () => verifiedDigest(file, "de pagina zoals een lezer hem zag"),
+    /niet wat we vastlegden/,
+    "a body that is not what we captured must never be given a receipt",
+  );
+});
+
+test("DIRECT: a downloaded file's receipt is the hash of the file on disk", async () => {
+  // WHAT THIS DOES NOT PROVE: with only the fetch injected, the write cannot be made to land
+  // short, so this shows saveDirectFile's receipt is right on a healthy write, not that the
+  // throw fires from here. The throw is pinned by "DIGEST: what LANDED disagreeing…".
+  const archiveDir = fs.mkdtempSync(path.join(os.tmpdir(), "direct-"));
+  const brochure = Buffer.from("%PDF-1.4 de brochure zoals hij gedownload werd");
+  const fetchImpl = (async () => new Response(brochure, { status: 200 })) as unknown as typeof fetch;
+
+  await saveDirectFile("testco", "tarieven", "https://example.test/tarieven.pdf", { fetchImpl, archiveDir });
+
+  // Found by extension, not by name: the capture carries today's date, and a test rebuilding
+  // that string would be one midnight away from failing for no reason.
+  const dir = path.join(archiveDir, "testco");
+  const pdf = fs.readdirSync(dir).find((f) => f.endsWith(".pdf"))!;
+  const sidecar = fs.readdirSync(dir).find((f) => f.endsWith(".sha256"))!;
+  const [hash, named] = fs.readFileSync(path.join(dir, sidecar), "utf8").trim().split(/\s+/);
+
+  assert.equal(named, pdf, "the receipt must name the file sitting beside it");
+  assert.equal(hash, crypto.createHash("sha256").update(fs.readFileSync(path.join(dir, pdf))).digest("hex"));
 });

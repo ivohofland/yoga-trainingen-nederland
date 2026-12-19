@@ -199,10 +199,12 @@ function ensureClone(o: SyncOptions): void {
  *  again depends on why they are here, which is precisely what this block does not know:
  *  after a drifted source, Rule 1 refuses until a human has worked out what changed. Where the
  *  answer is knowable, sourceVerdict() has already printed it, two lines up. */
-function cleanupAdvice(repoPath: string, reasons: string[]): string[] {
+function cleanupAdvice(repoPath: string, archiveDir: string, reasons: string[]): string[] {
   return [
     ...reasons,
-    "  Elke body die hier hoort staat óók in data/archives/. Controleer dat per pad hierboven —",
+    // INTERPOLATED, not the words "data/archives/": the pathspec below ends in those same words
+    // and means the CLONE's copy, so prose could be checked against the very files about to go.
+    `  Elke body die hier hoort staat óók in ${archiveDir}. Controleer dat per pad hierboven —`,
     "  klopt het, dan is dit een kopie en nooit het enige exemplaar, en kun je hem hier weghalen:",
     `    git -C ${repoPath} clean -ndx -- ${DEST_SUBDIR}   (kijken)`,
     `    git -C ${repoPath} clean -fdx -- ${DEST_SUBDIR}   (opruimen)`,
@@ -311,7 +313,7 @@ export function syncArchive(opts: Partial<SyncOptions> = {}): SyncResult {
     console.error("  hier als 'al vastgelegd', terwijl hij nergens geback-upt is.");
     // This refusal's own reason: the gate knows nothing about these files except that THIS run
     // never looked at them, which is exactly what committing one would claim it did.
-    const advice = cleanupAdvice(o.repoPath, [
+    const advice = cleanupAdvice(o.repoPath, o.archiveDir, [
       "  Leg hier NIETS met de hand vast: deze sync heeft deze bestanden nooit geverifieerd,",
       "  en vastleggen is precies de bewering dat hij dat wél deed.",
     ]);
@@ -381,8 +383,9 @@ export function syncArchive(opts: Partial<SyncOptions> = {}): SyncResult {
     console.error("  Een body zonder .sha256 kan niet geverifieerd worden, en wat wij niet");
     console.error("  kunnen verifiëren sturen wij niet mee als bewijs.");
     console.error("  Draai `npm run archive` opnieuw, of hash hem, en push daarna.");
-    // Non-zero, but NOT an early return: the bodies that DID verify still go. A missing
-    // receipt is a gap in one record, not a reason to stop backing up everyone else.
+    // Non-zero, but NOT an early return: a missing receipt is a gap in one record, not a
+    // reason to stop backing up everyone else. That does not promise the verified bodies DO
+    // go: a refusal below, or a mislanded landing after the copy, still holds them all back.
     process.exitCode = 1;
   }
 
@@ -477,7 +480,7 @@ export function syncArchive(opts: Partial<SyncOptions> = {}): SyncResult {
     // The order inside it is load-bearing. The file that failed is the only evidence of HOW it
     // failed, and the last thing printed is the thing that gets done, so "look at it" has to
     // come before the commands that clear it away.
-    const advice = cleanupAdvice(o.repoPath, [
+    const advice = cleanupAdvice(o.repoPath, o.archiveDir, [
       "  Leg hier NIETS met de hand vast: deze bestanden zijn wél geverifieerd en ze klopten",
       "  niet — daarom is er niets vastgelegd.",
       "  Kijk er eerst zelf naar voordat je hier iets opruimt: de grootte en de inhoud van wat",
