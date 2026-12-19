@@ -62,26 +62,28 @@ sources:
     type: website
     url: https://www.arhantayoga.nl/yoga-opleiding-nederland/
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://archive.ph/3QAnz
     captured: "2026-12-18"
     note: >
       WAYBACK-EXCLUSIE (domeinbreed, zie site-2026-06): publieke kopie alleen
-      via archive.today, nog niet gemaakt. Geheel herschreven opleidingspagina
-      ("Laatst bijgewerkt: 7 december 2026"): prijs per kamertype, vier
-      startdata voor 2027, examenvorm.
+      via archive.today, gemaakt op 2026-12-19. Geheel herschreven
+      opleidingspagina ("Laatst bijgewerkt: 7 december 2026"): prijs per
+      kamertype, vier startdata voor 2027, examenvorm.
     local_snapshot: data/archives/arhanta-yoga/site-2026-12-2026-12-18.pdf
   - id: data-2026-12
     type: website
     url: https://www.arhantayoga.nl/overzicht-data-yoga-opleidingen/
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://archive.ph/GBi3X
     captured: "2026-12-18"
     note: >
       WAYBACK-EXCLUSIE (domeinbreed, zie site-2026-06): publieke kopie alleen
-      via archive.today, nog niet gemaakt. Overzicht van data en kosten. TWEE
-      PAGINA'S, TWEE DATA: hier begint de meigroep op 17 mei (t/m 6 juni 2027),
-      op de opleidingspagina op 10 mei (t/m 30 mei 2027). De overige drie data
-      en de prijzen zijn gelijk.
+      via archive.today, gemaakt op 2026-12-19. Overzicht van data en kosten.
+      TWEE PAGINA'S, TWEE DATA: hier begint de meigroep op 17 mei (t/m 6 juni
+      2027), op de opleidingspagina op 10 mei (t/m 30 mei 2027). De overige drie
+      data en de prijzen zijn gelijk.
     local_snapshot: data/archives/arhanta-yoga/data-2026-12-2026-12-18.pdf
 
 programs:
