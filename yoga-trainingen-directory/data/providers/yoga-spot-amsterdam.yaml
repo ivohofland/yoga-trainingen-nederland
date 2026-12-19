@@ -100,7 +100,8 @@ sources:
     type: website
     url: https://yogaspot.nl/hatha-yoga-teacher-training/
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261219104629/https://yogaspot.nl/hatha-yoga-teacher-training/
     captured: "2026-12-19"
     local_snapshot: data/archives/yoga-spot-amsterdam/site-2026-12-2026-12-19.pdf
     note: >

@@ -68,7 +68,8 @@ sources:
     type: website
     url: https://namastestudios.nl/yogadocentopleiding
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261219102231/https://namastestudios.nl/yogadocentopleiding
     captured: "2026-12-19"
     local_snapshot: data/archives/namaste-studios/site-2026-12-2026-12-19.pdf
     note: >

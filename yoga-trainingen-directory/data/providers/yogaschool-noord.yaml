@@ -139,7 +139,8 @@ sources:
     type: website
     url: https://www.yogaschoolnoord.nl/vinyasa-yoga-opleiding
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261219105300/https://www.yogaschoolnoord.nl/vinyasa-yoga-opleiding
     captured: "2026-12-19"
     local_snapshot: data/archives/yogaschool-noord/site-vinyasa-2026-12-2026-12-19.pdf
     note: >

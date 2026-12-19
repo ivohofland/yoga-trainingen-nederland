@@ -140,7 +140,8 @@ sources:
     type: website
     url: https://yogacentrumoosterwold.nl/basisopleiding-yin-yoga/
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261219103814/https://yogacentrumoosterwold.nl/basisopleiding-yin-yoga/
     captured: "2026-12-19"
     local_snapshot: data/archives/yoga-centrum-oosterwold/site-yin-2026-12-2026-12-19.pdf
     note: >

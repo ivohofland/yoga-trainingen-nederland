@@ -143,7 +143,8 @@ sources:
     type: website
     url: https://balanzs.nl/trainingen/200h-den-haag/
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261219101439/https://balanzs.nl/trainingen/200h-den-haag/
     captured: "2026-12-19"
     local_snapshot: data/archives/balanzs/site-denhaag-2026-12-2026-12-19.pdf
     note: >

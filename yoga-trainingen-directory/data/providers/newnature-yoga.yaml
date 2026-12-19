@@ -116,7 +116,8 @@ sources:
     type: website
     url: https://newnatureyoga.com/hatha-yoga-opleiding-200-uur/
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261219110946/https://newnatureyoga.com/hatha-yoga-opleiding-200-uur/
     captured: "2026-12-19"
     local_snapshot: data/archives/newnature-yoga/site-hatha-2026-12-2026-12-19.pdf
     note: >

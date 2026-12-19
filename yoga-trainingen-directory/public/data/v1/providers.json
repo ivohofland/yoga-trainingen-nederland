@@ -1625,7 +1625,8 @@
           "type": "website",
           "url": "https://balanzs.nl/trainingen/200h-den-haag/",
           "public_archive": {
-            "kind": "not_yet"
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261219101439/https://balanzs.nl/trainingen/200h-den-haag/"
           },
           "local_snapshot": "data/archives/balanzs/site-denhaag-2026-12-2026-12-19.pdf",
           "captured": "2026-12-19",
@@ -6282,7 +6283,8 @@
           "type": "website",
           "url": "https://namastestudios.nl/yogadocentopleiding",
           "public_archive": {
-            "kind": "not_yet"
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261219102231/https://namastestudios.nl/yogadocentopleiding"
           },
           "local_snapshot": "data/archives/namaste-studios/site-2026-12-2026-12-19.pdf",
           "captured": "2026-12-19",
@@ -6961,7 +6963,8 @@
           "type": "website",
           "url": "https://newnatureyoga.com/hatha-yoga-opleiding-200-uur/",
           "public_archive": {
-            "kind": "not_yet"
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261219110946/https://newnatureyoga.com/hatha-yoga-opleiding-200-uur/"
           },
           "local_snapshot": "data/archives/newnature-yoga/site-hatha-2026-12-2026-12-19.pdf",
           "captured": "2026-12-19",
@@ -7999,7 +8002,8 @@
           "type": "website",
           "url": "https://pureenergyyoga.nl/event/yin-yoga-opleiding-200h-ya-januari2026-april-2027-amsterdam-intensive/",
           "public_archive": {
-            "kind": "not_yet"
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261219102712/https://pureenergyyoga.nl/event/yin-yoga-opleiding-200h-ya-januari2026-april-2027-amsterdam-intensive/"
           },
           "local_snapshot": "data/archives/pure-energy-yoga/site-event-200-2026-12-2026-12-19.pdf",
           "captured": "2026-12-19",
@@ -8985,7 +8989,8 @@
           "type": "website",
           "url": "https://quenosportopleidingen.nl/agenda/",
           "public_archive": {
-            "kind": "not_yet"
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261219102840/https://quenosportopleidingen.nl/agenda/"
           },
           "local_snapshot": "data/archives/queno-sportopleidingen/agenda-2026-12-2026-12-19.pdf",
           "captured": "2026-12-19",
@@ -14198,7 +14203,8 @@
           "type": "website",
           "url": "https://yogacentrumoosterwold.nl/basisopleiding-yin-yoga/",
           "public_archive": {
-            "kind": "not_yet"
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261219103814/https://yogacentrumoosterwold.nl/basisopleiding-yin-yoga/"
           },
           "local_snapshot": "data/archives/yoga-centrum-oosterwold/site-yin-2026-12-2026-12-19.pdf",
           "captured": "2026-12-19",
@@ -16112,7 +16118,8 @@
           "type": "website",
           "url": "https://yogaspot.nl/hatha-yoga-teacher-training/",
           "public_archive": {
-            "kind": "not_yet"
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261219104629/https://yogaspot.nl/hatha-yoga-teacher-training/"
           },
           "local_snapshot": "data/archives/yoga-spot-amsterdam/site-2026-12-2026-12-19.pdf",
           "captured": "2026-12-19",
@@ -17608,7 +17615,8 @@
           "type": "website",
           "url": "https://www.yogaschoolnoord.nl/vinyasa-yoga-opleiding",
           "public_archive": {
-            "kind": "not_yet"
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261219105300/https://www.yogaschoolnoord.nl/vinyasa-yoga-opleiding"
           },
           "local_snapshot": "data/archives/yogaschool-noord/site-vinyasa-2026-12-2026-12-19.pdf",
           "captured": "2026-12-19",
