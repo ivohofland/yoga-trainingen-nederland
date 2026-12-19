@@ -611,7 +611,7 @@ async function main() {
 
   // "Klaar" is a completeness claim, same as the two sentences Task 3 already stopped the
   // sync itself from making (see scripts/sync-archive.ts). syncArchive() can leave work
-  // behind — a skipped or refused body — without throwing: it signals that only through
+  // behind — a skipped, refused or mislanded body — without throwing: it signals that only through
   // process.exitCode. A run that set it has not finished clean, so the outermost, most
   // widely read sentence in this script must not claim otherwise.
   if (!process.exitCode) {
