@@ -54,7 +54,7 @@ founded_year:
   source: ya-register-2026-06
   note: "YA-RYS sinds 2018-07; in YA + CRKBO + VYN."
 depth: listed
-last_verified: "2026-06-20"
+last_verified: "2026-12-19"
 sources:
   - id: site-klassikaal-2026-06
     type: website
@@ -121,6 +121,39 @@ sources:
       voor de 200u nog te bevestigen (zie registrations-note over aanvraag vs.
       erkend).
     local_snapshot: data/archives/sanayou/vyn-register-2026-06-2026-06-20.pdf
+  - id: site-klassikaal-2026-12
+    type: website
+    url: https://sanayou.com/yin-yang-yoga-teacher-training-ryt200-klassikaal
+    public_archive:
+      kind: not_yet
+    captured: "2026-12-19"
+    local_snapshot: data/archives/sanayou/site-klassikaal-2026-12-2026-12-19.pdf
+    note: >
+      Klassikaal: "Omdat het lesjaar inmiddels gestart is, kun je nog wel
+      gebruik maken van dit pakketvoordeel als je kiest voor de versnelde
+      route." Versnelde route januari t/m juni 2027; nieuwe modules vanaf 17 en
+      24 september 2027. Prijs ongewijzigd (€ 2.999, van € 3.500; losse module €
+      875).
+  - id: site-online-2026-12
+    type: website
+    url: https://sanayou.com/overzicht-online-ryt200-yoga-opleidingen
+    public_archive:
+      kind: not_yet
+    captured: "2026-12-19"
+    local_snapshot: data/archives/sanayou/site-online-2026-12-2026-12-19.pdf
+    note: >
+      Online: € 1.295,- per route (was € 1.250,-). NIEUW: zonder het
+      jaarabonnement LIVE+ (€ 75 per jaar) "kun je je dan niet registreren bij
+      Yoga Alliance", omdat die 30 live-uren vraagt.
+  - id: site-300-2026-12
+    type: website
+    url: https://sanayou.com/overzicht-ryt300-yoga-opleidingen
+    public_archive:
+      kind: not_yet
+    captured: "2026-12-19"
+    local_snapshot: data/archives/sanayou/site-300-2026-12-2026-12-19.pdf
+    note: "RYT300: pakketprijs Yin Mastery € 2.475,- (was € 2.250,-), \"los gekocht
+      € 5.660,-\"."
 
 programs:
   - id: 200-klassikaal
@@ -167,7 +200,7 @@ programs:
         Volledig in 1 lesjaar €2999 (van €3500, €500 voordeel), in 1/5/10
         termijnen; losse module €875. Tot 3 jaar om alle 4 modules af te ronden.
         Geen btw-vermelding → vat unknown (§4.11), ondanks CRKBO.
-      source: site-klassikaal-2026-06
+      source: site-klassikaal-2026-12
     hours_claimed:
       total: 200
       contact: null
@@ -214,11 +247,29 @@ programs:
       - id: klassikaal-2026-09
         start: "2026-09"
         end: "2027-06"
-        status: announced
-        source: site-klassikaal-2026-06
+        status: confirmed_ran
+        source: site-klassikaal-2026-12
         language: nl
-        note: "Start 18 sep 2026 (Yin-route) of 25 sep 2026 (Yang-route); volledige
-          datumlijst t/m mei 2027 gepubliceerd."
+        note: >
+          Gestart in september 2026 (aangekondigd: 18 sep Yin-route, 25 sep
+          Yang-route). De school schrijft in december: "Omdat het lesjaar
+          inmiddels gestart is, …".
+      - id: klassikaal-2027-01
+        start: "2027-01"
+        end: "2027-05"
+        status: announced
+        source: site-klassikaal-2026-12
+        language: nl
+        note: >
+          Versnelde route: Yin Yoga 1 en Yang Yoga 1 tegelijk vanaf 8 en 15
+          januari 2027, laatste lesdag 29 mei 2027.
+      - id: klassikaal-2027-09
+        start: "2027-09"
+        status: announced
+        source: site-klassikaal-2026-12
+        language: nl
+        note: "Eerste modules van het nieuwe lesjaar: vanaf 17 september en 24 september
+          2027."
     teachers:
       - person_id: sandy-karsten
         role: "hoofd docentenopleider"
@@ -246,40 +297,25 @@ programs:
       structure: modular
       language: nl
     price:
-      amount_eur: 1250
+      amount_eur: 1295
       vat: unknown
       published: yes
       variants:
         - label: "Yin Yoga (online route)"
-          amount_eur: 1250
+          amount_eur: 1295
         - label: "Yin & Yang (online route)"
-          amount_eur: 1250
+          amount_eur: 1295
         - label: "Yang (online route)"
-          amount_eur: 1250
+          amount_eur: 1295
+      excludes: "LIVE+ (€ 75 per jaar), nodig om je na afloop bij Yoga Alliance te
+        kunnen registreren"
       note: >
-        € 1.250,- per route, en alle drie de routes (Yin Yoga / Yin & Yang /
-        Yang) kosten hetzelfde — de overzichtspagina zet ze naast elkaar met
-        driemaal "€ 1.250,-" en "Betaling in 1, 5 of 10 termijnen". Er is dus
-        geen keuze te maken tussen routes voor de vergelijkbare basisprijs
-        (§4-conventie): ze zijn identiek. Bedrag uitgelezen uit het
-        gearchiveerde artefact van site-online-2026-06 (vastgelegd 2026-06-20).
-
-        Btw: de pagina noemt geen btw-behandeling bij de prijs. Het enige
-        btw-woord in het artefact is het BTW-nummer in de footer ("BTW nummer:
-        NL001422164B38") — een registratienummer, geen uitspraak over de prijs.
-        SanaYou ís CRKBO-geregistreerd, maar §4.11 verbiedt de vrijstelling
-        daaruit af te leiden → vat blijft unknown.
-
-        CORRECTIE 2026-07-12: deze notitie stelde eerder dat de geciteerde bron
-        "zélf geen bedrag" bevat en dat de prijzen op niet-gearchiveerde
-        module-/inschrijfpagina's stonden. Dat was onjuist en het was ONZE fout,
-        niet die van de aanbieder: het bedrag stond al die tijd in ons eigen
-        archief van deze pagina. De bewering kwam uit een eerste, kapotte versie
-        van de provenance-check die PDF's met `strings` doorzocht — dat leest
-        geen gecomprimeerde tekststromen, dus las het "geen bedrag" waar er drie
-        stonden. De definitieve check (pdftotext, HTML én browser-render) heeft
-        deze bron nooit geflagd.
-      source: site-online-2026-06
+        € 1.295,- per route, voor alle drie de routes gelijk. PRIJS BEWOGEN: in
+        juni 2026 was het € 1.250,-. NIEUW IN DE VOORWAARDEN: "Kies je niet voor
+        LIVE+? … alleen kun je je dan niet registreren bij Yoga Alliance." Wie
+        die registratie wil, betaalt dus minstens € 75 extra per jaar. Geen
+        btw-vermelding bij de prijs → vat unknown (§4.11).
+      source: site-online-2026-12
     hours_claimed:
       total: 200
       contact: null
@@ -331,14 +367,18 @@ programs:
           er één die deze school u verplicht bij hén te kopen, dus er wordt geen
           bedrag opgeteld (spec §4.3).
     price:
-      amount_eur: 2250
+      amount_eur: 2475
       variants:
-        - { label: "volledig (van €3500)", amount_eur: 2250 }
+        - label: "pakket"
+          amount_eur: 2475
       vat: unknown
       published: yes
-      note: "€2250 (van €3500); modulair, online + live dagen; €25 administratiekosten
-        per te verplaatsen lesdatum. Geen btw-vermelding → vat unknown (§4.11)."
-      source: site-300-2026-06
+      note: >
+        Pakketprijs € 2.475,-; modulair, online + live dagen; € 25
+        administratiekosten per verplaatste lesdatum boven de eerste twee. PRIJS
+        BEWOGEN: in juni 2026 was het € 2.250. Geen btw-vermelding → vat unknown
+        (§4.11).
+      source: site-300-2026-12
     hours_claimed:
       total: 300
       contact: null
