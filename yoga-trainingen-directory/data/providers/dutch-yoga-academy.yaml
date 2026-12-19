@@ -201,10 +201,11 @@ programs:
       - id: vinyasa-2026-03
         start: "2026-03"
         end: "2026-12"
-        status: confirmed_ran
+        status: announced
         source: site-2026-06
         language: nl
-        note: "21 mrt - 13 dec 2026, 10 weekenden; pagina markeert deze groep als VOL."
+        note: "21 mrt - 13 dec 2026, 10 weekenden; pagina markeert deze groep als VOL.
+          Vol is niet gestart: aangekondigd tot een bron zegt dat de groep begon (v0.16)."
       - id: vinyasa-2027-03
         start: "2027-03"
         end: "2027-12"

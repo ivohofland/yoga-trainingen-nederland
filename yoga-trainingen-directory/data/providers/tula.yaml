@@ -195,12 +195,13 @@ programs:
       - id: vinyasa-2025-10
         start: "2025-10"
         end: "2026-05"
-        status: confirmed_ran
+        status: announced
         source: site-vinyasa-2026-06
         language: en
         note: "Start 4 okt 2025, 12 weekenden t/m examen/graduation 16-17 mei 2026;
           volledige datumlijst gepubliceerd. Pagina: 'This training is fully
-          booked'."
+          booked'. Volgeboekt en een rooster zeggen niet dat de groep begon:
+          aangekondigd (v0.16)."
       - id: vinyasa-2026-10
         start: "2026-10"
         status: announced
