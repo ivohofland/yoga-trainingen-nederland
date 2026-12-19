@@ -29,7 +29,7 @@ registrations:
       reviewers Anyolina Altena en Benedetta La Rosa zijn dezelfde personen als
       de testimonials op de eigen site.
 depth: listed
-last_verified: "2026-06-12"
+last_verified: "2026-12-19"
 sources:
   - id: site-2026-06
     type: website
@@ -64,6 +64,16 @@ sources:
         de gezochte rij"
     captured: "2026-06-12"
     local_snapshot: data/archives/namaste-studios/crkbo-register-2026-06-2026-07-14.pdf
+  - id: site-2026-12
+    type: website
+    url: https://namastestudios.nl/yogadocentopleiding
+    public_archive:
+      kind: not_yet
+    captured: "2026-12-19"
+    local_snapshot: data/archives/namaste-studios/site-2026-12-2026-12-19.pdf
+    note: >
+      Editie 2027-2028: "Start in september 2027", data volgen, t/m juni 2028.
+      Leden €3.000,-, niet-leden €3.200,- (incl. btw).
 
 programs:
   - id: 200-vinyasa
@@ -85,17 +95,21 @@ programs:
       duration_months_min: 10
       language: mixed
     price:
-      amount_eur: 3000
+      amount_eur: 3200
       variants:
-        - { label: "niet-leden", amount_eur: 3000 }
-        - { label: "leden", amount_eur: 2800 }
+        - label: "niet-leden"
+          amount_eur: 3200
+        - label: "leden"
+          amount_eur: 3000
       vat: incl
       published: "yes"
       excludes: "verplichte literatuur én deelname aan studiolessen (terwijl lessen
         volgen wordt verwacht)"
-      note: "basis = niet-ledenprijs (algemeen beschikbaar); aanbetaling €500;
-        termijnen mogelijk; ledenkorting is tevens upsell-signaal"
-      source: site-2026-06
+      note: >
+        basis = niet-ledenprijs (algemeen beschikbaar); aanbetaling €500;
+        termijnen mogelijk; ledenkorting is tevens upsell-signaal. PRIJS
+        BEWOGEN: voor 2026-2027 was het €3.000 (niet-leden) en €2.800 (leden).
+      source: site-2026-12
     hours_claimed:
       total: 200
       contact: null
@@ -122,4 +136,19 @@ programs:
         end: "2027-07"
         status: announced
         source: site-2026-06
-        note: "volledige weekenddata gepubliceerd; examenmomenten 'volgen'"
+        note: >
+          volledige weekenddata gepubliceerd; examenmomenten 'volgen'. Stand
+          2026-12-19: de pagina toont alleen nog 2027-2028. Niet als gedraaid
+          vastgelegd: wij vonden geen pagina die zegt dat deze editie heeft
+          plaatsgevonden (§8).
+        price_at_time:
+          amount_eur: 3000
+          vat: incl
+      - id: c-2027-09
+        start: "2027-09"
+        end: "2028-06"
+        status: announced
+        source: site-2026-12
+        note: >
+          Start september 2027, ongeveer één weekend per maand t/m juni 2028;
+          data en examenmomenten volgen.
