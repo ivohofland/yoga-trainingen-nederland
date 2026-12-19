@@ -20,7 +20,7 @@ registrations:
     verified_in_register: "yes"
     source: ya-register-2026-06
 depth: listed
-last_verified: "2026-06-13"
+last_verified: "2026-12-19"
 sources:
   - id: site-200-2026-06
     type: website
@@ -57,6 +57,16 @@ sources:
         de gezochte rij"
     captured: "2026-06-13"
     local_snapshot: data/archives/yoga-nature-studio/crkbo-register-2026-06-2026-06-13.pdf
+  - id: site-200-2026-12
+    type: website
+    url: https://yoganaturestudio.com/yoga-opleidingen/200u-living-vinyasa-opleiding/
+    public_archive:
+      kind: not_yet
+    captured: "2026-12-19"
+    local_snapshot: data/archives/yoga-nature-studio/site-200-2026-12-2026-12-19.pdf
+    note: >
+      Hercapture: het maartweekend is verplaatst naar 19-21 maart 2027 (was
+      26-28 maart); overige data en prijzen gelijk.
 
 programs:
   - id: 200-living-vinyasa
@@ -91,16 +101,18 @@ programs:
           expect you to have spent a significant amount of time on the mat and
           have a good foundation of practice." Ervaringseis, geen aankoop.
     price:
-      amount_eur: 2700 # comparable base: super early bird
+      amount_eur: 2950
       variants:
         - { label: "super early bird (voor 20 jul 2026)", amount_eur: 2700 }
         - { label: "early bird (voor 20 sep 2026)", amount_eur: 2800 }
         - { label: "regulier (na 20 sep 2026)", amount_eur: 2950 }
       vat: incl
       published: "yes"
-      note: "aanbetaling EUR 500 niet-restitueerbaar; termijnbetaling mogelijk;
-        literatuur deels zelf"
-      source: site-200-2026-06
+      note: >
+        aanbetaling EUR 500 niet-restitueerbaar; termijnbetaling mogelijk;
+        literatuur deels zelf. De vroegboekprijzen (€2.700 en €2.800) zijn sinds
+        20 september 2026 verlopen; de basisprijs is nu het reguliere tarief.
+      source: site-200-2026-12
     hours_claimed:
       total: 200
       contact: null
@@ -154,8 +166,11 @@ programs:
         start: "2026-11"
         end: "2027-06"
         status: announced
-        source: site-200-2026-06
-        note: "volledige datumlijst gepubliceerd; praktijk-examen 27 jun 2027"
+        source: site-200-2026-12
+        note: >
+          13-15 november 2026 t/m praktijkexamen 27 juni 2027; maartweekend
+          verplaatst naar 19-21 maart. Niet als gedraaid vastgelegd: wij vonden
+          geen pagina die zegt dat deze editie heeft plaatsgevonden (§8).
         language: mixed
 
   - id: 300-advanced-vinyasa
