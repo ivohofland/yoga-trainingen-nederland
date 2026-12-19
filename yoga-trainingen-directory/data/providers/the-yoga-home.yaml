@@ -41,7 +41,7 @@ legal:
     burgerlijke namen grotendeels onbekend, wat register-/credential-verificatie
     bemoeilijkt. KvK niet doorzocht.
 depth: listed
-last_verified: "2026-06-29"
+last_verified: "2026-12-19"
 sources:
   - id: site-tt-2026-06
     type: website
@@ -104,6 +104,18 @@ sources:
       (lege) snapshots zijn het bewijs; Wayback overgeslagen voor
       crkbo.nl/Register/*.
     local_snapshot: data/archives/the-yoga-home/crkbo-register-2026-06-2026-06-30.pdf
+  - id: site-tt-2026-12
+    type: website
+    url: https://www.theyogahome.nl/teacher-training-bhakti-vinyasa-26/
+    public_archive:
+      kind: not_yet
+    captured: "2026-12-19"
+    local_snapshot: data/archives/the-yoga-home/site-tt-2026-12-2026-12-19.pdf
+    note: >
+      DE START IS VERSCHOVEN: "welke start op zaterdag 12 december 2026". In
+      juni was dat 14 november 2026. Het weekend van 14-15 november is vervallen
+      en 29-30 mei 2027 is toegevoegd. Prijs ongewijzigd (€ 2795,-), geen
+      btw-vermelding.
 
 programs:
   - id: 200-bhakti-vinyasa
@@ -148,7 +160,7 @@ programs:
       note: >
         €2795 regular; betaling aan Mindful Seva Institute (betaalregeling op
         aanvraag). Geen btw-vermelding → vat unknown (§4.11).
-      source: site-tt-2026-06
+      source: site-tt-2026-12
     hours_claimed:
       total: 200
       contact: null
@@ -170,18 +182,24 @@ programs:
     track_record:
       first_seen_year: 2026
       source: site-tt-2026-06
-      note: "Cohort 'TT26' (start nov 2026); eerdere edities niet geverifieerd."
+      note: >
+        Cohort 'TT26' (start dec 2026, eerst aangekondigd voor nov 2026);
+        eerdere edities niet geverifieerd.
     cohorts:
-      - id: bhakti-2026-11
-        start: "2026-11"
+      - id: bhakti-2026-12
+        start: "2026-12"
         end: "2027-05"
         status: announced
-        source: site-tt-2026-06
+        source: site-tt-2026-12
         language: nl
-        lead_teachers: [ durga-devi ]
+        lead_teachers:
+          - durga-devi
         note: >
-          6 weekenden: 14-15 nov, 12-13 dec 2026, 9-10 jan, 6-7 feb, 6-7 mrt,
-          3-4 apr 2027 + residentiële immersion 2-7 mei 2027. Start 14 nov 2026.
+          6 weekenden: 12-13 dec 2026, 9-10 jan, 6-7 feb, 6-7 mrt, 3-4 apr,
+          29-30 mei 2027, plus immersion 2-7 mei 2027. De start was eerst 14
+          november 2026 en is met een maand verschoven. Niet als gedraaid
+          vastgelegd: wij vonden geen pagina die zegt dat deze editie heeft
+          plaatsgevonden (§8).
     teachers:
       - person_id: durga-devi
         role: "hoofddocent"
