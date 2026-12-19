@@ -84,7 +84,7 @@ founded_year:
   note: "YA-RYS (200 + 500) sinds nov 2023. Internationaal docententeam
     (NZ/VS/China/ Frankrijk/NL)."
 depth: listed
-last_verified: "2026-07-14"
+last_verified: "2026-12-18"
 sources:
   - id: site-ytt-200-2026-06
     type: website
@@ -280,6 +280,19 @@ sources:
       Instellingenregister (2026-06-27). Gefilterde (lege) snapshot is het
       bewijs; Wayback overgeslagen voor crkbo.nl/Register/*.
     local_snapshot: data/archives/yoga-den/crkbo-register-2026-06-2026-06-28.pdf
+  - id: site-ytt-200-2026-12
+    type: website
+    url: https://www.yogaden.nl/ytt/training/
+    public_archive:
+      kind: archived
+      url: https://web.archive.org/web/20261218214438/https://www.yogaden.nl/ytt/training/
+    captured: "2026-12-18"
+    local_snapshot: data/archives/yoga-den/site-ytt-200-2026-12-2026-12-18.pdf
+    note: >
+      200u-pagina, nu voor 2027: "Starts in January or February 2027, you choose
+      and mix the modules we offers throughout the 2027 to build up your 200 or
+      500 hour program." en "Investment of regular fixed date program: €3597".
+      Geen lesdata, geen btw-vermelding, geen prijs voor de modulaire variant.
 
 programs:
   - id: 200-vinyasa
@@ -317,50 +330,47 @@ programs:
         Early Bird Special – Sign Up Before March 15 and save up to €1500! /
         Investment: €3597 (200 euro discount before March 31st)". Beide
         kortingen zijn verlopen; €3597 is het staande, algemeen beschikbare
-        bedrag en daarmee de vergelijkbare basis (§4 price).
-
-        TWEE KANALEN, TWEE BEDRAGEN — BEVINDING (2026-07-14). De inschrijfknop
-        op diezelfde pagina leidt naar het Mindbody-boekingssysteem van de
-        school, en daar staat voor dezelfde cursus (14-20 sep 2026) een ánder
-        prijsblok: "Investment / Member price €3297 until March 31 / Non member
-        price €3397 until March 31 / Super Early Bird Special. Sign up before
-        March 31 and save up to €1500." (mindbody-enrolment-200-2026-07; publiek
-        zichtbaar, niet ingelogd). Drie verschillen: een ander bedrag (€3597 vs
-        €3397 voor niet-leden), een lidmaatschapstarief dat de website nergens
-        noemt, en een andere early-bird-datum (15 vs 31 maart). Alle genoemde
-        deadlines liggen inmiddels in het verleden. Een lezer kan uit de eigen
-        kanalen van de school dus niet opmaken wat deze opleiding vandaag kost.
-
-        BEWUST NIET als price.variants vastgelegd: dat veld modelleert tarieven
-        waaruit een cursist kan kiezen, en de listing maakt er "3
-        prijsvarianten" van. Twee kanalen die elkaar tegenspreken zijn geen
-        keuzemenu, en ze als menu tonen zou de tegenspraak juist gladstrijken.
-        Voor te leggen aan de school als correctieverzoek (§4.9) — zie
-        technical-todo.md.
-
-        BTW: unknown (§4.11). CORRECTIE 2026-07-12, vat was "incl". De
-        toenmalige notitie beriep zich op "Pricing incl. VAT" op de 200u-pagina.
-        Die zin bestaat wél, maar op een ANDERE pagina: de 100u Advanced YTT
-        kopt "Pricing (incl VAT)" boven € 1697/€ 1797 (site-ytt-100h-2026-07).
-        NB: die bewering stond hier tot 2026-07-14 ZONDER bron — overgenomen uit
-        een zoeksamenvatting van een pagina die in geen enkel archief zat. Dat
-        is exact de fout die dit record elders aanwijst; de pagina is nu
-        vastgelegd en de bewering klopt. Geen enkel gearchiveerd artefact van de
+        bedrag en daarmee de vergelijkbare basis (§4 price). TWEE KANALEN, TWEE
+        BEDRAGEN — BEVINDING (2026-07-14). De inschrijfknop op diezelfde pagina
+        leidt naar het Mindbody-boekingssysteem van de school, en daar staat
+        voor dezelfde cursus (14-20 sep 2026) een ánder prijsblok: "Investment /
+        Member price €3297 until March 31 / Non member price €3397 until March
+        31 / Super Early Bird Special. Sign up before March 31 and save up to
+        €1500." (mindbody-enrolment-200-2026-07; publiek zichtbaar, niet
+        ingelogd). Drie verschillen: een ander bedrag (€3597 vs €3397 voor
+        niet-leden), een lidmaatschapstarief dat de website nergens noemt, en
+        een andere early-bird-datum (15 vs 31 maart). Alle genoemde deadlines
+        liggen inmiddels in het verleden. Een lezer kan uit de eigen kanalen van
+        de school dus niet opmaken wat deze opleiding vandaag kost. BEWUST NIET
+        als price.variants vastgelegd: dat veld modelleert tarieven waaruit een
+        cursist kan kiezen, en de listing maakt er "3 prijsvarianten" van. Twee
+        kanalen die elkaar tegenspreken zijn geen keuzemenu, en ze als menu
+        tonen zou de tegenspraak juist gladstrijken. Voor te leggen aan de
+        school als correctieverzoek (§4.9) — zie technical-todo.md. BTW: unknown
+        (§4.11). CORRECTIE 2026-07-12, vat was "incl". De toenmalige notitie
+        beriep zich op "Pricing incl. VAT" op de 200u-pagina. Die zin bestaat
+        wél, maar op een ANDERE pagina: de 100u Advanced YTT kopt "Pricing (incl
+        VAT)" boven € 1697/€ 1797 (site-ytt-100h-2026-07). NB: die bewering
+        stond hier tot 2026-07-14 ZONDER bron — overgenomen uit een
+        zoeksamenvatting van een pagina die in geen enkel archief zat. Dat is
+        exact de fout die dit record elders aanwijst; de pagina is nu vastgelegd
+        en de bewering klopt. Geen enkel gearchiveerd artefact van de
         200u-pagina noemt btw, en de Mindbody-inschrijfpagina evenmin. De btw
         van de ene opleiding is geen feit over de andere (§4.11; zelfde fout als
-        adhouna/200-multistyle) → niet waargenomen, dus unknown.
-
-        Observatie, geen oordeel: dezelfde school noemt de btw-behandeling wél
-        bij haar 100u-opleiding en niet bij haar 200u-opleiding.
-
-        VERWIJDERD 2026-07-14: includes = "training + certificering +
-        studiomembership tijdens de opleiding". Géén Yoga Den-artefact dat wij
-        hebben zegt dit — niet de opleidingspagina, niet het overzicht, niet de
-        prijspagina, niet de inschrijfpagina (alle doorzocht op
-        membership/included/certificate). Het was een onbewezen bewering over
-        wat € 3597 kóópt. Als de school het ergens stelt: die pagina zoeken,
-        archiveren, dan pas terugzetten.
-      source: site-ytt-200-2026-07
+        adhouna/200-multistyle) → niet waargenomen, dus unknown. Observatie,
+        geen oordeel: dezelfde school noemt de btw-behandeling wél bij haar
+        100u-opleiding en niet bij haar 200u-opleiding. VERWIJDERD 2026-07-14:
+        includes = "training + certificering + studiomembership tijdens de
+        opleiding". Géén Yoga Den-artefact dat wij hebben zegt dit — niet de
+        opleidingspagina, niet het overzicht, niet de prijspagina, niet de
+        inschrijfpagina (alle doorzocht op membership/included/certificate). Het
+        was een onbewezen bewering over wat € 3597 kóópt. Als de school het
+        ergens stelt: die pagina zoeken, archiveren, dan pas terugzetten. STAND
+        2026-12-18: voor 2027 noemt de pagina opnieuw €3597, nu als "Investment
+        of regular fixed date program"; voor de nieuwe modulaire variant staat
+        er geen prijs. De tegenspraak tussen de twee kanalen hierboven betreft
+        de editie van 2026.
+      source: site-ytt-200-2026-12
     hours_claimed:
       total: 200
       contact: null
@@ -397,7 +407,18 @@ programs:
         note: >
           Intensive 14-20 sep + weekenden 2-4 okt, 6-8 nov, 4-6 dec 2026. Team
           o.l.v. senior-docenten: Xinia (van Wijk), Sarah, Lize, Anna, Sara,
-          Tina, Soojin e.a. (alle docenten ≥500 RYT per de site).
+          Tina, Soojin e.a. (alle docenten ≥500 RYT per de site). Stand
+          2026-12-18: de pagina toont alleen nog 2027. Niet als gedraaid
+          vastgelegd: wij vonden geen pagina die zegt dat deze editie heeft
+          plaatsgevonden (§8).
+      - id: vinyasa-2027-01
+        start: "2027-01"
+        status: announced
+        source: site-ytt-200-2026-12
+        language: en
+        note: >
+          "Starts in January or February 2027", naar keuze modulair of met vaste
+          data; die data staan niet op de pagina.
     teachers:
       - person_id: xinia-van-wijk
         role: "senior teacher (200u 2026-team)"

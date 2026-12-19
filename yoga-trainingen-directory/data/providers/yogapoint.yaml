@@ -23,7 +23,7 @@ registrations:
       zoekradius-artefact. Naamzoektocht in YA-directory nodig; tot dan unknown,
       niet no.
 depth: listed
-last_verified: "2026-06-12"
+last_verified: "2026-12-18"
 sources:
   - id: site-2026-06
     type: website
@@ -51,6 +51,30 @@ sources:
         de gezochte rij"
     captured: "2026-06-12"
     local_snapshot: data/archives/yogapoint/crkbo-register-2026-06-2026-07-14.pdf
+  - id: site-2026-12
+    type: website
+    url: https://yogapoint.nl/yoga-docenten-opleiding/yoga-verdiepingsopleiding-300-uur/
+    public_archive:
+      kind: archived
+      url: https://web.archive.org/web/20261218214057/https://yogapoint.nl/yoga-docenten-opleiding/yoga-verdiepingsopleiding-300-uur/
+    captured: "2026-12-18"
+    local_snapshot: data/archives/yogapoint/site-2026-12-2026-12-18.pdf
+    note: >
+      DE OPLEIDING IS STILGELEGD: "Locatie: Yogapoint Den Bosch | TIJDELIJK ON
+      HOLD" en "Deze opleiding is tijdelijk ON HOLD." De startmaanden (feb/sep
+      2026, feb 2027) zijn van de pagina verdwenen. Prijzen staan er nog: 1.452
+      euro per module, 3.993 euro voor 300 uur.
+  - id: overzicht-2026-12
+    type: website
+    url: https://yogapoint.nl/yoga-docenten-opleiding/
+    public_archive:
+      kind: archived
+      url: https://web.archive.org/web/20261218214130/https://yogapoint.nl/yoga-docenten-opleiding/
+    captured: "2026-12-18"
+    local_snapshot: data/archives/yogapoint/overzicht-2026-12-2026-12-18.pdf
+    note: >
+      Opleidingenoverzicht: de 300-uursopleiding staat op "TIJDELIJK NIET
+      BESCHIKBAAR"; de 200-uurs Hatha Teacher Training op "Datum TBA".
 
 modules:
   - id: m1-filosofie-levensstijl
@@ -111,8 +135,11 @@ programs:
       published: "yes"
       includes: "studiemateriaal, opdrachten, certificaten, persoonlijke begeleiding"
       excludes: "literatuur zelf aanschaffen"
-      note: "incl. 21% btw, 'aftrekbaar voor zzp'ers'"
-      source: site-2026-06
+      note: >
+        incl. 21% btw, 'aftrekbaar voor zzp'ers'. Stand 2026-12-18: de prijs
+        staat er nog, maar de opleiding is "tijdelijk ON HOLD" en dus niet te
+        boeken.
+      source: site-2026-12
     hours_claimed:
       total: 300
       contact: null
@@ -150,14 +177,23 @@ programs:
         start: "2026-02"
         status: announced
         source: site-2026-06
-        note: "module 1"
+        note: >
+          module 1. Niet als gedraaid vastgelegd: wij vonden geen pagina die
+          zegt dat deze editie heeft plaatsgevonden (§8).
       - id: m2-2026-09
         start: "2026-09"
         status: announced
         source: site-2026-06
-        note: "module 2"
+        note: >
+          module 2. Stand 2026-12-18: de opleiding is "tijdelijk ON HOLD"; sinds
+          wanneer staat er niet bij. Niet als gedraaid vastgelegd: wij vonden
+          geen pagina die zegt dat deze editie heeft plaatsgevonden (§8).
       - id: m3-2027-02
         start: "2027-02"
-        status: announced
-        source: site-2026-06
-        note: "module 3"
+        status: unknown
+        source: site-2026-12
+        note: >
+          module 3. In juli aangekondigd voor februari 2027; op 2026-12-18 is de
+          opleiding "tijdelijk ON HOLD" en is de datum van de pagina verdwenen.
+          De school noemt het uitgesteld noch afgelast, dus de status is
+          onbekend en niet "cancelled".

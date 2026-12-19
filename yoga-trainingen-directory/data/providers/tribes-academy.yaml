@@ -56,8 +56,8 @@ registrations:
       REGIME: ELEVATED RYS 200. First Registered okt 2023 ligt na 27 feb 2020,
       dus geldt de Elevated-standaard: vier Educational Categories en alle 200
       uur als "classroom hours". Contact/non-contact bestaat hier niet — dat
-      loopt alleen nog bij RYS 300/500/RCYS/RPYS. Bronnen: [[ref:ya-standards-2026-07]],
-      [[ref:ya-hours-per-day-2026-07]].
+      loopt alleen nog bij RYS 300/500/RCYS/RPYS. Bronnen:
+      [[ref:ya-standards-2026-07]], [[ref:ya-hours-per-day-2026-07]].
   - body: yoga_alliance
     identifier: "RYS 300"
     holder: "Tribes dance & yoga"
@@ -97,7 +97,7 @@ founded_year:
   note: "YA-RYS (200 + 300) sinds okt 2023. De studio Tribes bestaat langer (Fanny
     Alavoine doceert er sinds dec 2020)."
 depth: listed
-last_verified: "2026-06-27"
+last_verified: "2026-12-18"
 sources:
   - id: site-vinyasa200-2026-06
     type: website
@@ -251,11 +251,66 @@ sources:
       (Instellingenregister, 1 item). Register zonder permalink; bewijs is de
       gefilterde snapshot; Wayback overgeslagen voor crkbo.nl/Register/*.
     local_snapshot: data/archives/tribes-academy/crkbo-register-2026-06-2026-06-28.pdf
+  - id: site-vinyasa200-2026-12
+    type: website
+    url: https://www.tribesacademy.nl/training/modern-vinyasa-200h
+    public_archive:
+      kind: archived
+      url: https://web.archive.org/web/20261218212817/https://www.tribesacademy.nl/training/modern-vinyasa-200h
+    captured: "2026-12-18"
+    local_snapshot: data/archives/tribes-academy/site-vinyasa200-2026-12-2026-12-18.pdf
+    note: >
+      200u Modern Vinyasa op een NIEUWE URL (de oude verwijst door), nu voor 8
+      okt 2027 - 26 mrt 2028. €3,150, "No VAT · CRKBO-registered". De opbouw is
+      gelijk aan 2026-2027: 5 weekenden, retreatweek, 2 slotdagen, zelfde
+      lestijden. Gewijzigd: 16 lessen volgen en 2 assisteren (de 4 te observeren
+      lessen staan er niet meer), die 16 lessen zijn "not included in the
+      training fee", en het groepsmaximum (14) staat nu op de pagina zelf.
+  - id: site-yin-art-2026-12
+    type: website
+    url: https://www.tribesacademy.nl/training/yin-art
+    public_archive:
+      kind: archived
+      url: https://web.archive.org/web/20261218212932/https://www.tribesacademy.nl/training/yin-art
+    captured: "2026-12-18"
+    local_snapshot: data/archives/tribes-academy/site-yin-art-2026-12-2026-12-18.pdf
+    note: >
+      De oude URL van de 200u Yin verwijst door naar deze pagina over één
+      onderdeel: "Yin: The Art of Touch", "Training 4 of the four-part 200-hour
+      Yin Yoga Teacher Training". 21 mei - 19 juni 2027, 50 uur, €1,000 "Incl.
+      21% VAT". Een eigen pagina voor de volledige 200u Yin is niet
+      aangetroffen.
+  - id: site-vinyasa300-2026-12
+    type: website
+    url: https://www.tribesacademy.nl/training/modern-vinyasa-300h
+    public_archive:
+      kind: archived
+      url: https://web.archive.org/web/20261218213007/https://www.tribesacademy.nl/training/modern-vinyasa-300h
+    captured: "2026-12-18"
+    local_snapshot: data/archives/tribes-academy/site-vinyasa300-2026-12-2026-12-18.pdf
+    note: >
+      300u op een nieuwe URL. Data voor 2027: hands-on assist 15-17 jan
+      (Leiden), somatics 12-15 feb (Tiengemeten), Essence of Presence 5-11 apr
+      (Domburg); de overige modules "Dates to be announced". De pagina spreekt
+      zichzelf tegen over de te volgen lessen: 10 in het programma, 16 in de
+      FAQ.
+  - id: agenda-2026-12
+    type: website
+    url: https://www.tribesacademy.nl/agenda
+    public_archive:
+      kind: archived
+      url: https://web.archive.org/web/20261218210957/https://www.tribesacademy.nl/agenda
+    captured: "2026-12-18"
+    local_snapshot: data/archives/tribes-academy/agenda-2026-12-2026-12-18.pdf
+    note: >
+      Agenda met prijs per onderdeel van de 300u: 25-uursmodules €425, Somatics
+      €550, The Essence of Presence (75u) €1,500, The Essence of Flow (75u)
+      €1,900.
 
 programs:
   - id: 200-modern-vinyasa
     name: "200-hour Modern Vinyasa Teacher Training"
-    url: https://www.tribesacademy.nl/200-hour-modern-vinyasa
+    url: https://www.tribesacademy.nl/training/modern-vinyasa-200h
     format_label: "200"
     style_claimed: >
       Modern Vinyasa: functionele & embodied anatomie, alignment-based
@@ -288,31 +343,42 @@ programs:
       structure: weekends
       duration_months_min: 6
       language: en
-    prerequisites_claimed: "min. 1 jaar consistente eigen praktijk (~2x/week, studio
-      of thuis); ook geschikt voor bewegingsdocenten (pilates/dans/barre) die
-      willen verbreden. Geen expertise vereist, wel bereidheid je comfortzone te
-      verlaten."
+    prerequisites_claimed: vertrouwd met flow-style lessen (studio of thuis); geen
+      Vinyasa-achtergrond vereist; ook voor bewegingsdocenten
+      (pilates/dans/barre). Goed begrip van het Engels. In juni 2026 vroeg de
+      pagina nog min. 1 jaar consistente eigen praktijk.
     prerequisite:
       - kind: experience
-        label: "min. 1 jaar consistente eigen praktijk (~2×/week)"
-        source: site-vinyasa200-2026-06
+        label: "vertrouwd met flow-style yogalessen (studio of thuis)"
+        source: site-vinyasa200-2026-12
         note: >
-          "one year of consistent" praktijk — een ervaringsdrempel, geen
-          certificaat en geen aankoop. Geen bedrag.
+          "We simply expect you to be familiar with flow-style classes, at a
+          studio or at home." Een ervaringsdrempel zonder certificaat en zonder
+          aankoop. De eerdere eis van een jaar consistente praktijk staat niet
+          meer op de pagina.
     price:
       amount_eur: 3150
+      variants:
+        - label: "eerste vier plekken (code FIRSTFOUR)"
+          amount_eur: 2800
+        - label: "early bird t/m 31 mei 2027"
+          amount_eur: 2950
+        - label: "regulier (vanaf 1 juni 2027)"
+          amount_eur: 3150
       vat: exempt_crkbo
       published: yes
       includes: >
-        alle trainingsweekenden, de retreat-/weekintensive en de handleidingen +
+        alle trainingsweekenden, de retreatweek in Domburg en de handleidingen;
         20% korting op class cards/passes/abonnementen bij Tribes
-      excludes: "2 boeken zelf aanschaffen (anatomie ~€18 + filosofie €10-20)"
+      excludes: >
+        de 16 verplicht te volgen lessen (apart te boeken, met 20% korting); 2
+        boeken (anatomie ~€18 + filosofie €10-20)
       note: >
-        €3150; early bird 15% korting (code Early200). €500 niet-restitueerbare
-        aanbetaling, restant voor aanvang. Betaling in 3 termijnen op aanvraag
-        (+5% administratiekosten). "No VAT charged, CRKBO-registered" →
+        Reguliere prijs ongewijzigd ten opzichte van de editie 2026-2027. €500
+        niet-restitueerbare aanbetaling, restant voor aanvang; tot 6 termijnen
+        op aanvraag (+5% administratiekosten). "No VAT · CRKBO-registered" →
         exempt_crkbo.
-      source: site-vinyasa200-2026-06
+      source: site-vinyasa200-2026-12
     hours_claimed:
       total: 200
       contact: null
@@ -352,17 +418,17 @@ programs:
           2023 en valt dus onder de Elevated RYS 200-standaard, en die kent geen
           contacturen — alle 200 uur moeten "classroom hours" zijn: "time your
           students spend actively learning with a trainer"
-          ([[ref:ya-application-guide-2026-07]]). Daarbij sluit YA uitdrukkelijk uit:
-          "public classes, regardless of the location where such activities take
-          place" ([[ref:ya-hours-per-day-2026-07]]). De 16 te vólgen lessen zijn precies
-          dat — de cursist zit er als leerling in een openbare studioles — en
-          tellen dus niet mee, ook al geeft een van de leads ze.
+          ([[ref:ya-application-guide-2026-07]]). Daarbij sluit YA uitdrukkelijk
+          uit: "public classes, regardless of the location where such activities
+          take place" ([[ref:ya-hours-per-day-2026-07]]). De 16 te vólgen lessen
+          zijn precies dat — de cursist zit er als leerling in een openbare
+          studioles — en tellen dus niet mee, ook al geeft een van de leads ze.
 
           Observeren en assisteren liggen anders: YA noemt "observing others
           teaching" en "assisting students while someone else is teaching"
           uitdrukkelijk als practicumonderdelen
-          ([[ref:ya-educational-categories-2026-07]]), en kwalificeert ze nergens met
-          publiek/besloten. Die 6 lessen zijn dus verdedigbaar als
+          ([[ref:ya-educational-categories-2026-07]]), en kwalificeert ze
+          nergens met publiek/besloten. Die 6 lessen zijn dus verdedigbaar als
           opleidingsuren; de 16 andere niet.
 
           GEVOLG VOOR DE LEZING VAN HET GAT: van de 22 lessen kunnen er hooguit
@@ -424,9 +490,8 @@ programs:
         ze geeft. Het assisteren (2) en observeren (4) zijn wél als
         practicumonderdelen benoemd en zijn dus verdedigbaar. Zie de
         `schedule`-note voor wat dat met het gat doet, en de referenties
-        [[ref:ya-application-guide-2026-07]],
-        [[ref:ya-hours-per-day-2026-07]] en
-        [[ref:ya-educational-categories-2026-07]] voor de bronnen.
+        [[ref:ya-application-guide-2026-07]], [[ref:ya-hours-per-day-2026-07]]
+        en [[ref:ya-educational-categories-2026-07]] voor de bronnen.
 
         Eindtoets: open-book essay (thuis) + groeps-lesexamen, lesgeven in een
         groepje van 3 à 4. Geen geïsoleerd contact-/lespraktijk-urental
@@ -435,13 +500,11 @@ programs:
         De roostertelling staat in `schedule`.
     group_size_claimed:
       max: 14
-      source: brochure-curriculum-2026-07
+      source: site-vinyasa200-2026-12
       note: >
-        "Maximum 14 trainees" (Practical details) en "Up to fourteen people"
-        (The community). Staat NIET op de publieke 200u-pagina: de gearchiveerde
-        site-capture van 2026-06-28 noemt nergens een maximum of minimum. Alleen
-        de brochure geeft dit — een van de weinige feiten hier die buiten het
-        gated document niet te vinden is. Geen minimum gepubliceerd.
+        "Maximum 14 trainees", sinds december 2026 ook op de publieke pagina;
+        eerder alleen in de curriculumbrochure (brochure-curriculum-2026-07).
+        Geen minimum gepubliceerd.
     composition:
       type: single_program
     coherence_signals:
@@ -506,6 +569,24 @@ programs:
           retreat op 1-7 mrt zetten en 20-21 mrt de afsluiting maken. Gelezen
           als: retreat 1-7 mrt, met 10:00 en 16:00 als de gepubliceerde randen —
           de lezing die `hours_claimed.schedule` gebruikt.
+
+
+          Stand 2026-12-18: de pagina toont alleen nog de editie 2027-2028. Niet
+          als gedraaid vastgelegd: wij vonden geen pagina die zegt dat deze
+          editie heeft plaatsgevonden (§8).
+      - id: mv200-2027-10
+        start: "2027-10"
+        end: "2028-03"
+        status: announced
+        source: site-vinyasa200-2026-12
+        language: en
+        lead_teachers:
+          - willemieke-verweij
+          - fanny-alavoine
+        note: >
+          Weekenden in Leiden: 8-10 okt, 12-14 nov, 10-12 dec 2027, 21-23 jan,
+          18-20 feb 2028. Retreatweek 13-19 mrt 2028 (Yogabee, Domburg).
+          Slotdagen 25-26 mrt 2028 in Leiden.
     teachers:
       - person_id: willemieke-verweij
         role: "co-lead teacher"
@@ -514,7 +595,7 @@ programs:
 
   - id: 200-yin
     name: "200-hour Yin Yoga Teacher Training (modulair)"
-    url: https://www.tribesacademy.nl/training/200-hour-yin-yoga
+    url: https://www.tribesacademy.nl/training/yin-art
     format_label: "200"
     style_claimed: >
       Yin Yoga, modulair (4×50u): The Essence (yin asana, anatomische
@@ -552,12 +633,13 @@ programs:
       vat: unknown
       published: not_published
       note: >
-        Elke module/retreat is los geprijsd (op de info-pagina per module); de
-        volledige 200u wordt niet als één bedrag gepubliceerd. 20% korting bij
-        commitment aan de volledige 200u binnen 3 jaar. Academy is
-        CRKBO-geregistreerd (Vinyasa-pagina: 0% btw), maar Yin/module-prijs +
-        btw niet vermeld → vat unknown (§4.11).
-      source: site-yin200-2026-06
+        Voor de volledige 200u staat nergens één bedrag. Wel per onderdeel: "The
+        Art of Touch" (50u, 2027) kost €1.000 "Incl. 21% VAT", met 20% korting
+        bij commitment aan de volledige 200u binnen 3 jaar. Opvallend: op dit
+        Yin-onderdeel rekent de academy 21% btw, terwijl de Vinyasa-pagina's "No
+        VAT" vermelden. De btw van het onderdeel is geen btw-vermelding voor de
+        hele route → vat unknown (§4.11).
+      source: site-yin-art-2026-12
     hours_claimed:
       total: 200
       contact: null
@@ -603,8 +685,23 @@ programs:
         source: site-yin200-2026-06
         language: en
         lead_teachers: [ indra-paternotte ]
-        note: "Module 'The Elements': 18&19, 25&26 sep, 9&10, 16&17 okt (Leiden, 50u).
-          Overige modules: start met elke module, self-paced."
+        note: >
+          Module 'The Elements': 18&19, 25&26 sep, 9&10, 16&17 okt 2026 (Leiden,
+          50u). Niet als gedraaid vastgelegd: wij vonden geen pagina die zegt
+          dat deze editie heeft plaatsgevonden (§8).
+        end: "2026-10"
+      - id: yin-art-2027-05
+        start: "2027-05"
+        end: "2027-06"
+        status: announced
+        source: site-yin-art-2026-12
+        language: en
+        lead_teachers:
+          - indra-paternotte
+        note: >
+          Onderdeel 4, 'The Art of Touch': 21&22, 28&29 mei, 11&12, 18&19 juni
+          2027 (Leiden, 50u). Voor de andere drie onderdelen zijn geen data
+          gevonden.
     teachers:
       - person_id: indra-paternotte
         role: "Yin lead teacher"
@@ -613,7 +710,7 @@ programs:
 
   - id: 300-modern-vinyasa
     name: "300-hour Modern Vinyasa Teacher Training (Level 2)"
-    url: https://www.tribesacademy.nl/training/300-hour-modern-vinyasa
+    url: https://www.tribesacademy.nl/training/modern-vinyasa-300h
     format_label: "300"
     style_claimed: >
       Gevorderd Modern Vinyasa: asana-techniek via anatomie ("beyond the
@@ -656,11 +753,12 @@ programs:
       vat: unknown
       published: not_published
       note: >
-        Elke module/retreat los geprijsd (op de info-pagina per onderdeel); de
-        volledige 300u niet als één bedrag gepubliceerd. 20% korting bij
-        commitment aan de volledige 300u binnen 3 jaar. Geen btw-vermelding op
-        de pagina → vat unknown (§4.11).
-      source: site-vinyasa300-2026-06
+        De volledige 300u staat niet als één bedrag op de site. Wel per
+        onderdeel (agenda-2026-12): 25-uursmodules €425, Somatics €550, The
+        Essence of Presence (75u) €1.500, The Essence of Flow (75u) €1.900. 20%
+        korting bij commitment aan de volledige 300u binnen 3 jaar, op aanvraag.
+        De 300u-pagina zelf noemt geen btw → vat unknown (§4.11).
+      source: site-vinyasa300-2026-12
     hours_claimed:
       total: 300
       contact: null
@@ -705,7 +803,24 @@ programs:
           of Flow (6-12 apr 2026, Z-Frankrijk, 75u), Lived Anatomy (18-20 sep
           2026), Sequencing (16-18 okt 2026), Touch (20-22 nov 2026), Somatics
           (15-17 jan 2027), Breath (12-14 feb 2027), Essence of Presence (5-11
-          apr 2027, Ardennen, 75u).
+          apr 2027, Ardennen, 75u). Dit zijn de in juni 2026 gepubliceerde data;
+          de modules van 2027 zijn sindsdien deels verplaatst (zie
+          mv300-modules-2027). Niet als gedraaid vastgelegd: wij vonden geen
+          pagina die zegt dat deze editie heeft plaatsgevonden (§8).
+      - id: mv300-modules-2027
+        start: "2027-01"
+        end: "2027-04"
+        status: announced
+        source: site-vinyasa300-2026-12
+        language: en
+        lead_teachers:
+          - willemieke-verweij
+          - fanny-alavoine
+        note: >
+          Modulair: Hands-On Assist 15-17 jan (Leiden), Somatics 12-15 feb
+          (Tiengemeten, 25u), The Essence of Presence 5-11 apr 2027 (Domburg,
+          75u). Breath, Lived Anatomy, Sequencing, Mobility en The Essence of
+          Flow: data volgen.
     teachers:
       - person_id: willemieke-verweij
         role: "co-lead teacher"

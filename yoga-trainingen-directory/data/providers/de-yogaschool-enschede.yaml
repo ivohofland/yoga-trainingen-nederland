@@ -68,7 +68,7 @@ legal:
     7-stralenleer/esoterische psychologie en esoterische genezing).
     KvK/juridische naam niet doorzocht.
 depth: listed
-last_verified: "2026-07-01"
+last_verified: "2026-12-18"
 sources:
   - id: site-basis-2026-07
     type: website
@@ -171,6 +171,57 @@ sources:
       yogaschool.nl / De Yogaschool Enschede (2026-07-01). Gefilterde snapshot
       is het bewijs; Wayback overgeslagen voor crkbo.nl/Register/*.
     local_snapshot: data/archives/de-yogaschool-enschede/crkbo-register-2026-07-2026-07-02.pdf
+  - id: site-basis-2026-12
+    type: website
+    url: https://yogaschool.nl/yoga-opleiding/
+    public_archive:
+      kind: archived
+      url: https://web.archive.org/web/20261218211700/https://yogaschool.nl/yoga-opleiding/
+    captured: "2026-12-18"
+    local_snapshot: data/archives/de-yogaschool-enschede/site-basis-2026-12-2026-12-18.pdf
+    note: >
+      De algemene opleidingspagina noemt nu óók € 1.590,00 per lesjaar (vanaf
+      januari 2027). Daarmee is de tegenspraak uit juli (hier €1510, op de eigen
+      Basisopleidingspagina €1590; zie site-basis-2026-07) door de school zelf
+      opgeheven.
+  - id: site-basisopleiding-2026-12
+    type: website
+    url: https://yogaschool.nl/basisopleiding/
+    public_archive:
+      kind: archived
+      url: https://web.archive.org/web/20261218211836/https://yogaschool.nl/basisopleiding/
+    captured: "2026-12-18"
+    local_snapshot: data/archives/de-yogaschool-enschede/site-basisopleiding-2026-12-2026-12-18.pdf
+    note: >
+      Eigen pagina van de Basisopleiding: "10 termijnen · € 1.590,00 per lesjaar
+      van 40 weken (vanaf januari 2027)"; "De Basisopleiding is daarvoor
+      verplicht" (voor de Docentenopleiding). Geen btw-vermelding.
+  - id: site-docenten-2026-12
+    type: website
+    url: https://yogaschool.nl/docentenopleiding/
+    public_archive:
+      kind: archived
+      url: https://web.archive.org/web/20261218211546/https://yogaschool.nl/docentenopleiding/
+    captured: "2026-12-18"
+    local_snapshot: data/archives/de-yogaschool-enschede/site-docenten-2026-12-2026-12-18.pdf
+    note: >
+      Docentenopleiding, vernieuwde pagina. Prijs: "10 termijnen · € 1.590,00
+      per jaar (per 1 september 2026)" (was €1530 per 1 januari 2026). Omvang
+      ongewijzigd: 120 lesblokken van 3 uur, "drie jaar of 360 uur", minimaal
+      240 uur zelfstudie. "We starten na de zomervakantie of de kerstvakantie";
+      geen datum. Geen btw-vermelding.
+  - id: site-meester-2026-12
+    type: website
+    url: https://yogaschool.nl/meesteropleiding/
+    public_archive:
+      kind: archived
+      url: https://web.archive.org/web/20261218212011/https://yogaschool.nl/meesteropleiding/
+    captured: "2026-12-18"
+    local_snapshot: data/archives/de-yogaschool-enschede/site-meester-2026-12-2026-12-18.pdf
+    note: >
+      Meesteropleiding, vernieuwde pagina. Prijs: "10 termijnen · € 1.590,00 per
+      jaar" (was €1530). 120 lesblokken van 3 uur, minimaal 3 jaar. Geen
+      btw-vermelding.
 
 programs:
   - id: docentenopleiding-raja
@@ -220,38 +271,31 @@ programs:
         cost_eur: 1590
         period: per_year
         periods: 1
-        source: site-basisopleiding-2026-07
+        source: site-basisopleiding-2026-12
         note: >
-          "Aangezien de Basisopleiding je het fundament over Raja Yoga
-          bijbrengt, is deze opleiding verplicht als je wilt starten met de
-          Docentenopleiding." Kosten: "€ 1590,00 per seizoen of lesjaar van 40
-          weken" (vanaf januari 2026), en de opleiding duurt één lesjaar ("40
-          lesblokken ... verspreid over een jaar") → één periode, € 1.590. De
+          "Na dit jaar weet je of je verder wilt met de Docentenopleiding. De
+          Basisopleiding is daarvoor verplicht: zonder goed fundament geen goed
+          resultaat." Kosten: "€ 1.590,00 per lesjaar van 40 weken (vanaf
+          januari 2027)", en de opleiding duurt één lesjaar, dus één periode. De
           Basisopleiding is GEEN docentenopleiding en staat daarom niet als
-          eigen `program` in dit record; haar prijs staat hier, geciteerd aan de
-          pagina die haar afdrukt. LET OP: de algemene opleidingspagina
-          (site-basis-2026-07) noemt voor de Basisopleiding €1510,00 per jaar —
-          twee gepubliceerde bedragen voor dezelfde opleiding; zie de bronnoten.
+          eigen `program` in dit record. De algemene opleidingspagina noemde in
+          juli 2026 nog €1510; sinds december noemt ook zij €1.590.
     price:
-      amount_eur: 1530
+      amount_eur: 1590
       period: per_year
       periods: 3
       vat: unknown
       published: yes
       note: >
-        DE SCHOOL PUBLICEERT GEEN TOTAALPRIJS. Ze publiceert een JAARPRIJS: "De
-        kosten voor de docentenopleiding zijn: per 1 januari 2026: €1530,00 per
-        jaar. Wordt betaald in termijnen van €153,00 per maand (10 maanden)."
-        Lesboeken zijn inbegrepen. En ze publiceert de duur: "De opleiding neemt
-        drie jaar of 360 uren in beslag." 3 × €1530 = €4590 is ONZE rekensom —
-        het getal 4590 komt in geen enkel gearchiveerd artefact van deze school
-        voor, en werd tot v0.8 in `amount_eur` bewaard en als hún gepubliceerde
-        prijs gerenderd. Nu: `period: per_year` + `periods: 3`; het totaal wordt
-        afgeleid en zichtbaar als het onze getoond (spec §6). Geen
-        btw-vermelding op de pagina → vat unknown (§4.11; NRTO is een
-        kwaliteitskeurmerk, geen btw-vrijstelling, en de school staat niet in
-        het CRKBO-register).
-      source: site-docenten-2026-07
+        DE SCHOOL PUBLICEERT GEEN TOTAALPRIJS, wel een JAARPRIJS: "10 termijnen
+        · € 1.590,00 per jaar (per 1 september 2026)", lesboeken inbegrepen, en
+        een duur: "De opleiding neemt drie jaar of 360 uur in beslag." Het
+        totaal over drie jaar is ONZE rekensom en wordt afgeleid, nooit
+        opgeslagen (spec §6). PRIJS BEWOGEN: per 1 januari 2026 was het €1530
+        per jaar (site-docenten-2026-07). Niet als `price_at_time` vastgelegd:
+        dat veld kent geen periode en zou een jaarbedrag als cursusprijs tonen.
+        Geen btw-vermelding op de pagina → vat unknown (§4.11).
+      source: site-docenten-2026-12
     hours_claimed:
       total: null
       contact: 360
@@ -297,7 +341,11 @@ programs:
           1e-jaars Docentenopleiding start na de zomervakantie (± sep 2026; ook
           een instroom na de kerstvakantie). "2026-09" benadert de
           na-zomer-start; exacte datum wordt via berichtgeving doorgegeven. 30e
-          editie.
+          editie. Stand 2026-12-18: "De docentenopleiding start dit jaar voor de
+          30e keer" staat er nog; data worden alleen via eigen berichtgeving
+          gedeeld, dus ook voor een start na de kerstvakantie is er geen datum.
+          Niet als gedraaid vastgelegd: wij vonden geen pagina die zegt dat deze
+          editie heeft plaatsgevonden (§8).
 
   - id: meesteropleiding-raja
     name: "Meesteropleiding Raja Yoga"
@@ -338,21 +386,19 @@ programs:
           bedrag hier: dat zou een tweede, verouderbare kopie zijn van een prijs
           die de Docentenopleiding zelf al draagt.
     price:
-      amount_eur: 1530
+      amount_eur: 1590
       period: per_year
       periods: 3
       vat: unknown
       published: yes
       note: >
-        GEEN TOTAALPRIJS op de pagina, wél een jaarprijs en een duur: "Kosten €
-        1530,00 per jaar. Wordt betaald in termijnen van € 153,00 per maand (10
-        maanden). De lesboeken per jaar zijn inbegrepen in de prijs." en "In
-        totaal studeer je minimaal 3 jaar." 3 × €1530 = €4590 is ONZE rekensom;
-        4590 staat op geen enkele gearchiveerde pagina van deze school. Let op:
-        drie jaar is het MINIMUM dat de school noemt ("Je kunt daarna aanvullend
-        verder studeren") — het afgeleide totaal is dus een ondergrens. Geen
-        btw-vermelding → vat unknown (§4.11).
-      source: site-meester-2026-07
+        GEEN TOTAALPRIJS op de pagina, wél een jaarprijs en een duur: "10
+        termijnen · € 1.590,00 per jaar" en "In totaal studeer je minimaal 3
+        jaar." Lesboeken inbegrepen. Het totaal is ONZE rekensom en wordt
+        afgeleid, nooit opgeslagen (spec §6). PRIJS BEWOGEN: in juli 2026 was
+        het €1530 per jaar (site-meester-2026-07). Geen btw-vermelding → vat
+        unknown (§4.11).
+      source: site-meester-2026-12
     hours_claimed:
       total: null
       contact: 360

@@ -1,7 +1,7 @@
 {
-  "data_current_as_of": "2026-07-14",
+  "data_current_as_of": "2026-12-18",
   "count": 48,
-  "readme": "Elk programma draagt een `derived`-blok. Dat wordt bij het exporteren berekend uit het record — nooit opgeslagen in data/ (spec §6): deze export is een weergave van de records, niet de bron. DE KERNREGEL: een getal dat wij over een met naam genoemd bedrijf publiceren is óf HÚN claim (geef het weer als hun feit, met hun bron) óf ZICHTBAAR ONZE REKENSOM (gedempt, zonder bronvermelding, mét de uitgeschreven som ernaast). Er is geen derde optie, en geen neutrale weergave. ELK AFGELEID GETAL IS DAAROM EEN UNIE MET EEN `kind`, en de varianten hebben VERSCHILLENDE VELDEN: `{kind: \"published\", value}` = hún gepubliceerde cijfer; `{kind: \"computed\", value, working}` = ONZE rekensom, en `working` is de uitgeschreven som (\"onze berekening: 4 × € 1.290\"). `working` bestaat ALLEEN op `computed`. Wie `working` toont zodra het er staat, doet het dus vanzelf goed. De overige `kind`s (`no_price`, `no_comparable_total`, `no_total`, `incomplete`, `no_gates`, `no_ratio`) hebben `value: null` — niet rangschikken, niet in een prijsklasse zetten, en niets verzinnen. LEES `derived.price_state` (en `pph_state`), NOOIT het ruwe `price.published`: een programma kan `published: \"yes\"` dragen zonder `amount_eur` — de aanbieder publiceert wél een prijs, wij hebben die nog niet vastgelegd (vijf programma's waren zo; op dit moment geen enkel, maar dat kan morgen weer). Wie het ruwe veld rendert, zet daar een harde \"ja\" zonder bedrag neer over een met naam genoemd bedrijf. `not_published` = wij keken, zij publiceren het niet (een BEVINDING over hen). `unknown` = wij hebben het nog niet onderzocht (een HIAAT bij ons). Die twee mogen nooit hetzelfde worden weergegeven. VERGELIJKEN EN SORTEREN: lees `derived.total_price`, NOOIT `price.amount_eur` — dat bedrag koopt wat `price.period` zegt, en dat is niet altijd de hele opleiding (de Blikopener: € 1.290 per STUDIEJAAR van een vierjarige opleiding; Adhouna prijst per deel, € 1.420 + € 1.305). DEZELFDE REGEL VOOR DE UREN (spec v0.6): lees `derived.total_hours`, NOOIT het ruwe `hours_claimed.total` — dat veld is null bij elke school die haar uren alleen in DELEN publiceert (de Yogaschool Enschede: 360 contacturen + 240 zelfstudie-uren, en nergens hun som). `computed` is ONZE optelling; `published` is hún claim (Wahé: 500 uur) en mag als zodanig worden weergegeven. Die twee mogen nooit hetzelfde worden weergegeven. EN VOOR HET RANGSCHIKKEN VAN PRIJZEN (spec v0.9): lees `derived.total_path_cost`, niet `total_price` — sommige opleidingen mag je pas volgen ná een ándere opleiding van dezelfde school, die je eerst moet kopen (de Yogaschool: de Docentenopleiding kost € 4.590, maar je mag niet beginnen zonder de Basisopleiding van € 1.590 — docent worden kost daar € 6.180; de Meesteropleiding € 10.770). Zonder verplichte voorafgaande opleiding is `kind: \"no_gates\"` en is dit veld gelijk aan `total_price`. Is het `incomplete`, dan ontbreekt de prijs van een verplichte schakel — niet rangschikken, en niet terugvallen op `total_price`: dát is juist het getal dat te laag is. `derived.pph` (€/contactuur) en `derived.contact_ratio` HEBBEN GEEN `published`-variant: geen enkele school publiceert die getallen. Ze zijn altijd van ons. `derived.scheduled_hours_ceiling` is ONZE bovengrens op de contacturen, afgeleid uit het gepubliceerde rooster: contacturen zijn nooit méér dan de tijd in de zaal, dus dit is `ten hoogste` zoveel — géén door de school gepubliceerd contactuur-getal. `derived.hours_disconnect` = `total_hours` − dit plafond, een ONDERgrens op de geclaimde uren die niet in het rooster terug te vinden zijn. Beide zijn van ons; `no_schedule`/`no_comparison` = geen rooster of geen geclaimd totaal. `hours_disconnect` vergelijkt alleen tegen een DOOR DE SCHOOL GEPUBLICEERD totaal (een door ons opgeteld totaal telt niet als hun claim → `no_comparison`); is het gepubliceerde totaal ≤ het plafond, dan is er geen tekort → `no_shortfall`. NOTITIES KUNNEN `[[ref:<id>]]` BEVATTEN, een verwijzing naar een genormeerd document uit de gedeelde referentiestore (spec §4.1b) — `references[]` op dit object bevat elk document dat zo wordt aangehaald, om die verwijzing op te lossen.",
+  "readme": "Elk programma draagt een `derived`-blok. Dat wordt bij het exporteren berekend uit het record — nooit opgeslagen in data/ (spec §6): deze export is een weergave van de records, niet de bron. DE KERNREGEL: een getal dat wij over een met naam genoemd bedrijf publiceren is óf HÚN claim (geef het weer als hun feit, met hun bron) óf ZICHTBAAR ONZE REKENSOM (gedempt, zonder bronvermelding, mét de uitgeschreven som ernaast). Er is geen derde optie, en geen neutrale weergave. ELK AFGELEID GETAL IS DAAROM EEN UNIE MET EEN `kind`, en de varianten hebben VERSCHILLENDE VELDEN: `{kind: \"published\", value}` = hún gepubliceerde cijfer; `{kind: \"computed\", value, working}` = ONZE rekensom, en `working` is de uitgeschreven som (\"onze berekening: 4 × € 1.290\"). `working` bestaat ALLEEN op `computed`. Wie `working` toont zodra het er staat, doet het dus vanzelf goed. De overige `kind`s (`no_price`, `no_comparable_total`, `no_total`, `incomplete`, `no_gates`, `no_ratio`) hebben `value: null` — niet rangschikken, niet in een prijsklasse zetten, en niets verzinnen. LEES `derived.price_state` (en `pph_state`), NOOIT het ruwe `price.published`: een programma kan `published: \"yes\"` dragen zonder `amount_eur` — de aanbieder publiceert wél een prijs, wij hebben die nog niet vastgelegd (vijf programma's waren zo; op dit moment geen enkel, maar dat kan morgen weer). Wie het ruwe veld rendert, zet daar een harde \"ja\" zonder bedrag neer over een met naam genoemd bedrijf. `not_published` = wij keken, zij publiceren het niet (een BEVINDING over hen). `unknown` = wij hebben het nog niet onderzocht (een HIAAT bij ons). Die twee mogen nooit hetzelfde worden weergegeven. VERGELIJKEN EN SORTEREN: lees `derived.total_price`, NOOIT `price.amount_eur` — dat bedrag koopt wat `price.period` zegt, en dat is niet altijd de hele opleiding (de Blikopener: € 1.290 per STUDIEJAAR van een vierjarige opleiding; Adhouna prijst per deel, € 1.420 + € 1.305). DEZELFDE REGEL VOOR DE UREN (spec v0.6): lees `derived.total_hours`, NOOIT het ruwe `hours_claimed.total` — dat veld is null bij elke school die haar uren alleen in DELEN publiceert (de Yogaschool Enschede: 360 contacturen + 240 zelfstudie-uren, en nergens hun som). `computed` is ONZE optelling; `published` is hún claim (Wahé: 500 uur) en mag als zodanig worden weergegeven. Die twee mogen nooit hetzelfde worden weergegeven. EN VOOR HET RANGSCHIKKEN VAN PRIJZEN (spec v0.9): lees `derived.total_path_cost`, niet `total_price` — sommige opleidingen mag je pas volgen ná een ándere opleiding van dezelfde school, die je eerst moet kopen (de Yogaschool: de Docentenopleiding kost € 4.770, maar je mag niet beginnen zonder de Basisopleiding van € 1.590 — docent worden kost daar € 6.360; de Meesteropleiding € 11.130). Zonder verplichte voorafgaande opleiding is `kind: \"no_gates\"` en is dit veld gelijk aan `total_price`. Is het `incomplete`, dan ontbreekt de prijs van een verplichte schakel — niet rangschikken, en niet terugvallen op `total_price`: dát is juist het getal dat te laag is. `derived.pph` (€/contactuur) en `derived.contact_ratio` HEBBEN GEEN `published`-variant: geen enkele school publiceert die getallen. Ze zijn altijd van ons. `derived.scheduled_hours_ceiling` is ONZE bovengrens op de contacturen, afgeleid uit het gepubliceerde rooster: contacturen zijn nooit méér dan de tijd in de zaal, dus dit is `ten hoogste` zoveel — géén door de school gepubliceerd contactuur-getal. `derived.hours_disconnect` = `total_hours` − dit plafond, een ONDERgrens op de geclaimde uren die niet in het rooster terug te vinden zijn. Beide zijn van ons; `no_schedule`/`no_comparison` = geen rooster of geen geclaimd totaal. `hours_disconnect` vergelijkt alleen tegen een DOOR DE SCHOOL GEPUBLICEERD totaal (een door ons opgeteld totaal telt niet als hun claim → `no_comparison`); is het gepubliceerde totaal ≤ het plafond, dan is er geen tekort → `no_shortfall`. NOTITIES KUNNEN `[[ref:<id>]]` BEVATTEN, een verwijzing naar een genormeerd document uit de gedeelde referentiestore (spec §4.1b) — `references[]` op dit object bevat elk document dat zo wordt aangehaald, om die verwijzing op te lossen.",
   "providers": [
     {
       "id": "7-yoga-academy",
@@ -930,27 +930,31 @@
             "language": "en"
           },
           "price": {
-            "amount_eur": 3250,
+            "amount_eur": 3550,
             "period": "total",
             "variants": [
               {
                 "label": "slaapzaal (4-7 bedden)",
-                "amount_eur": 3250
+                "amount_eur": 3550
               },
               {
                 "label": "tweepersoonskamer",
-                "amount_eur": 3650
+                "amount_eur": 3950
               },
               {
                 "label": "eenpersoonskamer",
-                "amount_eur": 4150
+                "amount_eur": 4450
+              },
+              {
+                "label": "vroegboek slaapzaal (eerste 10 inschrijvingen per datum)",
+                "amount_eur": 3250
               }
             ],
             "vat": "unknown",
             "published": "yes",
             "includes": "accommodatie, 3 maaltijden per dag, cursusmateriaal",
-            "note": "vroegboekkorting €300 voor eerste 10 inschrijvingen",
-            "source": "site-2026-06"
+            "note": "Vroegboekkorting €300 voor de eerste tien inschrijvingen per datum. PRIJS BEWOGEN: de capture van 2026-07-14 noemt voor de data van 2026 regulier €3250 / €3650 / €4150 (vroegboek €2950 / €3350 / €3850); voor 2027 is elk kamertype €300 duurder. De oude basisprijs staat per cohort in `price_at_time`.\n",
+            "source": "site-2026-12"
           },
           "hours_claimed": {
             "total": 200,
@@ -962,7 +966,9 @@
             "source": "site-2026-06"
           },
           "assessment_described": {
-            "exists": "not_published"
+            "exists": "yes",
+            "final": "yes",
+            "quote": "Bij Arhanta bestaat dat uit een praktijkexamen lesgeven en een theorietoets."
           },
           "track_record": {
             "first_seen_year": 2010,
@@ -975,14 +981,56 @@
               "start": "2026-07",
               "end": "2026-08",
               "status": "announced",
-              "source": "site-2026-06"
+              "source": "site-2026-06",
+              "price_at_time": {
+                "amount_eur": 3250,
+                "vat": "unknown"
+              },
+              "note": "13 juli - 2 augustus 2026. Niet als gedraaid vastgelegd: wij vonden geen pagina die zegt dat deze editie heeft plaatsgevonden (§8).\n"
             },
             {
               "id": "c-2026-08",
               "start": "2026-08",
               "end": "2026-08",
               "status": "announced",
-              "source": "site-2026-06"
+              "source": "site-2026-06",
+              "price_at_time": {
+                "amount_eur": 3250,
+                "vat": "unknown"
+              },
+              "note": "10 - 30 augustus 2026. Niet als gedraaid vastgelegd: wij vonden geen pagina die zegt dat deze editie heeft plaatsgevonden (§8).\n"
+            },
+            {
+              "id": "c-2027-03",
+              "start": "2027-03",
+              "end": "2027-04",
+              "status": "announced",
+              "source": "site-2026-12",
+              "note": "29 maart - 18 april 2027."
+            },
+            {
+              "id": "c-2027-05",
+              "start": "2027-05",
+              "end": "2027-05",
+              "status": "announced",
+              "source": "site-2026-12",
+              "note": "10 - 30 mei 2027 volgens de opleidingspagina; de datapagina (data-2026-12) noemt voor deze groep 17 mei - 6 juni 2027. Beide staan online; welke geldt is niet vast te stellen.\n"
+            },
+            {
+              "id": "c-2027-08",
+              "start": "2027-08",
+              "end": "2027-08",
+              "status": "announced",
+              "source": "site-2026-12",
+              "note": "2 - 22 augustus 2027."
+            },
+            {
+              "id": "c-2027-08-30",
+              "start": "2027-08",
+              "end": "2027-09",
+              "status": "announced",
+              "source": "site-2026-12",
+              "note": "30 augustus - 19 september 2027."
             }
           ],
           "derived": {
@@ -990,7 +1038,7 @@
             "price_band": "from3000",
             "total_price": {
               "kind": "published",
-              "value": 3250
+              "value": 3550
             },
             "total_hours": {
               "kind": "published",
@@ -998,7 +1046,7 @@
             },
             "total_path_cost": {
               "kind": "no_gates",
-              "value": 3250
+              "value": 3550
             },
             "pph": {
               "kind": "not_computable",
@@ -1062,10 +1110,34 @@
           },
           "local_snapshot": "data/archives/arhanta-yoga/crkbo-register-2026-06-2026-07-14.pdf",
           "captured": "2026-06-12"
+        },
+        {
+          "id": "site-2026-12",
+          "type": "website",
+          "url": "https://www.arhantayoga.nl/yoga-opleiding-nederland/",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://archive.ph/3QAnz"
+          },
+          "local_snapshot": "data/archives/arhanta-yoga/site-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "WAYBACK-EXCLUSIE (domeinbreed, zie site-2026-06): publieke kopie alleen via archive.today, gemaakt op 2026-12-19. Geheel herschreven opleidingspagina (\"Laatst bijgewerkt: 7 december 2026\"): prijs per kamertype, vier startdata voor 2027, examenvorm.\n"
+        },
+        {
+          "id": "data-2026-12",
+          "type": "website",
+          "url": "https://www.arhantayoga.nl/overzicht-data-yoga-opleidingen/",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://archive.ph/GBi3X"
+          },
+          "local_snapshot": "data/archives/arhanta-yoga/data-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "WAYBACK-EXCLUSIE (domeinbreed, zie site-2026-06): publieke kopie alleen via archive.today, gemaakt op 2026-12-19. Overzicht van data en kosten. TWEE PAGINA'S, TWEE DATA: hier begint de meigroep op 17 mei (t/m 6 juni 2027), op de opleidingspagina op 10 mei (t/m 30 mei 2027). De overige drie data en de prijzen zijn gelijk.\n"
         }
       ],
       "depth": "listed",
-      "last_verified": "2026-06-12"
+      "last_verified": "2026-12-18"
     },
     {
       "id": "balanzs",
@@ -1669,7 +1741,7 @@
         {
           "id": "200-vinyasa-hybrid-2026",
           "name": "Vinyasa Hybrid Teacher Training (200u) — 2026 cohort (Embodied Bodhi-gecert.)",
-          "url": "https://blue-birds.nl/item/200h-vinyasa-hybrid-teacher-training-with-david-junior-pascalle/",
+          "url": "https://blue-birds.nl/academy/vinyasa-yoga-teacher-training-amsterdam/",
           "format_label": "200",
           "style_claimed": "Vinyasa: asana, pranayama & meditatie, intelligent sequencing & transitions, cueing/teaching presence, functionele alignment & biomechanica, subtle body, filosofie/ethiek; online anatomie & filosofie; blend traditie + moderne bewegingswetenschap",
           "styles": [
@@ -1703,7 +1775,7 @@
             "period": "total",
             "variants": [
               {
-                "label": "early bird (tot 31 jul)",
+                "label": "early bird (uitverkocht)",
                 "amount_eur": 2790
               },
               {
@@ -1711,11 +1783,11 @@
                 "amount_eur": 2990
               },
               {
-                "label": "Bluebirds member/teamlid",
+                "label": "Community Ticket (alleen leden en team)",
                 "amount_eur": 2699
               },
               {
-                "label": "residentiële kloosterweek (apart)",
+                "label": "residentiële kloosterweek (apart gefactureerd)",
                 "amount_eur": 499
               }
             ],
@@ -1723,7 +1795,7 @@
             "published": "yes",
             "includes": "online anatomie- & filosofiemodule, 6-daagse studio-immersie (Bluebirds Oost), alle lessen/workshops/assessments, Embodied Bodhi Course & Asana Manual, YA RYT-200-certificering. Residentieel (€499): 6 nachten Abdijhof Mariënkroon, gedeelde kamer, 3 maaltijden/dag (excl. transport)\n",
             "note": "€2790 early/€2990 regulier + verplicht €499 residentieel. EXPLICIET 0% btw (CRKBO via Bluebirds).",
-            "source": "site-2026-hybrid-2026-06"
+            "source": "site-2026-hybrid-2026-12"
           },
           "hours_claimed": {
             "total": 200,
@@ -1757,7 +1829,7 @@
                 "vat": "exempt_crkbo"
               },
               "language": "en",
-              "note": "Online vanaf half sep; studio-immersie 19-24 okt 2026; residentieel 21-27 nov 2026 (Mariënkroon). AANGEKONDIGD, niet bevestigd (§8). Verkocht onder Bluebirds BV tegen 0% btw (\"all prices at 0% VAT as we are CRKBO registered\"); het cohort van 2025 hierboven werd op een andere site verkocht tegen €3150 EXCL. btw.\n"
+              "note": "Online vanaf half sep; studio-immersie 19-24 okt 2026; residentieel 21-27 nov 2026 (Mariënkroon). AANGEKONDIGD, niet bevestigd (§8). Verkocht onder Bluebirds BV tegen 0% btw (\"all prices at 0% VAT as we are CRKBO registered\"); het cohort van 2025 hierboven werd op een andere site verkocht tegen €3150 EXCL. btw. Stand 2026-12-18: de data zijn verstreken en staan nog op de pagina; data voor 2027 zijn toegezegd maar niet gepubliceerd. Niet als gedraaid vastgelegd: wij vonden geen pagina die zegt dat deze editie heeft plaatsgevonden (§8).\n"
             }
           ],
           "teachers": [
@@ -1954,10 +2026,22 @@
           "local_snapshot": "data/archives/bluebirds/crkbo-register-2026-06-2026-06-27.pdf",
           "captured": "2026-06-25",
           "note": "Treffer \"Bluebirds BV, Amsterdam, www.blue-birds.nl\" (Instellingenregister). \"Embodied\" → geen Embodied Bodhi; MarleneYoga niet apart doorzocht — beide lopen btw-technisch via Bluebirds BV. Register zonder permalink; bewijs is de gefilterde snapshot; Wayback overgeslagen voor crkbo.nl/Register/*.\n"
+        },
+        {
+          "id": "site-2026-hybrid-2026-12",
+          "type": "website",
+          "url": "https://blue-birds.nl/academy/vinyasa-yoga-teacher-training-amsterdam/",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261218210610/https://blue-birds.nl/academy/vinyasa-yoga-teacher-training-amsterdam/"
+          },
+          "local_snapshot": "data/archives/bluebirds/site-2026-hybrid-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "Zelfde opleiding op een NIEUWE URL: de oude /item/-pagina verwijst hierheen door. Toont nog de data van 2026 (19-24 okt en 21-27 nov) en zegt: \"New dates for 2027 will be announced soon\". Prijzen: \"Early Bird: €2.790 (sold out)\", \"Regular Ticket: €2.990\", \"Community Ticket: €2.699 (membership & team only)\"; \"Prices are 0% VAT, Bluebirds is CRKBO registered.\"\n"
         }
       ],
       "depth": "listed",
-      "last_verified": "2026-06-25"
+      "last_verified": "2026-12-18"
     },
     {
       "id": "centre-body-mind",
@@ -2407,10 +2491,10 @@
             "contact": null,
             "self_study": null,
             "supervised_teaching_practice": null,
-            "breakdown_published": "unknown",
-            "contact_published": "unknown",
-            "source": "opleiding-2026-07",
-            "note": "500 u over vier jaar (opleidingspagina). De pagina verwijst voor de uitsplitsing naar een aparte pagina 'Uren opleiding'; die is nog niet vastgelegd, dus over de contact-/zelfstudie-uren doen wij geen uitspraak."
+            "breakdown_published": "yes",
+            "contact_published": "not_published",
+            "source": "uren-2026-12",
+            "note": "500 u over vier jaar, uitgesplitst naar ACTIVITEIT: opleidingsdagen plus intervisie 280 u, yogaweekenden 80 u, stages/oefenlessen 10 u, extra yogatrainingen 100 u, bijscholingen 30 u; de student houdt de uren zelf bij. Een contacturental noemt de school niet, en wij tellen er geen op uit deze posten: intervisie, stages en extra trainingen zijn niet als contacturen aangeduid. De 10 u \"stages/oefenlessen\" staat niet onder begeleide lespraktijk, omdat de pagina niet zegt of er begeleiding bij is.\n"
           },
           "coherence_signals": {
             "single_cohort_intake": "yes",
@@ -2434,7 +2518,7 @@
               "start": "2026-08",
               "status": "announced",
               "source": "site-2026-06",
-              "note": "1e jaar start 31 aug 2026; proeflessen mei/juni, open dag 23 aug"
+              "note": "1e jaar start 31 aug 2026; proeflessen mei/juni, open dag 23 aug. Stand 2026-12-18: de school noemt deze start niet meer en publiceert nog geen datum voor 2027 (de opleidingspagina zegt alleen \"eind augustus of begin september\"). Niet als gedraaid vastgelegd: wij vonden geen pagina die zegt dat deze editie heeft plaatsgevonden (§8).\n"
             }
           ],
           "derived": {
@@ -2458,7 +2542,7 @@
               "value": null,
               "caveat": "contacturen niet gepubliceerd"
             },
-            "pph_state": "unknown",
+            "pph_state": "not_published",
             "contact_ratio": {
               "kind": "no_ratio",
               "value": null
@@ -2526,10 +2610,10 @@
             "contact": null,
             "self_study": null,
             "supervised_teaching_practice": null,
-            "breakdown_published": "unknown",
-            "contact_published": "unknown",
-            "source": "opleiding-2026-07",
-            "note": "372 u over drie jaar (opleidingspagina). Voor de uitsplitsing verwijst de pagina naar een aparte pagina 'Uren opleiding'; die is nog niet vastgelegd."
+            "breakdown_published": "not_published",
+            "contact_published": "not_published",
+            "source": "uren-2026-12",
+            "note": "372 u over drie jaar. De pagina \"Uren opleiding\" splitst alleen het 500 u-traject uit; voor de 372 u staat er geen verdeling en geen contacturental.\n"
           },
           "coherence_signals": {
             "single_cohort_intake": "yes",
@@ -2553,7 +2637,7 @@
               "start": "2026-08",
               "status": "announced",
               "source": "site-2026-06",
-              "note": "gedeelde start van het 1e jaar: 31 aug 2026"
+              "note": "gedeelde start van het 1e jaar: 31 aug 2026. Stand 2026-12-18: de school noemt deze start niet meer en publiceert nog geen datum voor 2027 (de opleidingspagina zegt alleen \"eind augustus of begin september\"). Niet als gedraaid vastgelegd: wij vonden geen pagina die zegt dat deze editie heeft plaatsgevonden (§8).\n"
             }
           ],
           "derived": {
@@ -2577,7 +2661,7 @@
               "value": null,
               "caveat": "contacturen niet gepubliceerd"
             },
-            "pph_state": "unknown",
+            "pph_state": "not_published",
             "contact_ratio": {
               "kind": "no_ratio",
               "value": null
@@ -2680,10 +2764,34 @@
           "local_snapshot": "data/archives/de-blikopener/opleiding-2026-07-2026-07-12.pdf",
           "captured": "2026-07-12",
           "note": "de opleidingspagina zelf — de pagina die de OMVANG en de STRUCTUUR stelt (urental, aantal jaren, beide varianten). De homepage doet dat nergens."
+        },
+        {
+          "id": "site-2026-12",
+          "type": "website",
+          "url": "https://www.blikopener.info/",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261218210649/https://www.blikopener.info/"
+          },
+          "local_snapshot": "data/archives/de-blikopener/site-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "Homepage, hercapture. Noemt de start van 31 aug 2026 NIET meer en nog geen datum voor een eerstejaarsgroep in 2027; alleen bijscholingen (jan-mrt 2027) staan onder \"Binnenkort\".\n"
+        },
+        {
+          "id": "uren-2026-12",
+          "type": "website",
+          "url": "https://www.blikopener.info/yoga-opleidingen/yoga-opleidingen-372-u-500u/",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261218211201/https://www.blikopener.info/yoga-opleidingen/yoga-opleidingen-372-u-500u/"
+          },
+          "local_snapshot": "data/archives/de-blikopener/uren-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "De pagina \"Uren opleiding\" waar de opleidingspagina naar verwijst. Letterlijk, over het 500 u-traject: \"De uren bestaan uit: opleidingsdagen plus intervisie (280 u), Yogaweekenden (80 u), stages/oefenlessen (10 u), extra yogatrainingen (100 u), bijscholingen (30 u). In overleg kan een andere verdeling van de uren worden gemaakt (m.u.v. de opleidingsdagen en de Yogaweekenden).\" Voor het 372 u-traject staat er geen uitsplitsing.\n"
         }
       ],
       "depth": "listed",
-      "last_verified": "2026-07-12"
+      "last_verified": "2026-12-18"
     },
     {
       "id": "de-nieuwe-yogaschool",
@@ -2770,8 +2878,8 @@
             "vat": "incl",
             "published": "yes",
             "excludes": "verplichte literatuur (boekenlijst apart gepubliceerd)",
-            "note": "€ 2.450 excl. btw → € 2.964,50 incl. 21% btw (consumentenprijs). Let op: mét btw verkocht, ondanks CRKBO bij de Online B.V. (zie crkbo-note). Vroegboek €121 korting (eerste 5; code EARLYBIRD-VINYASA-AUG). Termijnbetaling mogelijk. Inclusief lessenkaart cadeau.\n",
-            "source": "site-vinyasa-2026-06"
+            "note": "€ 2.450 excl. btw → € 2.964,50 incl. 21% btw (consumentenprijs). Let op: mét btw verkocht, ondanks CRKBO bij de Online B.V. (zie crkbo-note). Vroegboek €121 korting voor de eerste 5; voor de editie van januari 2027 zijn die plekken vergeven. Termijnbetaling mogelijk. Inclusief lessenkaart cadeau.\n",
+            "source": "site-vinyasa-2026-12"
           },
           "hours_claimed": {
             "total": 200,
@@ -2806,15 +2914,24 @@
               "status": "announced",
               "source": "site-vinyasa-2026-06",
               "language": "nl",
-              "note": "Start 28 aug 2026, Amsterdam (Laurierstraat); lesdata t/m 16-18 apr 2027."
+              "note": "Start 28 aug 2026, Amsterdam (Laurierstraat); lesdata t/m 16-18 apr 2027. Stand 2026-12-18: de pagina toont alleen nog de editie van januari 2027. Niet als gedraaid vastgelegd: wij vonden geen pagina die zegt dat deze editie heeft plaatsgevonden (§8).\n"
             },
             {
               "id": "vinyasa-2026-08-leeuwarden",
-              "start": "2026-08",
-              "status": "announced",
-              "source": "site-vinyasa-2026-06",
+              "start": "2026-09",
+              "status": "confirmed_ran",
+              "source": "club-yoga-2026-12",
               "language": "nl",
-              "note": "Start 15 aug 2026, Leeuwarden (Club Yoga); weekendritme za/zo."
+              "note": "Gastlocatie Club Yoga Leeuwarden meldt: \"De laatste vinyasa opleiding is gestart in september 2026.\" In juni kondigde DNYS de start aan voor 15 aug 2026; de startmaand hier volgt de pagina die zegt dat hij begonnen is. DNYS noemt daarnaast een \"Leeuwarden tweede start (9 oktober)\"; of die groep is doorgegaan staat nergens.\n"
+            },
+            {
+              "id": "vinyasa-2027-01-adam",
+              "start": "2027-01",
+              "end": "2027-09",
+              "status": "announced",
+              "source": "site-vinyasa-2026-12",
+              "language": "nl",
+              "note": "23 jan - 12 sep 2027, Amsterdam; weekenden plus een midweek (15-19 mrt)."
             }
           ],
           "derived": {
@@ -2892,8 +3009,8 @@
             "vat": "incl",
             "published": "yes",
             "excludes": "verplichte literatuur",
-            "note": "€ 2.450 excl. btw → € 2.964,50 incl. 21% btw. Vroegboek €121 (code EARLYBIRD-YIN-OCT26). Termijnbetaling mogelijk.",
-            "source": "site-yin-2026-06"
+            "note": "€ 2.450 excl. btw → € 2.964,50 incl. 21% btw. Vroegboek €121 voor de eerste vijf deelnemers. Betaling in termijnen: totaal €3050 incl. btw.\n",
+            "source": "site-yin-2026-12"
           },
           "hours_claimed": {
             "total": 200,
@@ -2924,7 +3041,25 @@
               "status": "announced",
               "source": "site-yin-2026-06",
               "language": "nl",
-              "note": "Start 3 okt 2026, ~7 maanden."
+              "note": "Start 3 okt 2026, ~7 maanden. Stand 2026-12-18: de pagina toont alleen nog de editie van januari 2027. Niet als gedraaid vastgelegd: wij vonden geen pagina die zegt dat deze editie heeft plaatsgevonden (§8).\n"
+            },
+            {
+              "id": "yin-2027-01-adam",
+              "start": "2027-01",
+              "end": "2027-09",
+              "status": "announced",
+              "source": "site-yin-2026-12",
+              "language": "nl",
+              "note": "30 jan - 5 sep 2027, Amsterdam; weekenden plus een midweek (15-19 mrt)."
+            },
+            {
+              "id": "yin-2027-09-leeuwarden",
+              "start": "2027-09",
+              "end": "2028-06",
+              "status": "announced",
+              "source": "club-yoga-2026-12",
+              "language": "nl",
+              "note": "11 sep 2027 - 11 jun 2028, Leeuwarden (Club Yoga); circa één weekend per maand."
             }
           ],
           "derived": {
@@ -3000,8 +3135,8 @@
             "period": "total",
             "vat": "incl",
             "published": "yes",
-            "note": "€ 2.450 excl. VAT → € 2.964,50 incl. 21% VAT. Early Bird €121 (eerste 5; code EARLYBIRD-VINYASA-INTENSIVE).",
-            "source": "site-intensive-2026-06"
+            "note": "€ 2.450 excl. VAT → € 2.964,50 incl. 21% VAT. Early Bird €121 (eerste 5; code EARLYBIRD-VINYASA-SUMMER-INTENSIVE-2027).\n",
+            "source": "site-intensive-2026-12"
           },
           "hours_claimed": {
             "total": 200,
@@ -3042,7 +3177,16 @@
               "status": "announced",
               "source": "site-intensive-2026-06",
               "language": "en",
-              "note": "Start 27 jul 2026, 3,5 weken, dagelijks 10-17u, Amsterdam."
+              "note": "Start 27 jul 2026, 3,5 weken, dagelijks 10-17u, Amsterdam. Niet als gedraaid vastgelegd: wij vonden geen pagina die zegt dat deze editie heeft plaatsgevonden (§8).\n"
+            },
+            {
+              "id": "intensive-2027-07",
+              "start": "2027-07",
+              "end": "2027-08",
+              "status": "announced",
+              "source": "site-intensive-2026-12",
+              "language": "en",
+              "note": "12 jul - 4 aug 2027, 3,5 weken, dagelijks 10:00-17:00, Amsterdam."
             }
           ],
           "derived": {
@@ -3275,10 +3419,58 @@
           "local_snapshot": "data/archives/de-nieuwe-yogaschool/boekenlijst-2026-07-2026-07-16.pdf",
           "captured": "2026-07-16",
           "note": "Los gepubliceerde boekenlijst — de \"boekenlijst apart gepubliceerd\" waarnaar price.excludes van de Yin- en Vinyasa-opleiding verwijst. Bevat per opleiding een \"Verplichte boekenlijst\" én een \"Aanbevolen\" lijst. LET OP: staat op het /en/-pad maar de inhoud is Nederlandstalig (paginatitel \"Yoga Teacher Trainingen Boekenlijst\") en dekt alleen de NL Yin- en Vinyasa-200u — NIET de Engelstalige Vinyasa Teacher Training Intensive.\n"
+        },
+        {
+          "id": "site-vinyasa-2026-12",
+          "type": "website",
+          "url": "https://denieuweyogaschool.nl/dnys-academie/vinyasa-yoga-opleiding-200-uur/",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261218211240/https://denieuweyogaschool.nl/dnys-academie/vinyasa-yoga-opleiding-200-uur/"
+          },
+          "local_snapshot": "data/archives/de-nieuwe-yogaschool/site-vinyasa-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "Vinyasa 200u: editie 2027 (start 23 januari, Amsterdam), lesdata, prijs (ongewijzigd), early bird vergeven. Noemt ook \"Leeuwarden tweede start (9 oktober)\", zonder jaartal; de boekingspagina daarvan meldt op 2026-12-18 dat de klas voorbij is.\n"
+        },
+        {
+          "id": "site-yin-2026-12",
+          "type": "website",
+          "url": "https://denieuweyogaschool.nl/dnys-academie/yin-yoga-opleiding-200-uur/",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261218211336/https://denieuweyogaschool.nl/dnys-academie/yin-yoga-opleiding-200-uur/"
+          },
+          "local_snapshot": "data/archives/de-nieuwe-yogaschool/site-yin-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "Yin 200u: editie 2027 (start 30 januari, Amsterdam), lesdata, prijs (ongewijzigd); in termijnen €3050 incl. btw.\n"
+        },
+        {
+          "id": "site-intensive-2026-12",
+          "type": "website",
+          "url": "https://denieuweyogaschool.nl/dnys-academie/vinyasa-teacher-training-intensive/",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261218211000/https://denieuweyogaschool.nl/dnys-academie/vinyasa-teacher-training-intensive/"
+          },
+          "local_snapshot": "data/archives/de-nieuwe-yogaschool/site-intensive-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "Summer Intensive (EN): editie 2027, 12 juli - 4 augustus, dagelijks 10:00-17:00; prijs ongewijzigd.\n"
+        },
+        {
+          "id": "club-yoga-2026-12",
+          "type": "website",
+          "url": "https://club-yoga.nl/teacher-training/",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261218211416/https://club-yoga.nl/teacher-training/"
+          },
+          "local_snapshot": "data/archives/de-nieuwe-yogaschool/club-yoga-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "Club Yoga Leeuwarden (gastlocatie). Zegt letterlijk: \"De laatste vinyasa opleiding is gestart in september 2026. De volgende Yin start september 2027.\", met lesdata t/m juni 2028 en de prijs €2.450,- ex. btw (€2.964,50 incl. btw).\n"
         }
       ],
       "depth": "listed",
-      "last_verified": "2026-06-20"
+      "last_verified": "2026-12-18"
     },
     {
       "id": "de-yogaschool-enschede",
@@ -3354,18 +3546,18 @@
               "cost_eur": 1590,
               "period": "per_year",
               "periods": 1,
-              "source": "site-basisopleiding-2026-07",
-              "note": "\"Aangezien de Basisopleiding je het fundament over Raja Yoga bijbrengt, is deze opleiding verplicht als je wilt starten met de Docentenopleiding.\" Kosten: \"€ 1590,00 per seizoen of lesjaar van 40 weken\" (vanaf januari 2026), en de opleiding duurt één lesjaar (\"40 lesblokken ... verspreid over een jaar\") → één periode, € 1.590. De Basisopleiding is GEEN docentenopleiding en staat daarom niet als eigen `program` in dit record; haar prijs staat hier, geciteerd aan de pagina die haar afdrukt. LET OP: de algemene opleidingspagina (site-basis-2026-07) noemt voor de Basisopleiding €1510,00 per jaar — twee gepubliceerde bedragen voor dezelfde opleiding; zie de bronnoten.\n"
+              "source": "site-basisopleiding-2026-12",
+              "note": "\"Na dit jaar weet je of je verder wilt met de Docentenopleiding. De Basisopleiding is daarvoor verplicht: zonder goed fundament geen goed resultaat.\" Kosten: \"€ 1.590,00 per lesjaar van 40 weken (vanaf januari 2027)\", en de opleiding duurt één lesjaar, dus één periode. De Basisopleiding is GEEN docentenopleiding en staat daarom niet als eigen `program` in dit record. De algemene opleidingspagina noemde in juli 2026 nog €1510; sinds december noemt ook zij €1.590.\n"
             }
           ],
           "price": {
-            "amount_eur": 1530,
+            "amount_eur": 1590,
             "period": "per_year",
             "periods": 3,
             "vat": "unknown",
             "published": "yes",
-            "note": "DE SCHOOL PUBLICEERT GEEN TOTAALPRIJS. Ze publiceert een JAARPRIJS: \"De kosten voor de docentenopleiding zijn: per 1 januari 2026: €1530,00 per jaar. Wordt betaald in termijnen van €153,00 per maand (10 maanden).\" Lesboeken zijn inbegrepen. En ze publiceert de duur: \"De opleiding neemt drie jaar of 360 uren in beslag.\" 3 × €1530 = €4590 is ONZE rekensom — het getal 4590 komt in geen enkel gearchiveerd artefact van deze school voor, en werd tot v0.8 in `amount_eur` bewaard en als hún gepubliceerde prijs gerenderd. Nu: `period: per_year` + `periods: 3`; het totaal wordt afgeleid en zichtbaar als het onze getoond (spec §6). Geen btw-vermelding op de pagina → vat unknown (§4.11; NRTO is een kwaliteitskeurmerk, geen btw-vrijstelling, en de school staat niet in het CRKBO-register).\n",
-            "source": "site-docenten-2026-07"
+            "note": "DE SCHOOL PUBLICEERT GEEN TOTAALPRIJS, wel een JAARPRIJS: \"10 termijnen · € 1.590,00 per jaar (per 1 september 2026)\", lesboeken inbegrepen, en een duur: \"De opleiding neemt drie jaar of 360 uur in beslag.\" Het totaal over drie jaar is ONZE rekensom en wordt afgeleid, nooit opgeslagen (spec §6). PRIJS BEWOGEN: per 1 januari 2026 was het €1530 per jaar (site-docenten-2026-07). Niet als `price_at_time` vastgelegd: dat veld kent geen periode en zou een jaarbedrag als cursusprijs tonen. Geen btw-vermelding op de pagina → vat unknown (§4.11).\n",
+            "source": "site-docenten-2026-12"
           },
           "hours_claimed": {
             "total": null,
@@ -3398,7 +3590,7 @@
               "status": "announced",
               "source": "site-docenten-2026-07",
               "language": "nl",
-              "note": "1e-jaars Docentenopleiding start na de zomervakantie (± sep 2026; ook een instroom na de kerstvakantie). \"2026-09\" benadert de na-zomer-start; exacte datum wordt via berichtgeving doorgegeven. 30e editie.\n"
+              "note": "1e-jaars Docentenopleiding start na de zomervakantie (± sep 2026; ook een instroom na de kerstvakantie). \"2026-09\" benadert de na-zomer-start; exacte datum wordt via berichtgeving doorgegeven. 30e editie. Stand 2026-12-18: \"De docentenopleiding start dit jaar voor de 30e keer\" staat er nog; data worden alleen via eigen berichtgeving gedeeld, dus ook voor een start na de kerstvakantie is er geen datum. Niet als gedraaid vastgelegd: wij vonden geen pagina die zegt dat deze editie heeft plaatsgevonden (§8).\n"
             }
           ],
           "derived": {
@@ -3406,8 +3598,8 @@
             "price_band": "from3000",
             "total_price": {
               "kind": "computed",
-              "value": 4590,
-              "working": "onze berekening: 3 × € 1.530"
+              "value": 4770,
+              "working": "onze berekening: 3 × € 1.590"
             },
             "total_hours": {
               "kind": "computed",
@@ -3416,13 +3608,13 @@
             },
             "total_path_cost": {
               "kind": "computed",
-              "value": 6180,
+              "value": 6360,
               "working": "incl. verplichte Basisopleiding Raja Yoga € 1.590. Onze optelling — de aanbieder publiceert dit totaal niet."
             },
             "pph": {
               "kind": "computed",
-              "value": 12.75,
-              "working": "onze berekening: € 4.590 ÷ 360 contacturen. Dit getal publiceert de aanbieder niet; wij delen hun prijs door hun contacturen. onze berekening: 3 × € 1.530",
+              "value": 13.25,
+              "working": "onze berekening: € 4.770 ÷ 360 contacturen. Dit getal publiceert de aanbieder niet; wij delen hun prijs door hun contacturen. onze berekening: 3 × € 1.590",
               "caveat": null
             },
             "pph_state": "yes",
@@ -3478,13 +3670,13 @@
             }
           ],
           "price": {
-            "amount_eur": 1530,
+            "amount_eur": 1590,
             "period": "per_year",
             "periods": 3,
             "vat": "unknown",
             "published": "yes",
-            "note": "GEEN TOTAALPRIJS op de pagina, wél een jaarprijs en een duur: \"Kosten € 1530,00 per jaar. Wordt betaald in termijnen van € 153,00 per maand (10 maanden). De lesboeken per jaar zijn inbegrepen in de prijs.\" en \"In totaal studeer je minimaal 3 jaar.\" 3 × €1530 = €4590 is ONZE rekensom; 4590 staat op geen enkele gearchiveerde pagina van deze school. Let op: drie jaar is het MINIMUM dat de school noemt (\"Je kunt daarna aanvullend verder studeren\") — het afgeleide totaal is dus een ondergrens. Geen btw-vermelding → vat unknown (§4.11).\n",
-            "source": "site-meester-2026-07"
+            "note": "GEEN TOTAALPRIJS op de pagina, wél een jaarprijs en een duur: \"10 termijnen · € 1.590,00 per jaar\" en \"In totaal studeer je minimaal 3 jaar.\" Lesboeken inbegrepen. Het totaal is ONZE rekensom en wordt afgeleid, nooit opgeslagen (spec §6). PRIJS BEWOGEN: in juli 2026 was het €1530 per jaar (site-meester-2026-07). Geen btw-vermelding → vat unknown (§4.11).\n",
+            "source": "site-meester-2026-12"
           },
           "hours_claimed": {
             "total": null,
@@ -3518,8 +3710,8 @@
             "price_band": "from3000",
             "total_price": {
               "kind": "computed",
-              "value": 4590,
-              "working": "onze berekening: 3 × € 1.530"
+              "value": 4770,
+              "working": "onze berekening: 3 × € 1.590"
             },
             "total_hours": {
               "kind": "no_total",
@@ -3527,13 +3719,13 @@
             },
             "total_path_cost": {
               "kind": "computed",
-              "value": 10770,
-              "working": "incl. verplichte Basisopleiding Raja Yoga € 1.590 + Docentenopleiding Raja Yoga € 4.590. Onze optelling — de aanbieder publiceert dit totaal niet."
+              "value": 11130,
+              "working": "incl. verplichte Basisopleiding Raja Yoga € 1.590 + Docentenopleiding Raja Yoga € 4.770. Onze optelling — de aanbieder publiceert dit totaal niet."
             },
             "pph": {
               "kind": "computed",
-              "value": 12.75,
-              "working": "onze berekening: € 4.590 ÷ 360 contacturen. Dit getal publiceert de aanbieder niet; wij delen hun prijs door hun contacturen. onze berekening: 3 × € 1.530",
+              "value": 13.25,
+              "working": "onze berekening: € 4.770 ÷ 360 contacturen. Dit getal publiceert de aanbieder niet; wij delen hun prijs door hun contacturen. onze berekening: 3 × € 1.590",
               "caveat": null
             },
             "pph_state": "yes",
@@ -3679,10 +3871,58 @@
           "local_snapshot": "data/archives/de-yogaschool-enschede/crkbo-register-2026-07-2026-07-02.pdf",
           "captured": "2026-07",
           "note": "Negatieve check: naam/website \"yogaschool\" → 3 andere instellingen, geen yogaschool.nl / De Yogaschool Enschede (2026-07-01). Gefilterde snapshot is het bewijs; Wayback overgeslagen voor crkbo.nl/Register/*.\n"
+        },
+        {
+          "id": "site-basis-2026-12",
+          "type": "website",
+          "url": "https://yogaschool.nl/yoga-opleiding/",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261218211700/https://yogaschool.nl/yoga-opleiding/"
+          },
+          "local_snapshot": "data/archives/de-yogaschool-enschede/site-basis-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "De algemene opleidingspagina noemt nu óók € 1.590,00 per lesjaar (vanaf januari 2027). Daarmee is de tegenspraak uit juli (hier €1510, op de eigen Basisopleidingspagina €1590; zie site-basis-2026-07) door de school zelf opgeheven.\n"
+        },
+        {
+          "id": "site-basisopleiding-2026-12",
+          "type": "website",
+          "url": "https://yogaschool.nl/basisopleiding/",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261218211836/https://yogaschool.nl/basisopleiding/"
+          },
+          "local_snapshot": "data/archives/de-yogaschool-enschede/site-basisopleiding-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "Eigen pagina van de Basisopleiding: \"10 termijnen · € 1.590,00 per lesjaar van 40 weken (vanaf januari 2027)\"; \"De Basisopleiding is daarvoor verplicht\" (voor de Docentenopleiding). Geen btw-vermelding.\n"
+        },
+        {
+          "id": "site-docenten-2026-12",
+          "type": "website",
+          "url": "https://yogaschool.nl/docentenopleiding/",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261218211546/https://yogaschool.nl/docentenopleiding/"
+          },
+          "local_snapshot": "data/archives/de-yogaschool-enschede/site-docenten-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "Docentenopleiding, vernieuwde pagina. Prijs: \"10 termijnen · € 1.590,00 per jaar (per 1 september 2026)\" (was €1530 per 1 januari 2026). Omvang ongewijzigd: 120 lesblokken van 3 uur, \"drie jaar of 360 uur\", minimaal 240 uur zelfstudie. \"We starten na de zomervakantie of de kerstvakantie\"; geen datum. Geen btw-vermelding.\n"
+        },
+        {
+          "id": "site-meester-2026-12",
+          "type": "website",
+          "url": "https://yogaschool.nl/meesteropleiding/",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261218212011/https://yogaschool.nl/meesteropleiding/"
+          },
+          "local_snapshot": "data/archives/de-yogaschool-enschede/site-meester-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "Meesteropleiding, vernieuwde pagina. Prijs: \"10 termijnen · € 1.590,00 per jaar\" (was €1530). 120 lesblokken van 3 uur, minimaal 3 jaar. Geen btw-vermelding.\n"
         }
       ],
       "depth": "listed",
-      "last_verified": "2026-07-01"
+      "last_verified": "2026-12-18"
     },
     {
       "id": "dru-yoga",
@@ -4632,7 +4872,7 @@
             "period": "total",
             "variants": [
               {
-                "label": "early bird (aanmelden vóór 1 aug 2026)",
+                "label": "early bird",
                 "amount_eur": 3500
               },
               {
@@ -4647,8 +4887,8 @@
             "vat": "unknown",
             "published": "yes",
             "includes": "verblijf op Hof van Kairos (alle blokken), maaltijden, manual, trainingsmateriaal en certificaat",
-            "note": "Regulier €3895; early bird €3500 (vóór 1 aug 2026); in 3 termijnen €4050. Geen btw-vermelding → vat unknown (§4.11).\n",
-            "source": "site-hatha-2026-06"
+            "note": "Regulier €3895; early bird €3500 (zonder einddatum op de pagina); in 3 termijnen €4050. Geen btw-vermelding → vat unknown (§4.11).\n",
+            "source": "site-hatha-2026-12"
           },
           "hours_claimed": {
             "total": 200,
@@ -4684,7 +4924,19 @@
                 "selma-van-der-graaf"
               ],
               "language": "nl",
-              "note": "4 blokken: 16-18 okt, 16-22 nov, 11-13 dec 2026, 11-17 jan 2027 (Hof van Kairos). Early bird vóór 1 aug 2026."
+              "note": "4 blokken: 16-18 okt, 16-22 nov, 11-13 dec 2026, 11-17 jan 2027 (Hof van Kairos). Early bird vóór 1 aug 2026. Stand 2026-12-18: de pagina toont alleen nog de editie 2027-2028. Niet als gedraaid vastgelegd: wij vonden geen pagina die zegt dat deze editie heeft plaatsgevonden (§8).\n"
+            },
+            {
+              "id": "hatha-2027-10",
+              "start": "2027-10",
+              "end": "2028-01",
+              "status": "announced",
+              "source": "site-hatha-2026-12",
+              "lead_teachers": [
+                "selma-van-der-graaf"
+              ],
+              "language": "nl",
+              "note": "4 blokken: 1-3 okt, 22-28 nov, 10-12 dec 2027, 17-23 jan 2028 (Hof van Kairos)."
             }
           ],
           "teachers": [
@@ -4755,13 +5007,23 @@
           },
           "prerequisites_claimed": "geen yogadocent-status of eerdere TT vereist; fijn als je al eens Yin hebt beoefend. Voor docenten die zich willen verdiepen én voor wie Yin beter wil begrijpen en doorgeven.",
           "price": {
-            "amount_eur": 1800,
+            "amount_eur": 1950,
             "period": "total",
+            "variants": [
+              {
+                "label": "tot 1 januari",
+                "amount_eur": 1800
+              },
+              {
+                "label": "regulier",
+                "amount_eur": 1950
+              }
+            ],
             "vat": "unknown",
             "published": "yes",
             "includes": "verblijf, maaltijden, manual, trainingsmateriaal en certificaat",
-            "note": "€1800; geen btw-vermelding → vat unknown (§4.11).",
-            "source": "site-yin-2026-06"
+            "note": "PRIJS BEWOGEN: voor de editie van november 2026 stond er één prijs, €1800 (site-yin-2026-06); voor 2027 geldt die nog tot 1 januari, daarna €1950. Geen btw-vermelding → vat unknown (§4.11).\n",
+            "source": "site-yin-2026-12"
           },
           "hours_claimed": {
             "total": 75,
@@ -4784,13 +5046,42 @@
             {
               "id": "yin-2026-11",
               "start": "2026-11",
+              "end": "2026-11",
               "status": "announced",
               "source": "site-yin-2026-06",
+              "price_at_time": {
+                "amount_eur": 1800,
+                "vat": "unknown"
+              },
               "lead_teachers": [
                 "selma-van-der-graaf"
               ],
               "language": "nl",
-              "note": "2-8 november (residentiële week, Hof van Kairos)."
+              "note": "2-8 november 2026 (residentiële week, Hof van Kairos). Niet als gedraaid vastgelegd: wij vonden geen pagina die zegt dat deze editie heeft plaatsgevonden (§8).\n"
+            },
+            {
+              "id": "yin-2027-03",
+              "start": "2027-03",
+              "end": "2027-03",
+              "status": "announced",
+              "source": "site-yin-2026-12",
+              "lead_teachers": [
+                "selma-van-der-graaf"
+              ],
+              "language": "nl",
+              "note": "Lente-editie: 15-21 maart 2027."
+            },
+            {
+              "id": "yin-2027-11",
+              "start": "2027-11",
+              "end": "2027-11",
+              "status": "announced",
+              "source": "site-yin-2026-12",
+              "lead_teachers": [
+                "selma-van-der-graaf"
+              ],
+              "language": "nl",
+              "note": "Herfsteditie: 8-14 november 2027."
             }
           ],
           "teachers": [
@@ -4804,7 +5095,7 @@
             "price_band": "under3000",
             "total_price": {
               "kind": "published",
-              "value": 1800
+              "value": 1950
             },
             "total_hours": {
               "kind": "published",
@@ -4812,7 +5103,7 @@
             },
             "total_path_cost": {
               "kind": "no_gates",
-              "value": 1800
+              "value": 1950
             },
             "pph": {
               "kind": "not_computable",
@@ -4923,10 +5214,34 @@
           "local_snapshot": "data/archives/heart-of-connection/crkbo-register-2026-06-2026-06-28.pdf",
           "captured": "2026-06",
           "note": "Negatieve check: website \"heartofconnection\" + naam \"Heart of Conn\" → 0 in Instellingen; Docent \"Graaf\" → geen Selma van der Graaf (2026-06-28). Gefilterde (lege) snapshots zijn het bewijs; Wayback overgeslagen voor crkbo.nl/Register/*.\n"
+        },
+        {
+          "id": "site-hatha-2026-12",
+          "type": "website",
+          "url": "https://theheartofconnection.com/hatha-yoga-teacher-training/",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261218212058/https://theheartofconnection.com/hatha-yoga-teacher-training/"
+          },
+          "local_snapshot": "data/archives/heart-of-connection/site-hatha-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "200u Hatha, editie 2027-2028: 1-3 okt, 22-28 nov, 10-12 dec 2027 en 17-23 jan 2028 (Hof van Kairos). Prijzen ongewijzigd (early bird €3500 nu zonder einddatum, regulier €3895, 3 × €1350). Geen btw-vermelding. De data van 2026-2027 staan er niet meer.\n"
+        },
+        {
+          "id": "site-yin-2026-12",
+          "type": "website",
+          "url": "https://theheartofconnection.com/yin-teacher-training/",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261218212241/https://theheartofconnection.com/yin-teacher-training/"
+          },
+          "local_snapshot": "data/archives/heart-of-connection/site-yin-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "75u Yin: twee edities in 2027 (15-21 maart en 8-14 november). Prijs: \"Tot 1 januari € 1.800,-\" en \"Regulier €1.950,-\". Geen btw-vermelding.\n"
         }
       ],
       "depth": "listed",
-      "last_verified": "2026-06-28"
+      "last_verified": "2026-12-18"
     },
     {
       "id": "inner-axis",
@@ -5291,9 +5606,10 @@
             {
               "id": "att-2026-03",
               "start": "2026-03",
+              "end": "2027-11",
               "status": "announced",
-              "source": "site-att-2026-06",
-              "note": "start 14 maart 2026"
+              "source": "lesdagen-att-2026-12",
+              "note": "23 lesdagen, 14 maart 2026 - 14 november 2027 (afbeelding met lesdagen). Volgens dat schema is de opleiding nu halverwege, maar geen pagina zegt dat zij is begonnen: status blijft aangekondigd (§8).\n"
             }
           ],
           "derived": {
@@ -5383,7 +5699,7 @@
               "status": "announced",
               "source": "site-ptt-2026-06",
               "language": "en",
-              "note": "start 16 mei 2026, afronding 4 juli 2027; volledige datumlijst als afbeelding gepubliceerd"
+              "note": "start 16 mei 2026, afronding 4 juli 2027; volledige datumlijst als afbeelding gepubliceerd. Stand 2026-12-18: pagina ongewijzigd (\"The new course will start on Saturday May 16th, 2026\"); niet als gedraaid vastgelegd (§8).\n"
             }
           ],
           "derived": {
@@ -5516,10 +5832,34 @@
           },
           "local_snapshot": "data/archives/jai-yoga/crkbo-register-2026-06-2026-06-12.pdf",
           "captured": "2026-06-12"
+        },
+        {
+          "id": "site-att-2026-12",
+          "type": "website",
+          "url": "https://reinierdorrepaal.nl/ashtanga-teacher-training/",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261218212331/https://reinierdorrepaal.nl/ashtanga-teacher-training/"
+          },
+          "local_snapshot": "data/archives/jai-yoga/site-att-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "Hercapture. Inhoudelijk ongewijzigd, inclusief de tegenstrijdige jaartallen: \"Op 14 maart 2026 start de nieuwe opleiding\" naast \"Opleiding 2028 – 2029 … De laatste opleidingsdag van deze opleiding is in november 2029\".\n"
+        },
+        {
+          "id": "lesdagen-att-2026-12",
+          "type": "website",
+          "url": "https://reinierdorrepaal.nl/wp-content/uploads/2026/01/Foto-27-01-2026-om-13.15.png",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261218212505/https://reinierdorrepaal.nl/wp-content/uploads/2026/01/Foto-27-01-2026-om-13.15.png"
+          },
+          "local_snapshot": "data/archives/jai-yoga/lesdagen-att-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "Afbeelding achter de link \"Training days Ashtanga TT 2026 2027\": 23 lesdagen van zaterdag 14 maart 2026 t/m zondag 14 november 2027. Door ons van de afbeelding afgelezen.\n"
         }
       ],
       "depth": "listed",
-      "last_verified": "2026-06-12"
+      "last_verified": "2026-12-18"
     },
     {
       "id": "namaste-studios",
@@ -6405,7 +6745,7 @@
         {
           "id": "200-basis",
           "name": "Basis Yoga Opleiding (200u) / Fundamental Teacher Training",
-          "url": "https://openyoga.nl/basis-yoga-opleiding/",
+          "url": "https://openyoga.nl/fundamental-yoga-teacher-training/",
           "format_label": "200",
           "style_claimed": "Algemene 200u-basis: functioneel uitgevoerde asana, functionele anatomie (botten/spieren), meditatie, pranayama, lesgeven & sequencing, filosofie, geschiedenis, yoga & ondernemen",
           "styles": [],
@@ -6422,18 +6762,18 @@
             "mode": "in_person",
             "structure": "weekends",
             "duration_months_min": 4,
-            "language": "nl"
+            "language": "mixed"
           },
           "prerequisites_claimed": "voor iedereen; geen vooropleiding (zowel aankomend docent als verdieping eigen practice)",
           "price": {
-            "amount_eur": 2890,
+            "amount_eur": 2990,
             "period": "total",
             "vat": "unknown",
             "published": "yes",
-            "includes": "€175 inschrijfkosten; gratis lessen bij Open Yoga + 10% korting op workshops tijdens de opleiding",
-            "excludes": "boeken (±€125)",
-            "note": "€2890 incl. €175 inschrijfkosten; termijnbetaling mogelijk. Geen btw-vermelding → vat unknown (§4.11), ondanks CRKBO.",
-            "source": "site-basis-2026-06"
+            "includes": "€175 application fee; alle eigen trainingsmanuals; gratis lessen bij Open Yoga + 10% korting op workshops tijdens de opleiding\n",
+            "excludes": "één verplicht boek (± €30)",
+            "note": "Prijs van de Engelstalige editie 2027; termijnbetaling mogelijk. PRIJS BEWOGEN: de Nederlandstalige editie van 2026 kostte €2890 (boeken ± €125 niet inbegrepen), en de school noemt die prijs zelf niet meer geldig. Geen btw-vermelding → vat unknown (§4.11), ondanks CRKBO.\n",
+            "source": "site-fundamental-2026-12"
           },
           "hours_claimed": {
             "total": 200,
@@ -6442,8 +6782,8 @@
             "supervised_teaching_practice": null,
             "breakdown_published": "not_published",
             "contact_published": "not_published",
-            "source": "site-basis-2026-06",
-            "note": "200u over 8 trainingsweekenden (vr/za/zo 09:00-17:00, jun-sep 2026). Functionele anatomie is een kernonderdeel. Lesgeven is onderdeel maar niet als geïsoleerd uren-/lespraktijk-urental gepubliceerd. NB: ook een Engelstalige variant ('Fundamental Teacher Training', zie site-fundamental).\n"
+            "source": "site-fundamental-2026-12",
+            "note": "Editie 2027: zes weekenden (vr 17:00-21:00, za en zo 09:00-17:00) en twee vijfdaagse blokken (wo-zo 09:00-17:00). Functionele anatomie is een kernonderdeel. Lesgeven is onderdeel, maar niet als afzonderlijk urental gepubliceerd.\n"
           },
           "assessment_described": {
             "exists": "not_published",
@@ -6461,13 +6801,30 @@
               "end": "2026-09",
               "status": "announced",
               "source": "site-basis-2026-06",
+              "price_at_time": {
+                "amount_eur": 2890,
+                "vat": "unknown"
+              },
               "lead_teachers": [
                 "Dieuwertje Homan",
                 "Esther van der Hoef",
                 "Sarah van der Sman"
               ],
               "language": "nl",
-              "note": "Start 5-6-7 jun 2026, 8 weekenden, diploma-uitreiking 27 sep 2026."
+              "note": "Nederlandstalige editie: start 5-6-7 jun 2026, 8 weekenden, diploma-uitreiking 27 sep 2026. Stand 2026-12-18: \"De aanmeldingen voor de editie van 2026 zijn gesloten.\" Niet als gedraaid vastgelegd: wij vonden geen pagina die zegt dat deze editie heeft plaatsgevonden (§8).\n"
+            },
+            {
+              "id": "fundamental-2027-02",
+              "start": "2027-02",
+              "end": "2027-07",
+              "status": "announced",
+              "source": "site-fundamental-2026-12",
+              "lead_teachers": [
+                "Dieuwertje Homan",
+                "Esther van der Hoef"
+              ],
+              "language": "en",
+              "note": "5 feb - 4 jul 2027, Engelstalig. In 2027 is er geen Nederlandstalige editie (site-basis-2026-12).\n"
             }
           ],
           "derived": {
@@ -6475,7 +6832,7 @@
             "price_band": "under3000",
             "total_price": {
               "kind": "published",
-              "value": 2890
+              "value": 2990
             },
             "total_hours": {
               "kind": "published",
@@ -6483,7 +6840,7 @@
             },
             "total_path_cost": {
               "kind": "no_gates",
-              "value": 2890
+              "value": 2990
             },
             "pph": {
               "kind": "not_computable",
@@ -6702,10 +7059,34 @@
           "local_snapshot": "data/archives/open-yoga/crkbo-register-2026-06-2026-06-20.pdf",
           "captured": "2026-06-20",
           "note": "Zoekrecept: tik \"Open Yoga\" in het Naam-veld → 1 treffer \"Open Yoga, Groningen\". Register zonder permalink; bewijs is de gefilterde snapshot; Wayback overgeslagen voor crkbo.nl/Register/*.\n"
+        },
+        {
+          "id": "site-basis-2026-12",
+          "type": "website",
+          "url": "https://openyoga.nl/basis-yoga-opleiding/",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261218212527/https://openyoga.nl/basis-yoga-opleiding/"
+          },
+          "local_snapshot": "data/archives/open-yoga/site-basis-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "De Nederlandstalige pagina zegt nu: \"In 2027 komt er geen Nederlandse versie van de Basis Yoga Opleiding. Onze originele Engelstalige Fundamental Teacher Training start in februari 2027.\" De prijs van 2026 (€2890) staat er \"ter referentie (deze prijzen zijn niet meer geldig voor komende trainingen)\".\n"
+        },
+        {
+          "id": "site-fundamental-2026-12",
+          "type": "website",
+          "url": "https://openyoga.nl/fundamental-yoga-teacher-training/",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261218214559/https://openyoga.nl/fundamental-yoga-teacher-training/"
+          },
+          "local_snapshot": "data/archives/open-yoga/site-fundamental-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "Engelstalige 200hr Fundamental Teacher Training 2027: €2990 incl. €175 application fee, data 5 feb - 4 jul 2027, lestijden. Geen btw-vermelding.\n"
         }
       ],
       "depth": "listed",
-      "last_verified": "2026-06-20"
+      "last_verified": "2026-12-18"
     },
     {
       "id": "poyomi",
@@ -8366,15 +8747,15 @@
             }
           ],
           "price": {
-            "amount_eur": 2705,
+            "amount_eur": 2840,
             "period": "per_year",
             "periods": 4,
             "vat": "exempt_crkbo",
             "published": "yes",
-            "includes": "22 lesdagen, begeleiding/intervisie, 2 individuele gesprekken/jaar, lesmaterialen, retraiteweekend (jaar 4) incl. maaltijden, gebruik matten/kussens",
+            "includes": "22 lesdagen, begeleiding/intervisie, 2 individuele gesprekken/jaar, lesmaterialen, retraiteweekend (jaar 4) incl. maaltijden, gebruik matten/kussens\n",
             "excludes": "boeken (literatuurlijst per jaar); verdiepings-/specialisatiemodules",
-            "note": "De school publiceert een JAARPRIJS en een duur, en nergens hun product: \"De investering voor het studiejaar 2026-2027 bedraagt 2.705 euro.\" en \"Onze gedegen en brede opleiding omvat in totaal vier studiejaren\". 4 × € 2.705 = € 10.820 is ONZE rekensom — dat bedrag staat op geen enkele gearchiveerde pagina van Samsara en wordt daarom afgeleid en zichtbaar als het onze getoond (spec §6), nooit opgeslagen. Let op: alleen het tarief voor 2026-2027 is gepubliceerd; latere studiejaren kunnen afwijken — het afgeleide totaal is dus een schatting op het huidige tarief. Gespreid betalen in 4 termijnen.\n",
-            "source": "site-2026-06"
+            "note": "De school publiceert een JAARPRIJS en een duur, en nergens hun product: \"De investering voor het studiejaar 2027-2028 bedraagt 2.840 euro.\" en \"Onze gedegen en brede opleiding omvat in totaal vier studiejaren\". Het totaal over vier jaar is ONZE rekensom, wordt afgeleid en zichtbaar als het onze getoond (spec §6), nooit opgeslagen; latere studiejaren kunnen afwijken. PRIJS BEWOGEN: voor studiejaar 2026-2027 was het 2.705 euro (site-2026-06). Niet als `price_at_time` vastgelegd: dat veld kent geen periode en zou een jaarbedrag als cursusprijs tonen. Gespreid betalen in 4 termijnen.\n",
+            "source": "site-2026-12"
           },
           "hours_claimed": {
             "total": 500,
@@ -8412,8 +8793,15 @@
               "id": "c-2026-09",
               "start": "2026-09",
               "status": "announced",
-              "source": "site-2026-06",
-              "note": "studiejaar 2026-2027; conceptplanning als PDF gepubliceerd"
+              "source": "planning-2026-12",
+              "note": "Eerste jaar start vrijdag 11 september 2026 volgens de conceptplanning 2026-2027. Niet als gedraaid vastgelegd: wij vonden geen pagina die zegt dat deze editie heeft plaatsgevonden (§8).\n"
+            },
+            {
+              "id": "c-2027-09",
+              "start": "2027-09",
+              "status": "announced",
+              "source": "site-2026-12",
+              "note": "Jaarlijkse septemberstart; de pagina noemt het tarief voor studiejaar 2027-2028 en zegt dat groepen die in een oneven jaar starten overwegend op zaterdag les hebben. Nog geen datum.\n"
             }
           ],
           "derived": {
@@ -8421,8 +8809,8 @@
             "price_band": "from3000",
             "total_price": {
               "kind": "computed",
-              "value": 10820,
-              "working": "onze berekening: 4 × € 2.705"
+              "value": 11360,
+              "working": "onze berekening: 4 × € 2.840"
             },
             "total_hours": {
               "kind": "published",
@@ -8430,7 +8818,7 @@
             },
             "total_path_cost": {
               "kind": "no_gates",
-              "value": 10820
+              "value": 11360
             },
             "pph": {
               "kind": "not_computable",
@@ -8481,10 +8869,34 @@
           },
           "local_snapshot": "data/archives/samsara/vyn-register-2026-06-2026-06-13.pdf",
           "captured": "2026-06-13"
+        },
+        {
+          "id": "site-2026-12",
+          "type": "website",
+          "url": "https://samsara.nl/opleidingen/",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261218212657/https://samsara.nl/opleidingen/"
+          },
+          "local_snapshot": "data/archives/samsara/site-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "Hercapture. Enige inhoudelijke wijziging: \"De investering voor het studiejaar 2027-2028 bedraagt 2.840 euro.\" (was 2.705 euro voor 2026-2027).\n"
+        },
+        {
+          "id": "planning-2026-12",
+          "type": "website",
+          "url": "https://samsara.nl/wp-content/uploads/2026/07/26-27-Concept-planning.pdf",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261218212732/https://samsara.nl/wp-content/uploads/2026/07/26-27-Concept-planning.pdf"
+          },
+          "local_snapshot": "data/archives/samsara/planning-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "\"Concept planning lesdagen studiejaar 2026-2027\" (PDF, \"© juli '26\"), gelinkt vanaf de opleidingspagina. Eerste jaar: vrijdag 11 september 2026 t/m 9 juli 2027; gezamenlijke diplomadag 10 juli 2027.\n"
         }
       ],
       "depth": "listed",
-      "last_verified": "2026-06-13"
+      "last_verified": "2026-12-18"
     },
     {
       "id": "sanayou",
@@ -9165,8 +9577,8 @@
             ],
             "vat": "exempt_crkbo",
             "published": "yes",
-            "note": "Start aug 2026: €3450 (1x betaald) of €3587 (in 2x); flexibel tarief +10% (zie contract). EXPLICIET BTW-vrijgesteld (CRKBO-erkend). Practitioner-route: examens + werk buiten de weekenden optioneel; docent-certificaat vereist ze wel.\n",
-            "source": "site-200-2026-06"
+            "note": "Start aug 2026: €3450 (1x betaald) of €3587 (in 2x); flexibel tarief +10% (zie contract). EXPLICIET BTW-vrijgesteld (CRKBO-erkend). Practitioner-route: examens + werk buiten de weekenden optioneel; docent-certificaat vereist ze wel. Stand 2026-12-18: de pagina prijst nog alleen de start van augustus 2026; voor februari 2027 is geen apart tarief gepubliceerd.\n",
+            "source": "site-200-2026-12"
           },
           "hours_claimed": {
             "total": 200,
@@ -9215,10 +9627,27 @@
             {
               "id": "hatha-2026-08",
               "start": "2026-08",
+              "end": "2027-06",
               "status": "announced",
-              "source": "site-200-2026-06",
+              "source": "ya-register-2026-12",
               "language": "nl",
-              "note": "Najaarssemester 2026: 29-30 aug, 26-27 sep, 24-25 okt, 21-22 nov, 19-20 dec 2026 (vervolg in 2027). Aangekondigd."
+              "note": "YA-register: 29 aug 2026 - 27 jun 2027. In juni noemde de site de najaarsdata 29-30 aug t/m 19-20 dec 2026. Het register geeft de data, niet dat de groep is begonnen; niet als gedraaid vastgelegd (§8).\n"
+            },
+            {
+              "id": "hatha-2027-02",
+              "start": "2027-02",
+              "status": "announced",
+              "source": "site-200-2026-12",
+              "language": "nl",
+              "note": "Voorjaarssemester 2027: 6-7 feb, 13-14 mrt, 17-18 apr, 22-23 mei, 19-20 jun (reserve 26-27 jun). De opleiding telt tien lesweekenden in een jaar; de data van het tweede deel zijn onder voorbehoud.\n"
+            },
+            {
+              "id": "hatha-2027-08",
+              "start": "2027-08",
+              "status": "announced",
+              "source": "site-200-2026-12",
+              "language": "nl",
+              "note": "Najaarssemester 2027, \"onder voorbehoud\": 28-29 aug, 25-26 sep, 23-24 okt, 20-21 nov, 11-12 dec 2027.\n"
             }
           ],
           "teachers": [
@@ -9462,10 +9891,34 @@
           "local_snapshot": "data/archives/spark-of-light/crkbo-register-2026-06-2026-06-21.pdf",
           "captured": "2026-06-21",
           "note": "Holder-nuance: geregistreerd als Instelling \"Andere Boeg\", Wageningen, Website www.sparkoflightyoga.com. Gevonden via Plaats-filter \"Wageningen\" (naam-zoek op de brand faalt; de naam-kolom-term is \"Andere Boeg\"). Register zonder permalink; bewijs is de gefilterde snapshot; Wayback overgeslagen voor crkbo.nl/Register/*.\n"
+        },
+        {
+          "id": "site-200-2026-12",
+          "type": "website",
+          "url": "https://sparkoflightyoga.com/hatha-yoga-opleiding-200-uur/",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261218210648/https://sparkoflightyoga.com/hatha-yoga-opleiding-200-uur/"
+          },
+          "local_snapshot": "data/archives/spark-of-light/site-200-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "Hercapture: data voor 2027 (voorjaarssemester vast, najaarssemester \"onder voorbehoud\"). Het prijsblok noemt nog uitsluitend \"Start augustus 2026\": € 3450,- (in 2x €3587,-); een prijs voor de start van februari 2027 staat er niet apart.\n"
+        },
+        {
+          "id": "ya-register-2026-12",
+          "type": "register",
+          "url": "https://app.yogaalliance.org/schoolpublicprofile?id=0013g000002pjxpAAA&sid=0013g000002npPJAAY&name=Spark-of-Light-Yoga",
+          "public_archive": {
+            "kind": "impossible",
+            "reason": "JS-shell (Salesforce): Wayback bewaart header/footer zonder registergegevens"
+          },
+          "local_snapshot": "data/archives/spark-of-light/ya-register-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "Salesforce-LWC, browser-gerenderd. Onder \"Upcoming Training Dates\": RYS 200, \"Aug 29, 2026 - Jun 27, 2027\" en \"Feb 07, 2026 - Jan 10, 2027\".\n"
         }
       ],
       "depth": "listed",
-      "last_verified": "2026-06-21"
+      "last_verified": "2026-12-18"
     },
     {
       "id": "the-yoga-home",
@@ -10070,7 +10523,7 @@
         {
           "id": "200-modern-vinyasa",
           "name": "200-hour Modern Vinyasa Teacher Training",
-          "url": "https://www.tribesacademy.nl/200-hour-modern-vinyasa",
+          "url": "https://www.tribesacademy.nl/training/modern-vinyasa-200h",
           "format_label": "200",
           "style_claimed": "Modern Vinyasa: functionele & embodied anatomie, alignment-based asana-studie (asana's gegroepeerd in families: backbends, forward bends, etc. + compensatie/ modificatie), veilige & intelligente sequencing (action-based blueprints), moderne perspectieven op traditionele filosofie (historische context, geen voorgeschreven leefstijl), authentiek lesgeven & presence. De curriculumbrochure vult dit aan met vijf expliciete \"Modern Vinyasa\"-principes (cyclisch ritme, natuurlijke intelligentie, intentionele evolutie, onderlinge verbondenheid, zelfbalancerende flow) en een oplopende filosofielijn over de zeven hoofdstukken: vogelvlucht over de yogatradities → vroege wortels → Upanishads → Bhagavad Gita → Yoga Sutra's.\n",
           "styles": [
@@ -10098,24 +10551,38 @@
             "duration_months_min": 6,
             "language": "en"
           },
-          "prerequisites_claimed": "min. 1 jaar consistente eigen praktijk (~2x/week, studio of thuis); ook geschikt voor bewegingsdocenten (pilates/dans/barre) die willen verbreden. Geen expertise vereist, wel bereidheid je comfortzone te verlaten.",
+          "prerequisites_claimed": "vertrouwd met flow-style lessen (studio of thuis); geen Vinyasa-achtergrond vereist; ook voor bewegingsdocenten (pilates/dans/barre). Goed begrip van het Engels. In juni 2026 vroeg de pagina nog min. 1 jaar consistente eigen praktijk.",
           "prerequisite": [
             {
               "kind": "experience",
-              "label": "min. 1 jaar consistente eigen praktijk (~2×/week)",
-              "source": "site-vinyasa200-2026-06",
-              "note": "\"one year of consistent\" praktijk — een ervaringsdrempel, geen certificaat en geen aankoop. Geen bedrag.\n"
+              "label": "vertrouwd met flow-style yogalessen (studio of thuis)",
+              "source": "site-vinyasa200-2026-12",
+              "note": "\"We simply expect you to be familiar with flow-style classes, at a studio or at home.\" Een ervaringsdrempel zonder certificaat en zonder aankoop. De eerdere eis van een jaar consistente praktijk staat niet meer op de pagina.\n"
             }
           ],
           "price": {
             "amount_eur": 3150,
             "period": "total",
+            "variants": [
+              {
+                "label": "eerste vier plekken (code FIRSTFOUR)",
+                "amount_eur": 2800
+              },
+              {
+                "label": "early bird t/m 31 mei 2027",
+                "amount_eur": 2950
+              },
+              {
+                "label": "regulier (vanaf 1 juni 2027)",
+                "amount_eur": 3150
+              }
+            ],
             "vat": "exempt_crkbo",
             "published": "yes",
-            "includes": "alle trainingsweekenden, de retreat-/weekintensive en de handleidingen + 20% korting op class cards/passes/abonnementen bij Tribes\n",
-            "excludes": "2 boeken zelf aanschaffen (anatomie ~€18 + filosofie €10-20)",
-            "note": "€3150; early bird 15% korting (code Early200). €500 niet-restitueerbare aanbetaling, restant voor aanvang. Betaling in 3 termijnen op aanvraag (+5% administratiekosten). \"No VAT charged, CRKBO-registered\" → exempt_crkbo.\n",
-            "source": "site-vinyasa200-2026-06"
+            "includes": "alle trainingsweekenden, de retreatweek in Domburg en de handleidingen; 20% korting op class cards/passes/abonnementen bij Tribes\n",
+            "excludes": "de 16 verplicht te volgen lessen (apart te boeken, met 20% korting); 2 boeken (anatomie ~€18 + filosofie €10-20)\n",
+            "note": "Reguliere prijs ongewijzigd ten opzichte van de editie 2026-2027. €500 niet-restitueerbare aanbetaling, restant voor aanvang; tot 6 termijnen op aanvraag (+5% administratiekosten). \"No VAT · CRKBO-registered\" → exempt_crkbo.\n",
+            "source": "site-vinyasa200-2026-12"
           },
           "hours_claimed": {
             "total": 200,
@@ -10177,8 +10644,8 @@
           },
           "group_size_claimed": {
             "max": 14,
-            "source": "brochure-curriculum-2026-07",
-            "note": "\"Maximum 14 trainees\" (Practical details) en \"Up to fourteen people\" (The community). Staat NIET op de publieke 200u-pagina: de gearchiveerde site-capture van 2026-06-28 noemt nergens een maximum of minimum. Alleen de brochure geeft dit — een van de weinige feiten hier die buiten het gated document niet te vinden is. Geen minimum gepubliceerd.\n"
+            "source": "site-vinyasa200-2026-12",
+            "note": "\"Maximum 14 trainees\", sinds december 2026 ook op de publieke pagina; eerder alleen in de curriculumbrochure (brochure-curriculum-2026-07). Geen minimum gepubliceerd.\n"
           },
           "composition": {
             "type": "single_program"
@@ -10222,7 +10689,20 @@
                 "fanny-alavoine"
               ],
               "language": "en",
-              "note": "Weekenden in Leiden: 9-11 okt, 13-15 nov, 11-13 dec 2026, 8-10 jan, 5-7 feb 2027. Retreatweek 1-7 mrt 2027 (Yogabee, Bijenkotsweg 1, 4357 NN Domburg, Zeeland), van 1 mrt 10:00 tot 7 mrt 16:00. Afsluitende dagen 20-21 mrt 2027 in Leiden.\nDe brochure benoemt de zeven hoofdstukken met datum: The Blueprint (9-11 okt), Roots & Foundations (13-15 nov), Broadening Perspective (11-13 dec), Flowing from Center (8-10 jan), Holding Space (5-7 feb), Living the Practice (1-7 mrt, retreat), Closure & Continuity (20-21 mrt).\nDe retreattijden staan in de roosterkolom van de site, onder het kopje \"Retreat:\": \"Starts on Mar. 1th 2027 at 10:00 / Ends on Mar. 20th 2027 at 16:00\". Die kolom noemt 20 mrt als einddatum, terwijl de datumlijst op dezelfde pagina (\"Mar. 1-7, 2027 (Retreat)\" / \"Mar. 20-21, 2027\") en de brochure (\"IMMERSIVE WEEK — Living the Practice — March 1–7, 2027\" / \"CLOSING DAYS — Closure & Continuity — March 20–21, 2027\") de retreat op 1-7 mrt zetten en 20-21 mrt de afsluiting maken. Gelezen als: retreat 1-7 mrt, met 10:00 en 16:00 als de gepubliceerde randen — de lezing die `hours_claimed.schedule` gebruikt.\n"
+              "note": "Weekenden in Leiden: 9-11 okt, 13-15 nov, 11-13 dec 2026, 8-10 jan, 5-7 feb 2027. Retreatweek 1-7 mrt 2027 (Yogabee, Bijenkotsweg 1, 4357 NN Domburg, Zeeland), van 1 mrt 10:00 tot 7 mrt 16:00. Afsluitende dagen 20-21 mrt 2027 in Leiden.\nDe brochure benoemt de zeven hoofdstukken met datum: The Blueprint (9-11 okt), Roots & Foundations (13-15 nov), Broadening Perspective (11-13 dec), Flowing from Center (8-10 jan), Holding Space (5-7 feb), Living the Practice (1-7 mrt, retreat), Closure & Continuity (20-21 mrt).\nDe retreattijden staan in de roosterkolom van de site, onder het kopje \"Retreat:\": \"Starts on Mar. 1th 2027 at 10:00 / Ends on Mar. 20th 2027 at 16:00\". Die kolom noemt 20 mrt als einddatum, terwijl de datumlijst op dezelfde pagina (\"Mar. 1-7, 2027 (Retreat)\" / \"Mar. 20-21, 2027\") en de brochure (\"IMMERSIVE WEEK — Living the Practice — March 1–7, 2027\" / \"CLOSING DAYS — Closure & Continuity — March 20–21, 2027\") de retreat op 1-7 mrt zetten en 20-21 mrt de afsluiting maken. Gelezen als: retreat 1-7 mrt, met 10:00 en 16:00 als de gepubliceerde randen — de lezing die `hours_claimed.schedule` gebruikt.\n\nStand 2026-12-18: de pagina toont alleen nog de editie 2027-2028. Niet als gedraaid vastgelegd: wij vonden geen pagina die zegt dat deze editie heeft plaatsgevonden (§8).\n"
+            },
+            {
+              "id": "mv200-2027-10",
+              "start": "2027-10",
+              "end": "2028-03",
+              "status": "announced",
+              "source": "site-vinyasa200-2026-12",
+              "lead_teachers": [
+                "willemieke-verweij",
+                "fanny-alavoine"
+              ],
+              "language": "en",
+              "note": "Weekenden in Leiden: 8-10 okt, 12-14 nov, 10-12 dec 2027, 21-23 jan, 18-20 feb 2028. Retreatweek 13-19 mrt 2028 (Yogabee, Domburg). Slotdagen 25-26 mrt 2028 in Leiden.\n"
             }
           ],
           "teachers": [
@@ -10277,7 +10757,7 @@
         {
           "id": "200-yin",
           "name": "200-hour Yin Yoga Teacher Training (modulair)",
-          "url": "https://www.tribesacademy.nl/training/200-hour-yin-yoga",
+          "url": "https://www.tribesacademy.nl/training/yin-art",
           "format_label": "200",
           "style_claimed": "Yin Yoga, modulair (4×50u): The Essence (yin asana, anatomische diversiteit & modificaties), The Channels (meridianen/TCM, yin als energetische praktijk), The Elements/Spectrum (vijf elementen, chakra's, emotionele balans, seizoenen), The Art (sequencing, intuïtie, art of touch / lesgeven).\n",
           "styles": [
@@ -10310,8 +10790,8 @@
             "period": "total",
             "vat": "unknown",
             "published": "not_published",
-            "note": "Elke module/retreat is los geprijsd (op de info-pagina per module); de volledige 200u wordt niet als één bedrag gepubliceerd. 20% korting bij commitment aan de volledige 200u binnen 3 jaar. Academy is CRKBO-geregistreerd (Vinyasa-pagina: 0% btw), maar Yin/module-prijs + btw niet vermeld → vat unknown (§4.11).\n",
-            "source": "site-yin200-2026-06"
+            "note": "Voor de volledige 200u staat nergens één bedrag. Wel per onderdeel: \"The Art of Touch\" (50u, 2027) kost €1.000 \"Incl. 21% VAT\", met 20% korting bij commitment aan de volledige 200u binnen 3 jaar. Opvallend: op dit Yin-onderdeel rekent de academy 21% btw, terwijl de Vinyasa-pagina's \"No VAT\" vermelden. De btw van het onderdeel is geen btw-vermelding voor de hele route → vat unknown (§4.11).\n",
+            "source": "site-yin-art-2026-12"
           },
           "hours_claimed": {
             "total": 200,
@@ -10351,13 +10831,26 @@
             {
               "id": "yin-elements-2026-09",
               "start": "2026-09",
+              "end": "2026-10",
               "status": "announced",
               "source": "site-yin200-2026-06",
               "lead_teachers": [
                 "indra-paternotte"
               ],
               "language": "en",
-              "note": "Module 'The Elements': 18&19, 25&26 sep, 9&10, 16&17 okt (Leiden, 50u). Overige modules: start met elke module, self-paced."
+              "note": "Module 'The Elements': 18&19, 25&26 sep, 9&10, 16&17 okt 2026 (Leiden, 50u). Niet als gedraaid vastgelegd: wij vonden geen pagina die zegt dat deze editie heeft plaatsgevonden (§8).\n"
+            },
+            {
+              "id": "yin-art-2027-05",
+              "start": "2027-05",
+              "end": "2027-06",
+              "status": "announced",
+              "source": "site-yin-art-2026-12",
+              "lead_teachers": [
+                "indra-paternotte"
+              ],
+              "language": "en",
+              "note": "Onderdeel 4, 'The Art of Touch': 21&22, 28&29 mei, 11&12, 18&19 juni 2027 (Leiden, 50u). Voor de andere drie onderdelen zijn geen data gevonden.\n"
             }
           ],
           "teachers": [
@@ -10410,7 +10903,7 @@
         {
           "id": "300-modern-vinyasa",
           "name": "300-hour Modern Vinyasa Teacher Training (Level 2)",
-          "url": "https://www.tribesacademy.nl/training/300-hour-modern-vinyasa",
+          "url": "https://www.tribesacademy.nl/training/modern-vinyasa-300h",
           "format_label": "300",
           "style_claimed": "Gevorderd Modern Vinyasa: asana-techniek via anatomie (\"beyond the surface\"), functie-/intentie-gedreven sequencing (\"beyond the structure\"), energetics / touch / communicatie (hands-on assists, sound, cueing), the teacher's path (mentorship, reflectie) en authentiek lesgeven.\n",
           "styles": [
@@ -10451,8 +10944,8 @@
             "period": "total",
             "vat": "unknown",
             "published": "not_published",
-            "note": "Elke module/retreat los geprijsd (op de info-pagina per onderdeel); de volledige 300u niet als één bedrag gepubliceerd. 20% korting bij commitment aan de volledige 300u binnen 3 jaar. Geen btw-vermelding op de pagina → vat unknown (§4.11).\n",
-            "source": "site-vinyasa300-2026-06"
+            "note": "De volledige 300u staat niet als één bedrag op de site. Wel per onderdeel (agenda-2026-12): 25-uursmodules €425, Somatics €550, The Essence of Presence (75u) €1.500, The Essence of Flow (75u) €1.900. 20% korting bij commitment aan de volledige 300u binnen 3 jaar, op aanvraag. De 300u-pagina zelf noemt geen btw → vat unknown (§4.11).\n",
+            "source": "site-vinyasa300-2026-12"
           },
           "hours_claimed": {
             "total": 300,
@@ -10495,7 +10988,20 @@
                 "fanny-alavoine"
               ],
               "language": "en",
-              "note": "Modulair (start met elke module): Mobility (20-22 mrt 2026), Essence of Flow (6-12 apr 2026, Z-Frankrijk, 75u), Lived Anatomy (18-20 sep 2026), Sequencing (16-18 okt 2026), Touch (20-22 nov 2026), Somatics (15-17 jan 2027), Breath (12-14 feb 2027), Essence of Presence (5-11 apr 2027, Ardennen, 75u).\n"
+              "note": "Modulair (start met elke module): Mobility (20-22 mrt 2026), Essence of Flow (6-12 apr 2026, Z-Frankrijk, 75u), Lived Anatomy (18-20 sep 2026), Sequencing (16-18 okt 2026), Touch (20-22 nov 2026), Somatics (15-17 jan 2027), Breath (12-14 feb 2027), Essence of Presence (5-11 apr 2027, Ardennen, 75u). Dit zijn de in juni 2026 gepubliceerde data; de modules van 2027 zijn sindsdien deels verplaatst (zie mv300-modules-2027). Niet als gedraaid vastgelegd: wij vonden geen pagina die zegt dat deze editie heeft plaatsgevonden (§8).\n"
+            },
+            {
+              "id": "mv300-modules-2027",
+              "start": "2027-01",
+              "end": "2027-04",
+              "status": "announced",
+              "source": "site-vinyasa300-2026-12",
+              "lead_teachers": [
+                "willemieke-verweij",
+                "fanny-alavoine"
+              ],
+              "language": "en",
+              "note": "Modulair: Hands-On Assist 15-17 jan (Leiden), Somatics 12-15 feb (Tiengemeten, 25u), The Essence of Presence 5-11 apr 2027 (Domburg, 75u). Breath, Lived Anatomy, Sequencing, Mobility en The Essence of Flow: data volgen.\n"
             }
           ],
           "teachers": [
@@ -10732,11 +11238,59 @@
           "local_snapshot": "data/archives/tribes-academy/crkbo-register-2026-06-2026-06-28.pdf",
           "captured": "2026-06",
           "note": "Treffer \"Tribes dance & yoga, Leiden, www.yourtribes.nl\" (Instellingenregister, 1 item). Register zonder permalink; bewijs is de gefilterde snapshot; Wayback overgeslagen voor crkbo.nl/Register/*.\n"
+        },
+        {
+          "id": "site-vinyasa200-2026-12",
+          "type": "website",
+          "url": "https://www.tribesacademy.nl/training/modern-vinyasa-200h",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261218212817/https://www.tribesacademy.nl/training/modern-vinyasa-200h"
+          },
+          "local_snapshot": "data/archives/tribes-academy/site-vinyasa200-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "200u Modern Vinyasa op een NIEUWE URL (de oude verwijst door), nu voor 8 okt 2027 - 26 mrt 2028. €3,150, \"No VAT · CRKBO-registered\". De opbouw is gelijk aan 2026-2027: 5 weekenden, retreatweek, 2 slotdagen, zelfde lestijden. Gewijzigd: 16 lessen volgen en 2 assisteren (de 4 te observeren lessen staan er niet meer), die 16 lessen zijn \"not included in the training fee\", en het groepsmaximum (14) staat nu op de pagina zelf.\n"
+        },
+        {
+          "id": "site-yin-art-2026-12",
+          "type": "website",
+          "url": "https://www.tribesacademy.nl/training/yin-art",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261218212932/https://www.tribesacademy.nl/training/yin-art"
+          },
+          "local_snapshot": "data/archives/tribes-academy/site-yin-art-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "De oude URL van de 200u Yin verwijst door naar deze pagina over één onderdeel: \"Yin: The Art of Touch\", \"Training 4 of the four-part 200-hour Yin Yoga Teacher Training\". 21 mei - 19 juni 2027, 50 uur, €1,000 \"Incl. 21% VAT\". Een eigen pagina voor de volledige 200u Yin is niet aangetroffen.\n"
+        },
+        {
+          "id": "site-vinyasa300-2026-12",
+          "type": "website",
+          "url": "https://www.tribesacademy.nl/training/modern-vinyasa-300h",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261218213007/https://www.tribesacademy.nl/training/modern-vinyasa-300h"
+          },
+          "local_snapshot": "data/archives/tribes-academy/site-vinyasa300-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "300u op een nieuwe URL. Data voor 2027: hands-on assist 15-17 jan (Leiden), somatics 12-15 feb (Tiengemeten), Essence of Presence 5-11 apr (Domburg); de overige modules \"Dates to be announced\". De pagina spreekt zichzelf tegen over de te volgen lessen: 10 in het programma, 16 in de FAQ.\n"
+        },
+        {
+          "id": "agenda-2026-12",
+          "type": "website",
+          "url": "https://www.tribesacademy.nl/agenda",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261218210957/https://www.tribesacademy.nl/agenda"
+          },
+          "local_snapshot": "data/archives/tribes-academy/agenda-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "Agenda met prijs per onderdeel van de 300u: 25-uursmodules €425, Somatics €550, The Essence of Presence (75u) €1,500, The Essence of Flow (75u) €1,900.\n"
         }
       ],
       "disclosure": "De maker van deze gids (Ivo Hofland) geeft drop-in lessen bij Tribes in Leiden, maar is niet betrokken bij de opleidingen van Tribes Academy.\n",
       "depth": "listed",
-      "last_verified": "2026-06-27"
+      "last_verified": "2026-12-18"
     },
     {
       "id": "tula",
@@ -10862,9 +11416,9 @@
               "id": "vinyasa-2026-10",
               "start": "2026-10",
               "status": "announced",
-              "source": "site-vinyasa-2026-06",
+              "source": "site-vinyasa-2026-12",
               "language": "en",
-              "note": "'The next training will start in October 2026' — aangekondigd, nog geen gepubliceerde datumlijst."
+              "note": "\"The next training will start in October 2026\": op 2026-12-18 staat deze zin er nog, zonder datumlijst of inschrijving. Of de groep is begonnen is niet vast te stellen; niet als gedraaid vastgelegd (§8).\n"
             }
           ],
           "teachers": [
@@ -11170,10 +11724,22 @@
           "local_snapshot": "data/archives/tula/crkbo-register-2026-06-2026-06-21.pdf",
           "captured": "2026-06-21",
           "note": "Zoekrecept: tik \"Tula\" in het Naam-veld → treffer \"TULA Amsterdam bv, Amsterdam, www.tula.amsterdam\" (de rij 'Tarantula training & acteurs' is een substring-match, niet Tula). Register zonder permalink; bewijs is de gefilterde snapshot; Wayback overgeslagen voor crkbo.nl/Register/*.\n"
+        },
+        {
+          "id": "site-vinyasa-2026-12",
+          "type": "website",
+          "url": "https://www.tulayogastudios.nl/vinyasa-yoga-teacher-training",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261218211035/https://www.tulayogastudios.nl/vinyasa-yoga-teacher-training"
+          },
+          "local_snapshot": "data/archives/tula/site-vinyasa-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "Hercapture: pagina nog altijd op de editie van oktober 2025 (\"This training is fully booked. The next training will start in October 2026.\"). Geen data, prijs of inschrijving voor een editie 2026 of 2027.\n"
         }
       ],
       "depth": "listed",
-      "last_verified": "2026-06-21"
+      "last_verified": "2026-12-18"
     },
     {
       "id": "wahe",
@@ -11254,13 +11820,13 @@
           },
           "prerequisites_claimed": "geen ervaring vereist; voor eigen verdieping én aankomend docenten ('Yoga is voor iedereen, ook als je geen les wilt geven').",
           "price": {
-            "amount_eur": 2495,
+            "amount_eur": 2750,
             "period": "total",
             "vat": "excl",
             "published": "yes",
             "includes": "contacturen + uitgebreide online ondersteuning + theorie-/werkboek",
-            "note": "€2495 excl. btw (€500 aanbetaling; gespreide betaling bespreekbaar). \"Excl. btw\" → er wordt btw geheven (geen CRKBO-vrijstelling waargenomen; zie crkbo). OPVALLEND/SIGNAAL (geen juridisch oordeel): de prijs wordt consument-gericht als \"excl. btw\" gecommuniceerd, terwijl de ACM-regel is dat prijzen aan consumenten ALTIJD incl. btw getoond moeten worden — alleen een uitsluitend/ onmiskenbaar B2B-aanbod mag excl. btw (zie bron acm-consumentenprijs). De feitelijke prijs voor een consument is dus ~€3019 (incl. 21% btw). Mogelijke B2B-redenering (afgestudeerden worden zzp-yogadocent) weegt zwak: de opleiding wordt expliciet óók aan niet-lesgevers / \"eigen verdieping\" aangeboden (\"Yoga is voor iedereen, ook als je geen les wilt geven\"), dus geen \"uitsluitend/onmiskenbaar\" B2B-aanbod.\n",
-            "source": "site-vinyasa200-2026-06"
+            "note": "€2750 excl. btw voor 2027-2028 (€500 aanbetaling; gespreide betaling bespreekbaar). PRIJS BEWOGEN: voor 2026-2027 was het €2495 excl. btw. \"Excl. btw\" → er wordt btw geheven (geen CRKBO-vrijstelling waargenomen; zie crkbo). OPVALLEND/SIGNAAL (geen juridisch oordeel): de prijs wordt consument-gericht als \"excl. btw\" gecommuniceerd, terwijl de ACM-regel is dat prijzen aan consumenten ALTIJD incl. btw getoond moeten worden — alleen een uitsluitend/ onmiskenbaar B2B-aanbod mag excl. btw (zie bron acm-consumentenprijs). De feitelijke prijs voor een consument is dus ~€3328 (incl. 21% btw). Mogelijke B2B-redenering (afgestudeerden worden zzp-yogadocent) weegt zwak: de opleiding wordt expliciet óók aan niet-lesgevers / \"eigen verdieping\" aangeboden (\"Yoga is voor iedereen, ook als je geen les wilt geven\"), dus geen \"uitsluitend/onmiskenbaar\" B2B-aanbod.\n",
+            "source": "site-vinyasa200-2026-12"
           },
           "hours_claimed": {
             "total": 200,
@@ -11295,11 +11861,27 @@
               "end": "2027-05",
               "status": "announced",
               "source": "site-vinyasa200-2026-06",
+              "price_at_time": {
+                "amount_eur": 2495,
+                "vat": "excl"
+              },
               "lead_teachers": [
                 "gitty-de-gier"
               ],
               "language": "nl",
-              "note": "11 blokken: 11-12 sep 2026 (openingsceremonie) t/m 28-29 mei 2027 (closing). \"Was vol, maar door verschuiving 1 plek vrij.\" Daarnaast een start-2027-cohort (datum nog onbekend, wachtlijst open).\n"
+              "note": "11 blokken: 11-12 sep 2026 (openingsceremonie) t/m 28-29 mei 2027 (closing). Stand 2026-12-18: \"De opleiding die start in 2026 is helemaal volgeboekt.\" Volgeboekt is niet hetzelfde als gestart; niet als gedraaid vastgelegd (§8).\n"
+            },
+            {
+              "id": "vinyasa-2027-09",
+              "start": "2027-09",
+              "end": "2028-04",
+              "status": "announced",
+              "source": "site-vinyasa200-2026-12",
+              "lead_teachers": [
+                "gitty-de-gier"
+              ],
+              "language": "nl",
+              "note": "24-25 sep 2027 (openingsceremonie) t/m 7-8 apr 2028 (closing), tien gepubliceerde blokken."
             }
           ],
           "teachers": [
@@ -11313,7 +11895,7 @@
             "price_band": "under3000",
             "total_price": {
               "kind": "published",
-              "value": 2495
+              "value": 2750
             },
             "total_hours": {
               "kind": "published",
@@ -11321,7 +11903,7 @@
             },
             "total_path_cost": {
               "kind": "no_gates",
-              "value": 2495
+              "value": 2750
             },
             "pph": {
               "kind": "not_computable",
@@ -11370,12 +11952,12 @@
           },
           "prerequisites_claimed": "voor eigen verdieping én aankomend docenten.",
           "price": {
-            "amount_eur": null,
+            "amount_eur": 2450,
             "period": "total",
             "vat": "excl",
-            "published": "not_published",
-            "note": "Prijs niet op de pagina vermeld; overige Wahé-opleidingen prijzen 'excl. btw'.",
-            "source": "site-yin150-2026-06"
+            "published": "yes",
+            "note": "€2450 excl. btw. CORRECTIE: dit record zei dat de prijs niet gepubliceerd was, maar de capture van juni 2026 vermeldt al \"Investering excl. btw: € 2.200,-\" (site-yin150-2026-06). Wij hadden die regel gemist. PRIJS BEWOGEN: van €2200 naar €2450. Zelfde excl-btw-presentatie als de 200u; zie de ACM-observatie daar.\n",
+            "source": "site-yin150-2026-12"
           },
           "hours_claimed": {
             "total": 150,
@@ -11399,13 +11981,30 @@
             {
               "id": "yin-2026-11",
               "start": "2026-11",
+              "end": "2027-05",
               "status": "announced",
-              "source": "site-yin150-2026-06",
+              "source": "site-yin150-2026-12",
+              "price_at_time": {
+                "amount_eur": 2200,
+                "vat": "excl"
+              },
               "lead_teachers": [
                 "gitty-de-gier"
               ],
               "language": "nl",
-              "note": "Start 6 nov 2026 (volgeboekt; wachtlijst). Eerdere start 6 feb 2026 (vol)."
+              "note": "8 blokken: 6-7 nov 2026 t/m 21-22 mei 2027; \"volgeboekt\". Volgeboekt is niet hetzelfde als gestart; niet als gedraaid vastgelegd (§8).\n"
+            },
+            {
+              "id": "yin-2027-10",
+              "start": "2027-10",
+              "end": "2028-04",
+              "status": "announced",
+              "source": "site-yin150-2026-12",
+              "lead_teachers": [
+                "gitty-de-gier"
+              ],
+              "language": "nl",
+              "note": "8 blokken: 29-30 okt 2027 t/m 31 mrt-1 apr 2028. Het overzicht (site-overview-2026-12) noemt als start 29 september 2027.\n"
             }
           ],
           "teachers": [
@@ -11415,11 +12014,11 @@
             }
           ],
           "derived": {
-            "price_state": "not_published",
-            "price_band": "none_published",
+            "price_state": "yes",
+            "price_band": "under3000",
             "total_price": {
-              "kind": "no_price",
-              "value": null
+              "kind": "published",
+              "value": 2450
             },
             "total_hours": {
               "kind": "published",
@@ -11427,12 +12026,12 @@
             },
             "total_path_cost": {
               "kind": "no_gates",
-              "value": null
+              "value": 2450
             },
             "pph": {
               "kind": "not_computable",
               "value": null,
-              "caveat": "prijs niet gepubliceerd"
+              "caveat": "contacturen niet gepubliceerd"
             },
             "pph_state": "not_published",
             "contact_ratio": {
@@ -11482,7 +12081,7 @@
             "vat": "excl",
             "published": "yes",
             "note": "€1495 excl. btw (~€1809 incl. 21% btw); €250 aanbetaling. Zelfde excl-btw-presentatie als de 200u — zie de ACM-observatie daar + acm-consumentenprijs.",
-            "source": "site-restorative100-2026-06"
+            "source": "site-restorative100-2026-12"
           },
           "hours_claimed": {
             "total": 100,
@@ -11512,7 +12111,19 @@
                 "gitty-de-gier"
               ],
               "language": "nl",
-              "note": "4 weekenden: 13-14 nov, 4-5 dec 2026, 15-16 jan, 5-6 feb 2027 (nog 1 plek)."
+              "note": "4 weekenden: 13-14 nov, 4-5 dec 2026, 15-16 jan, 5-6 feb 2027. Stand 2026-12-18: \"helemaal volgeboekt\". Volgeboekt is niet hetzelfde als gestart; niet als gedraaid vastgelegd (§8).\n"
+            },
+            {
+              "id": "restorative-2027-11",
+              "start": "2027-11",
+              "end": "2028-01",
+              "status": "announced",
+              "source": "site-restorative100-2026-12",
+              "lead_teachers": [
+                "gitty-de-gier"
+              ],
+              "language": "nl",
+              "note": "4 blokken: 5-6 nov, 3-4 dec 2027, 7-8 jan, 28-29 jan 2028."
             }
           ],
           "teachers": [
@@ -11590,7 +12201,7 @@
             "period": "total",
             "vat": "unknown",
             "published": "not_published",
-            "note": "Geen totaalbedrag voor de route gepubliceerd; de losse opleidingen zijn wel geprijsd (200u €2495, 100u €1495, beide excl. btw; 150u geen prijs). vat = unknown (§4.11): de routepagina noemt geen btw, en een btw-behandeling wordt waargenomen of is niet bekend — de excl-btw van de losse opleidingen is een feit óver die opleidingen, niet over deze route.\n",
+            "note": "Geen totaalbedrag voor de route gepubliceerd; de losse opleidingen zijn wel geprijsd (200u €2750, 150u €2450, 100u €1495, alle excl. btw; de 50-uursmodule heeft geen prijs). vat = unknown (§4.11): de routepagina noemt geen btw, en een btw-behandeling wordt waargenomen of is niet bekend — de excl-btw van de losse opleidingen is een feit óver die opleidingen, niet over deze route.\n",
             "source": "site-yoga-alliance-2026-07"
           },
           "hours_claimed": {
@@ -11670,10 +12281,10 @@
           "type": "core_pedagogy",
           "sold_separately": "yes",
           "price": {
-            "amount_eur": 2495,
+            "amount_eur": 2750,
             "period": "total",
             "vat": "excl",
-            "source": "site-vinyasa200-2026-06"
+            "source": "site-vinyasa200-2026-12"
           },
           "note": "\"De basis van de opleiding is de 200-uurs Vinyasa Teacher Training.\" Eigen opleidingspagina met data en inschrijving; ook los te volgen. Zie programma 200-vinyasa-ayurveda.\n"
         },
@@ -11686,7 +12297,13 @@
           },
           "type": "specialization",
           "sold_separately": "yes",
-          "note": "Eén van de drie verdiepingsmodules die samen de 300 uur vormen. Eigen opleidingspagina met data; prijs niet gepubliceerd. Zie programma 150-yin-lunar.\n"
+          "price": {
+            "amount_eur": 2450,
+            "period": "total",
+            "vat": "excl",
+            "source": "site-yin150-2026-12"
+          },
+          "note": "Eén van de drie verdiepingsmodules die samen de 300 uur vormen. Eigen opleidingspagina met data; prijs €2450 excl. btw. Zie programma 150-yin-lunar.\n"
         },
         {
           "id": "restorative-100",
@@ -11701,7 +12318,7 @@
             "amount_eur": 1495,
             "period": "total",
             "vat": "excl",
-            "source": "site-restorative100-2026-06"
+            "source": "site-restorative100-2026-12"
           },
           "note": "Eén van de drie verdiepingsmodules die samen de 300 uur vormen. Eigen opleidingspagina met data en inschrijving. Zie programma 100-restorative-ayurveda.\n"
         },
@@ -11872,10 +12489,58 @@
           "local_snapshot": "data/archives/wahe/acm-consumentenprijs-2026-06-28.pdf",
           "captured": "2026-06",
           "note": "ACM (Autoriteit Consument en Markt): een verkoopprijs aan consumenten moet INCL. btw en eventuele bijkomende kosten worden getoond; alleen een uitsluitend/onmiskenbaar B2B-aanbod mag excl. btw. Referentie voor de prijspresentatie-observatie bij Wahé (geen juridisch oordeel van deze gids).\n"
+        },
+        {
+          "id": "site-vinyasa200-2026-12",
+          "type": "website",
+          "url": "https://wahe-by-gitty.nl/vinyasa-flow-yoga-opleiding/",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261218213144/https://wahe-by-gitty.nl/vinyasa-flow-yoga-opleiding/"
+          },
+          "local_snapshot": "data/archives/wahe/site-vinyasa200-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "200u Vinyasa: \"Opleiding 2027 / 2028 is nu open voor aanmelding\", data 24 sep 2027 - 8 apr 2028, \"Investering excl. btw: € 2.750,-\". \"De opleiding die start in 2026 is helemaal volgeboekt.\" De bloklijst begint bij blok 2 en telt tien blokken, terwijl de pagina 22 dagen noemt.\n"
+        },
+        {
+          "id": "site-yin150-2026-12",
+          "type": "website",
+          "url": "https://wahe-by-gitty.nl/lunar-flow-yin-pad/",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261218213225/https://wahe-by-gitty.nl/lunar-flow-yin-pad/"
+          },
+          "local_snapshot": "data/archives/wahe/site-yin150-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "150u Yin/Lunar: edities 2026-2027 (\"volgeboekt\") en 2027-2028 met volledige data; \"Investering excl. btw: € 2.450,-\".\n"
+        },
+        {
+          "id": "site-restorative100-2026-12",
+          "type": "website",
+          "url": "https://wahe-by-gitty.nl/restorative-yoga-opleiding/",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261218213327/https://wahe-by-gitty.nl/restorative-yoga-opleiding/"
+          },
+          "local_snapshot": "data/archives/wahe/site-restorative100-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "100u Restorative: editie 2027-2028 met data; 2026-2027 \"helemaal volgeboekt\"; \"Investering excl. btw: € 1.495,-\" (ongewijzigd).\n"
+        },
+        {
+          "id": "site-overview-2026-12",
+          "type": "website",
+          "url": "https://wahe-by-gitty.nl/overzicht-yoga-opleidingen/",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261218213405/https://wahe-by-gitty.nl/overzicht-yoga-opleidingen/"
+          },
+          "local_snapshot": "data/archives/wahe/site-overview-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "Opleidingsoverzicht. TWEE PAGINA'S, TWEE DATA: hier start de 150u Yin/Lunar op 29 september 2027, op de eigen opleidingspagina op 29 oktober 2027.\n"
         }
       ],
       "depth": "listed",
-      "last_verified": "2026-06-28"
+      "last_verified": "2026-12-18"
     },
     {
       "id": "yagoy",
@@ -11962,8 +12627,8 @@
             ],
             "vat": "exempt_crkbo",
             "published": "yes",
-            "note": "Prijs op het overzicht (overview-yin-2026-06): Early Bird €2300 (volledig vooraf, beperkt tot 10 inschrijvingen — soms al gesloten), regulier €2500, termijnbetaling €2600 (aanbetaling + 4 termijnen). Kop expliciet \"Training fee (VAT exempted)\" → exempt_crkbo (bevestigt de CRKBO-registratie). Tijdens de TT: 'Sometimes Yagoy' pas (10 lessen/3 mnd) €70 i.p.v. €110.\n",
-            "source": "overview-yin-2026-06"
+            "note": "Prijs op het overzicht (overview-yin-2026-12; bedragen gelijk aan juni): Early Bird €2300 (volledig vooraf, beperkt tot 10 inschrijvingen — soms al gesloten), regulier €2500, termijnbetaling €2600 (aanbetaling + 4 termijnen). Kop expliciet \"Training fee (VAT exempted)\" → exempt_crkbo (bevestigt de CRKBO-registratie). Tijdens de TT: 'Sometimes Yagoy' pas (10 lessen/3 mnd) €70 i.p.v. €110.\n",
+            "source": "overview-yin-2026-12"
           },
           "hours_claimed": {
             "total": 200,
@@ -11986,19 +12651,17 @@
             "quote": "In the final weekends, there will be exams: a written exam in weekend 9 and a practical exam in weekend 10."
           },
           "track_record": {
-            "cadence_note": "Jaarlijkse 200u Yin-TT, 10 weekenden okt-juni (Yagoy Pijp).",
-            "source": "overview-yin-2026-06",
-            "note": "Detailpagina toont weekenddata zonder jaartal + verouderde intro-workshop-verwijzing ('September 2024 training'); het prijsoverzicht heeft echter actuele 2026/2027-deadlines, dus de lopende intake is 2026-2027.\n"
+            "source": "overview-yin-2026-12",
+            "note": "De detailpagina toonde in juni weekenddata zonder jaartal en een verwijzing naar een \"September 2024 training\"; in december staan er geen weekenddata meer en opent de tekst met een 50-uurstraining. De startdatum komt daarom van het overzicht.\n"
           },
           "cohorts": [
             {
-              "id": "yin-2026-10",
-              "start": "2026-10",
-              "end": "2027-06",
+              "id": "yin-2027-02",
+              "start": "2027-02",
               "status": "announced",
-              "source": "overview-yin-2026-06",
+              "source": "overview-yin-2026-12",
               "language": "en",
-              "note": "Start ~okt 2026 (10 weekenden t/m jun 2027); jaar afgeleid uit prijspagina-deadlines (EB voor 1/15 sep 2026)."
+              "note": "Start 12 februari 2027. CORRECTIE: hier stond een start \"± okt 2026\", afgeleid uit prijsdeadlines. De overzichtspagina noemde in juni al 12/02/2027 voor de 200u; de datum 03/10/2026 op die pagina hoorde bij een 50u-training.\n"
             }
           ],
           "teachers": [
@@ -12090,8 +12753,8 @@
             ],
             "vat": "exempt_crkbo",
             "published": "yes",
-            "note": "Prijs op het overzicht (overview-vinyasa-2026-06): Early Bird €2300 (max 10), regulier €2500, termijnbetaling €2600. Kop expliciet \"VAT exempted\" → exempt_crkbo (bevestigt de CRKBO-registratie).\n",
-            "source": "overview-vinyasa-2026-06"
+            "note": "Prijs op het overzicht (overview-vinyasa-2026-12; bedragen gelijk aan juni): Early Bird €2300 (max 10), regulier €2500, termijnbetaling €2600. Kop expliciet \"VAT exempted\" → exempt_crkbo (bevestigt de CRKBO-registratie).\n",
+            "source": "overview-vinyasa-2026-12"
           },
           "hours_claimed": {
             "total": 200,
@@ -12101,21 +12764,30 @@
             "breakdown_published": "not_published",
             "contact_published": "not_published",
             "source": "site-vinyasa-2026-06",
-            "note": "200u-format, weekenden bij Yagoy Pijp (Karel du Jardinstraat 33); november-start."
+            "note": "200u-format, weekenden bij Yagoy Pijp (Karel du Jardinstraat 33); tien weekenden per editie.\n"
           },
           "track_record": {
-            "cadence_note": "Vinyasa 200u met november-start (URL '...-nov').",
-            "source": "overview-vinyasa-2026-06",
-            "note": "Prijsoverzicht toont 2026/2027-deadlines (regulier volledig vooraf voor 1 feb 2027)."
+            "cadence_note": "Twee edities per jaargang: een start in oktober (2026) en een in maart (2027).",
+            "source": "overview-vinyasa-2026-12"
           },
           "cohorts": [
             {
-              "id": "vinyasa-2026-11",
-              "start": "2026-11",
+              "id": "vinyasa-2026-10",
+              "start": "2026-10",
+              "end": "2027-07",
               "status": "announced",
-              "source": "overview-vinyasa-2026-06",
+              "source": "site-vinyasa-2026-06",
               "language": "en",
-              "note": "November-start; jaar 2026-2027 afgeleid uit prijspagina-deadlines."
+              "note": "10 weekenden, 2-4 okt 2026 t/m 2-4 jul 2027 (docenten Liisa Russmann & Anne Vida Ikeda). CORRECTIE: hier stond een novemberstart, afgeleid uit de URL (\"...-nov\"); de pagina zelf noemt de \"October 2026 Training\". Niet als gedraaid vastgelegd: wij vonden geen pagina die zegt dat deze editie heeft plaatsgevonden (§8).\n"
+            },
+            {
+              "id": "vinyasa-2027-03",
+              "start": "2027-03",
+              "end": "2027-12",
+              "status": "announced",
+              "source": "overview-vinyasa-2026-12",
+              "language": "en",
+              "note": "Start 19 maart 2027, 10 weekenden t/m 17-19 december (docenten Gretchen Garnett & Gregory Lennon).\n"
             }
           ],
           "derived": {
@@ -12259,10 +12931,46 @@
           "local_snapshot": "data/archives/yagoy/crkbo-register-2026-06-2026-06-20.pdf",
           "captured": "2026-06-20",
           "note": "Zoekrecept: tik \"Yagoy\" in het Naam-veld → 1 treffer \"Yagoy, Amsterdam, yagoy.nl\". Register zonder permalink; bewijs is de gefilterde snapshot; Wayback overgeslagen voor crkbo.nl/Register/*.\n"
+        },
+        {
+          "id": "overview-yin-2026-12",
+          "type": "website",
+          "url": "https://yagoy.nl/teacher-training-yin/",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261218213509/https://yagoy.nl/teacher-training-yin/"
+          },
+          "local_snapshot": "data/archives/yagoy/overview-yin-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "Yin-overzicht: \"200 hr Yin Yoga Teacher Training (RYT) 12/02/2027\", docenten Shari Iskandar & Jonas Nathan, \"Training fee (VAT exempted)\": early bird €2300 (volledig betaald vóór 1 september 2026), regulier €2500, in 4 termijnen €2600.\n"
+        },
+        {
+          "id": "overview-vinyasa-2026-12",
+          "type": "website",
+          "url": "https://yagoy.nl/teacher-trainings-vinyasa/",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261218214344/https://yagoy.nl/teacher-trainings-vinyasa/"
+          },
+          "local_snapshot": "data/archives/yagoy/overview-vinyasa-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "Vinyasa-overzicht: \"200 hr Vinyasa Yoga Teacher Training (RYT) 19/03/2027\", docenten Gretchen Garnett & Gregory Lennon, \"Training fee (VAT exempted)\": early bird €2300 (volledig betaald vóór 1 januari), regulier €2500, in 4 termijnen €2600.\n"
+        },
+        {
+          "id": "site-vinyasa-mrt-2026-12",
+          "type": "website",
+          "url": "https://yagoy.nl/teacher-training/vinyasa-200-ryt-mar/",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261218214649/https://yagoy.nl/teacher-training/vinyasa-200-ryt-mar/"
+          },
+          "local_snapshot": "data/archives/yagoy/site-vinyasa-mrt-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "Detailpagina van de maart-editie: 10 weekenden van 19-21 maart t/m 17-19 december (zonder jaartal; het overzicht noemt 2027).\n"
         }
       ],
       "depth": "listed",
-      "last_verified": "2026-06-20"
+      "last_verified": "2026-12-18"
     },
     {
       "id": "yoga-academie-nederland",
@@ -13125,8 +13833,8 @@
             "period": "total",
             "vat": "unknown",
             "published": "yes",
-            "note": "Investering €3597, letterlijk op de opleidingspagina: \"Pricing / Super Early Bird Special – Sign Up Before March 15 and save up to €1500! / Investment: €3597 (200 euro discount before March 31st)\". Beide kortingen zijn verlopen; €3597 is het staande, algemeen beschikbare bedrag en daarmee de vergelijkbare basis (§4 price).\nTWEE KANALEN, TWEE BEDRAGEN — BEVINDING (2026-07-14). De inschrijfknop op diezelfde pagina leidt naar het Mindbody-boekingssysteem van de school, en daar staat voor dezelfde cursus (14-20 sep 2026) een ánder prijsblok: \"Investment / Member price €3297 until March 31 / Non member price €3397 until March 31 / Super Early Bird Special. Sign up before March 31 and save up to €1500.\" (mindbody-enrolment-200-2026-07; publiek zichtbaar, niet ingelogd). Drie verschillen: een ander bedrag (€3597 vs €3397 voor niet-leden), een lidmaatschapstarief dat de website nergens noemt, en een andere early-bird-datum (15 vs 31 maart). Alle genoemde deadlines liggen inmiddels in het verleden. Een lezer kan uit de eigen kanalen van de school dus niet opmaken wat deze opleiding vandaag kost.\nBEWUST NIET als price.variants vastgelegd: dat veld modelleert tarieven waaruit een cursist kan kiezen, en de listing maakt er \"3 prijsvarianten\" van. Twee kanalen die elkaar tegenspreken zijn geen keuzemenu, en ze als menu tonen zou de tegenspraak juist gladstrijken. Voor te leggen aan de school als correctieverzoek (§4.9) — zie technical-todo.md.\nBTW: unknown (§4.11). CORRECTIE 2026-07-12, vat was \"incl\". De toenmalige notitie beriep zich op \"Pricing incl. VAT\" op de 200u-pagina. Die zin bestaat wél, maar op een ANDERE pagina: de 100u Advanced YTT kopt \"Pricing (incl VAT)\" boven € 1697/€ 1797 (site-ytt-100h-2026-07). NB: die bewering stond hier tot 2026-07-14 ZONDER bron — overgenomen uit een zoeksamenvatting van een pagina die in geen enkel archief zat. Dat is exact de fout die dit record elders aanwijst; de pagina is nu vastgelegd en de bewering klopt. Geen enkel gearchiveerd artefact van de 200u-pagina noemt btw, en de Mindbody-inschrijfpagina evenmin. De btw van de ene opleiding is geen feit over de andere (§4.11; zelfde fout als adhouna/200-multistyle) → niet waargenomen, dus unknown.\nObservatie, geen oordeel: dezelfde school noemt de btw-behandeling wél bij haar 100u-opleiding en niet bij haar 200u-opleiding.\nVERWIJDERD 2026-07-14: includes = \"training + certificering + studiomembership tijdens de opleiding\". Géén Yoga Den-artefact dat wij hebben zegt dit — niet de opleidingspagina, niet het overzicht, niet de prijspagina, niet de inschrijfpagina (alle doorzocht op membership/included/certificate). Het was een onbewezen bewering over wat € 3597 kóópt. Als de school het ergens stelt: die pagina zoeken, archiveren, dan pas terugzetten.\n",
-            "source": "site-ytt-200-2026-07"
+            "note": "Investering €3597, letterlijk op de opleidingspagina: \"Pricing / Super Early Bird Special – Sign Up Before March 15 and save up to €1500! / Investment: €3597 (200 euro discount before March 31st)\". Beide kortingen zijn verlopen; €3597 is het staande, algemeen beschikbare bedrag en daarmee de vergelijkbare basis (§4 price). TWEE KANALEN, TWEE BEDRAGEN — BEVINDING (2026-07-14). De inschrijfknop op diezelfde pagina leidt naar het Mindbody-boekingssysteem van de school, en daar staat voor dezelfde cursus (14-20 sep 2026) een ánder prijsblok: \"Investment / Member price €3297 until March 31 / Non member price €3397 until March 31 / Super Early Bird Special. Sign up before March 31 and save up to €1500.\" (mindbody-enrolment-200-2026-07; publiek zichtbaar, niet ingelogd). Drie verschillen: een ander bedrag (€3597 vs €3397 voor niet-leden), een lidmaatschapstarief dat de website nergens noemt, en een andere early-bird-datum (15 vs 31 maart). Alle genoemde deadlines liggen inmiddels in het verleden. Een lezer kan uit de eigen kanalen van de school dus niet opmaken wat deze opleiding vandaag kost. BEWUST NIET als price.variants vastgelegd: dat veld modelleert tarieven waaruit een cursist kan kiezen, en de listing maakt er \"3 prijsvarianten\" van. Twee kanalen die elkaar tegenspreken zijn geen keuzemenu, en ze als menu tonen zou de tegenspraak juist gladstrijken. Voor te leggen aan de school als correctieverzoek (§4.9) — zie technical-todo.md. BTW: unknown (§4.11). CORRECTIE 2026-07-12, vat was \"incl\". De toenmalige notitie beriep zich op \"Pricing incl. VAT\" op de 200u-pagina. Die zin bestaat wél, maar op een ANDERE pagina: de 100u Advanced YTT kopt \"Pricing (incl VAT)\" boven € 1697/€ 1797 (site-ytt-100h-2026-07). NB: die bewering stond hier tot 2026-07-14 ZONDER bron — overgenomen uit een zoeksamenvatting van een pagina die in geen enkel archief zat. Dat is exact de fout die dit record elders aanwijst; de pagina is nu vastgelegd en de bewering klopt. Geen enkel gearchiveerd artefact van de 200u-pagina noemt btw, en de Mindbody-inschrijfpagina evenmin. De btw van de ene opleiding is geen feit over de andere (§4.11; zelfde fout als adhouna/200-multistyle) → niet waargenomen, dus unknown. Observatie, geen oordeel: dezelfde school noemt de btw-behandeling wél bij haar 100u-opleiding en niet bij haar 200u-opleiding. VERWIJDERD 2026-07-14: includes = \"training + certificering + studiomembership tijdens de opleiding\". Géén Yoga Den-artefact dat wij hebben zegt dit — niet de opleidingspagina, niet het overzicht, niet de prijspagina, niet de inschrijfpagina (alle doorzocht op membership/included/certificate). Het was een onbewezen bewering over wat € 3597 kóópt. Als de school het ergens stelt: die pagina zoeken, archiveren, dan pas terugzetten. STAND 2026-12-18: voor 2027 noemt de pagina opnieuw €3597, nu als \"Investment of regular fixed date program\"; voor de nieuwe modulaire variant staat er geen prijs. De tegenspraak tussen de twee kanalen hierboven betreft de editie van 2026.\n",
+            "source": "site-ytt-200-2026-12"
           },
           "hours_claimed": {
             "total": 200,
@@ -13160,7 +13868,15 @@
                 "xinia-van-wijk"
               ],
               "language": "en",
-              "note": "Intensive 14-20 sep + weekenden 2-4 okt, 6-8 nov, 4-6 dec 2026. Team o.l.v. senior-docenten: Xinia (van Wijk), Sarah, Lize, Anna, Sara, Tina, Soojin e.a. (alle docenten ≥500 RYT per de site).\n"
+              "note": "Intensive 14-20 sep + weekenden 2-4 okt, 6-8 nov, 4-6 dec 2026. Team o.l.v. senior-docenten: Xinia (van Wijk), Sarah, Lize, Anna, Sara, Tina, Soojin e.a. (alle docenten ≥500 RYT per de site). Stand 2026-12-18: de pagina toont alleen nog 2027. Niet als gedraaid vastgelegd: wij vonden geen pagina die zegt dat deze editie heeft plaatsgevonden (§8).\n"
+            },
+            {
+              "id": "vinyasa-2027-01",
+              "start": "2027-01",
+              "status": "announced",
+              "source": "site-ytt-200-2026-12",
+              "language": "en",
+              "note": "\"Starts in January or February 2027\", naar keuze modulair of met vaste data; die data staan niet op de pagina.\n"
             }
           ],
           "teachers": [
@@ -13508,10 +14224,22 @@
           "local_snapshot": "data/archives/yoga-den/crkbo-register-2026-06-2026-06-28.pdf",
           "captured": "2026-06",
           "note": "Negatieve check: naam \"Yoga Den\" → 0 én website-kolom \"yogaden\" → 0 in het Instellingenregister (2026-06-27). Gefilterde (lege) snapshot is het bewijs; Wayback overgeslagen voor crkbo.nl/Register/*.\n"
+        },
+        {
+          "id": "site-ytt-200-2026-12",
+          "type": "website",
+          "url": "https://www.yogaden.nl/ytt/training/",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261218214438/https://www.yogaden.nl/ytt/training/"
+          },
+          "local_snapshot": "data/archives/yoga-den/site-ytt-200-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "200u-pagina, nu voor 2027: \"Starts in January or February 2027, you choose and mix the modules we offers throughout the 2027 to build up your 200 or 500 hour program.\" en \"Investment of regular fixed date program: €3597\". Geen lesdata, geen btw-vermelding, geen prijs voor de modulaire variant.\n"
         }
       ],
       "depth": "listed",
-      "last_verified": "2026-07-14"
+      "last_verified": "2026-12-18"
     },
     {
       "id": "yoga-moves",
@@ -13614,8 +14342,8 @@
             "vat": "exempt_crkbo",
             "published": "yes",
             "excludes": "studieboeken (±€70), reiskosten, lunch, extra (vinyasa-/alignment-)lessen; €100 niet-restitueerbare aanmeldkosten\n",
-            "note": "Regulier €2860 (+ €50 admin bij termijnbetaling). Vroegboek-ladder afhankelijk van inschrijfdatum: aflopend tot €2360 (tiers €2760/2660/ 2560/2460/2360 per deadline, per start-editie).\n",
-            "source": "site-200-2026-06"
+            "note": "Regulier €2860 voor de start van januari 2027 (+ €25 administratiekosten bij termijnbetaling), vroegboek vanaf €2360. Voor de start van september 2027 publiceert de school alleen vroegboektarieven, van €2480 (vóór 1 april) tot €2980 (vóór 1 september): het laatste vroegboektarief ligt daar al boven de reguliere januariprijs, en een reguliere najaarsprijs staat er niet.\n",
+            "source": "site-200-2026-12"
           },
           "hours_claimed": {
             "total": 200,
@@ -13642,22 +14370,23 @@
             {
               "id": "200-do-2026-09",
               "start": "2026-09",
+              "end": "2027-05",
               "status": "announced",
-              "source": "site-200-2026-06",
+              "source": "ya-register-ym-2026-12",
               "lead_teachers": [
                 "Jasmijn Koelink",
                 "Caitlin Lindsey",
                 "Hilary Brown"
               ],
               "language": "en",
-              "note": "Donderdagprogramma, start 24 sep 2026, ~3 donderdagen/maand, Studio ONE."
+              "note": "Donderdagprogramma, start 24 sep 2026; het YA-register noemt 24 sep 2026 - 26 mei 2027. Het register geeft de data, niet dat de groep is begonnen; niet als gedraaid vastgelegd (§8).\n"
             },
             {
               "id": "200-we-2027-01",
               "start": "2027-01",
               "end": "2027-07",
               "status": "announced",
-              "source": "site-200-2026-06",
+              "source": "site-200-2026-12",
               "lead_teachers": [
                 "Jasmijn Koelink",
                 "Caitlin Lindsey",
@@ -13665,6 +14394,14 @@
               ],
               "language": "en",
               "note": "Weekendprogramma, start 22 jan 2027, 8 weekenden vr-za-zo, Fly Studio, eindigt begin juli."
+            },
+            {
+              "id": "200-do-2027-09",
+              "start": "2027-09",
+              "status": "announced",
+              "source": "site-200-2026-12",
+              "language": "en",
+              "note": "Donderdagprogramma 2027-2028, start 30 september 2027."
             }
           ],
           "derived": {
@@ -13726,7 +14463,7 @@
           "delivery": {
             "mode": "hybrid",
             "structure": "modular",
-            "duration_months_min": 12,
+            "duration_months_min": 20,
             "duration_months_max": 36,
             "language": "en"
           },
@@ -13740,52 +14477,60 @@
             }
           ],
           "price": {
-            "amount_eur": 3950,
+            "amount_eur": 3995,
             "period": "total",
             "variants": [
               {
-                "label": "volledig programma",
-                "amount_eur": 3950
+                "label": "volledig pakket, na 1 maart 2027",
+                "amount_eur": 3995
               },
               {
-                "label": "vroegboek (volledig betaald voor 2 jan)",
-                "amount_eur": 3700
+                "label": "volledig pakket, vóór 1 maart 2027",
+                "amount_eur": 3895
+              },
+              {
+                "label": "volledig pakket, vóór 1 januari 2027",
+                "amount_eur": 3695
+              },
+              {
+                "label": "drie 25-uursmodules naar keuze",
+                "amount_eur": 965
               }
             ],
             "vat": "exempt_crkbo",
             "published": "yes",
-            "includes": "alle foundation-modules + retraite (accommodatie & eten), handleidingen per module, evaluatie per module, 2 jaar gratis online videotheek\n",
-            "excludes": "transport, boeken, lunch, incidentals retraite, keuze-uren (electives); €50 admin bij termijn; €55 per uitgestelde module",
-            "note": "Ook deel-instap mogelijk: eerste 4 modules incl. Inner Compass los €2745 (aanbod €2545), eerste 3 modules €1545 (aanbod €1395).\n",
-            "source": "site-300-2026-06"
+            "includes": "alle 11 modules, handleiding en evaluatie per module, 2 jaar online videotheek, €100 aanmeldkosten\n",
+            "excludes": "accommodatie en maaltijden van de Inner Compass-retraite (€570 incl. btw); transport, boeken, lunch\n",
+            "note": "Vroegboekladder van €3.495 (vóór 1 nov 2026) tot €3.895 (vóór 1 mrt 2027), daarna €3.995. PRIJS EN INHOUD BEWOGEN: de ronde van 2026 kostte €3950 inclusief verblijf en eten tijdens de retraite, met 45 keuze-uren die de student zelf moest invullen; nu zijn alle modules inbegrepen, maar kost het retraiteverblijf €570 extra.\n",
+            "source": "site-300-2026-12"
           },
           "hours_claimed": {
             "total": 300,
-            "contact": 245,
+            "contact": null,
             "self_study": null,
             "supervised_teaching_practice": null,
             "breakdown_published": "yes",
-            "contact_published": "yes",
-            "source": "site-300-2026-06",
-            "note": "\"245+ contact hours in 8 required modules\" + 45 keuze-uren (electives) + \"OmWork\" (persoonlijke praktijk ±15-20u/maand, 25 te geven lesuren, eindproject). Begeleide lespraktijk niet als apart urental; wel Module 7 \"The Art of Reading Bodies\" (adjustments) en 25 lesuren als afstudeereis.\n"
+            "contact_published": "not_published",
+            "source": "site-300-2026-12",
+            "note": "Uitgesplitst per MODULE: negen modules van 25 uur, Inner Compass 50 uur en Integration 30 uur. Samen is dat 305, onze optelling; de school noemt 300. Daarnaast wordt minimaal 16 uur eigen praktijk per maand gevraagd. De pagina van juni 2026 noemde \"245+ contact hours in 8 required modules\"; een contacturental staat er voor de nieuwe ronde niet, dus het oude getal is niet overgenomen.\n"
           },
           "composition": {
-            "type": "free_assembly"
+            "type": "fixed_modular"
           },
           "coherence_signals": {
-            "required_sequence": "not_published",
-            "required_sequence_note": "8 modules met data feb-dec, maar 'electives at your own timing' en af te ronden over 1-3 jaar; elke module draait elke 12-18 mnd.",
+            "required_sequence": "no",
+            "required_sequence_note": "\"11 Modules in order planned\", maar instappen kan bij elke module en alles is ook los te volgen, af te ronden in 20 maanden tot 3 jaar.",
             "single_cohort_intake": "no",
-            "single_cohort_intake_note": "Modulair; aangekondigde start feb 2026 maar modules afzonderlijk en gespreid te volgen.",
+            "single_cohort_intake_note": "Nieuwe ronde vanaf april 2027; eerder beginnen met losse modules kan.",
             "integrative_assessment": "yes",
-            "integrative_assessment_note": "Eindproject (gedeeld in laatste weekend) overspant het traject; daarnaast per-module evaluatie.",
+            "integrative_assessment_note": "Module Integration (30 uur) met een Personal Project dat het traject afsluit; daarnaast evaluatie per module.",
             "continuous_lead_teacher": "no",
-            "continuous_lead_teacher_note": "Samengestelde faculty (Doug Keller, Shiva Rea, Simon Rowe, Nele van Poucke, Hilary Brown, Marianne van Wetter); geen doorlopende hoofddocent.",
+            "continuous_lead_teacher_note": "Samengestelde faculty (Hilary Brown, Simon Rowe, Nele van Poucke, Doug Keller, Marianne van Wetter, Jorien Langedijk).",
             "modules_sold_separately": "yes",
-            "modules_sold_separately_note": "\"individual modules can also be booked separately\"; elke module heeft eigen prijs/pagina.",
-            "bundle_price_below_sum": "unknown",
-            "bundle_price_below_sum_note": "Modulprijzen nog niet alle uitgelezen; deel-aanbiedingen (€2545 vs €2745) suggereren korting maar volledige som nog te berekenen.",
-            "source": "site-300-2026-06"
+            "modules_sold_separately_note": "\"Individual Modules: attend the specific module that speaks to you\"; elke module heeft een eigen prijs.",
+            "bundle_price_below_sum": "yes",
+            "bundle_price_below_sum_note": "\"The full package always costs less than buying every module separately\" (bewering van de school, niet nagerekend).",
+            "source": "site-300-2026-12"
           },
           "assessment_described": {
             "exists": "yes",
@@ -13815,16 +14560,29 @@
           "track_record": {
             "first_seen_year": 2026,
             "source": "site-300-2026-06",
-            "note": "Als 'NEW' aangekondigd, start feb 2026; school heeft RYS sinds 2005 maar dit specifieke 300u-traject is nieuw."
+            "note": "Eerste ronde gestart in 2026, tweede aangekondigd voor april 2027; school heeft RYS sinds 2005 maar dit specifieke 300u-traject is nieuw.\n"
           },
           "cohorts": [
             {
               "id": "300-2026-02",
               "start": "2026-02",
-              "status": "announced",
-              "source": "site-300-2026-06",
+              "status": "confirmed_ran",
+              "source": "site-300-2026-12",
+              "price_at_time": {
+                "amount_eur": 3950,
+                "vat": "exempt_crkbo"
+              },
               "language": "en",
-              "note": "Modulair, start feb 2026, af te ronden in 1-3 jaar."
+              "note": "De eerste ronde, gestart in 2026. De school schrijft in december 2026: \"Our current cohort is still mid-journey — deep in their Personal Projects\". De startmaand februari is de in juni aangekondigde.\n"
+            },
+            {
+              "id": "300-2027-04",
+              "start": "2027-04",
+              "end": "2028-11",
+              "status": "announced",
+              "source": "site-300-2026-12",
+              "language": "en",
+              "note": "Nieuwe ronde, 11 modules: 23-25 apr 2027 (Connections) t/m 24-26 nov 2028 (Integration)."
             }
           ],
           "derived": {
@@ -13832,7 +14590,7 @@
             "price_band": "from3000",
             "total_price": {
               "kind": "published",
-              "value": 3950
+              "value": 3995
             },
             "total_hours": {
               "kind": "published",
@@ -13840,19 +14598,17 @@
             },
             "total_path_cost": {
               "kind": "no_gates",
-              "value": 3950
+              "value": 3995
             },
             "pph": {
-              "kind": "computed",
-              "value": 16.12,
-              "working": "onze berekening: € 3.950 ÷ 245 contacturen. Dit getal publiceert de aanbieder niet; wij delen hun prijs door hun contacturen.",
-              "caveat": "prijs inclusief: alle foundation-modules + retraite (accommodatie & eten), handleidingen per module, evaluatie per module, 2 jaar gratis online videotheek\n; prijs exclusief: transport, boeken, lunch, incidentals retraite, keuze-uren (electives); €50 admin bij termijn; €55 per uitgestelde module"
+              "kind": "not_computable",
+              "value": null,
+              "caveat": "contacturen niet gepubliceerd"
             },
-            "pph_state": "yes",
+            "pph_state": "not_published",
             "contact_ratio": {
-              "kind": "computed",
-              "value": 0.82,
-              "working": "onze berekening: 245 contacturen ÷ 300 uur totaal."
+              "kind": "no_ratio",
+              "value": null
             },
             "bundle_delta": null,
             "multistyle": true,
@@ -13900,27 +14656,31 @@
             }
           ],
           "price": {
-            "amount_eur": 2750,
+            "amount_eur": 2850,
             "period": "total",
             "variants": [
               {
                 "label": "regulier",
+                "amount_eur": 2850
+              },
+              {
+                "label": "vroegboek (vóór 1 mei 2027)",
+                "amount_eur": 2350
+              },
+              {
+                "label": "vroegboek (vóór 1 sep 2027)",
                 "amount_eur": 2750
               },
               {
-                "label": "vroegboek (tot 1 feb)",
-                "amount_eur": 2650
-              },
-              {
                 "label": "termijnbetaling",
-                "amount_eur": 2800
+                "amount_eur": 2900
               }
             ],
             "vat": "exempt_crkbo",
             "published": "yes",
-            "excludes": "studieboeken (5 verplichte titels)",
-            "note": "Btw-vrij via Yoga Moves' CRKBO.",
-            "source": "site-ashtanga-2026-06"
+            "excludes": "studieboeken",
+            "note": "Btw-vrij via Yoga Moves' CRKBO. PRIJS BEWOGEN: de editie van maart 2026 kostte regulier €2750.\n",
+            "source": "site-ashtanga-2026-12"
           },
           "hours_claimed": {
             "total": null,
@@ -13941,7 +14701,7 @@
           "track_record": {
             "first_seen_year": null,
             "source": "site-ashtanga-2026-06",
-            "note": "Eerdere edities blijkens testimonials/foto's (o.a. 2022); huidige cohort start 7 maart 2026."
+            "note": "Eerdere edities blijkens testimonials/foto's (o.a. 2022); aangekondigd voor maart 2026 en opnieuw voor oktober 2027.\n"
           },
           "cohorts": [
             {
@@ -13949,11 +14709,27 @@
               "start": "2026-03",
               "status": "announced",
               "source": "site-ashtanga-2026-06",
+              "price_at_time": {
+                "amount_eur": 2750,
+                "vat": "exempt_crkbo"
+              },
               "lead_teachers": [
                 "Marilou van Hoek"
               ],
               "language": "en",
-              "note": "Start 7 maart 2026 (oorspronkelijk 6 maart; inhaaldag 20 juni); 8 weekenden vr-za-zo 11:30-18:30, Fly Studio."
+              "note": "Start 7 maart 2026 (oorspronkelijk 6 maart; inhaaldag 20 juni); 8 weekenden vr-za-zo 11:30-18:30, Fly Studio. Stand 2026-12-18: de pagina toont alleen nog de editie 2027-2028. Niet als gedraaid vastgelegd: wij vonden geen pagina die zegt dat deze editie heeft plaatsgevonden (§8).\n"
+            },
+            {
+              "id": "ashtanga-2027-10",
+              "start": "2027-10",
+              "end": "2028-06",
+              "status": "announced",
+              "source": "site-ashtanga-2026-12",
+              "lead_teachers": [
+                "Marilou van Hoek"
+              ],
+              "language": "en",
+              "note": "8 weekenden vr-za-zo 11:30-18:30: 8-10 okt, 12-14 nov, 3-5 dec 2027, 28-30 jan, 25-27 feb, 24-26 mrt, 21-23 apr, 9-11 jun 2028, Fly Studio.\n"
             }
           ],
           "derived": {
@@ -13961,7 +14737,7 @@
             "price_band": "under3000",
             "total_price": {
               "kind": "published",
-              "value": 2750
+              "value": 2850
             },
             "total_hours": {
               "kind": "no_total",
@@ -13969,7 +14745,7 @@
             },
             "total_path_cost": {
               "kind": "no_gates",
-              "value": 2750
+              "value": 2850
             },
             "pph": {
               "kind": "not_computable",
@@ -14144,10 +14920,58 @@
           "local_snapshot": "data/archives/yoga-moves/crkbo-register-2026-06-2026-06-18.pdf",
           "captured": "2026-06-18",
           "note": "Zoekrecept (reproduceerbaar): open de pagina, tik \"Yoga Moves\" in het Naam-veld (DevExpress-filter, server-side callback) → 1 treffer \"Yoga Moves B.V.\". Het register heeft geen per-instelling permalink en geen API; een gewone fetch/Wayback legt alleen pagina 1 van 485 vast. Bewijs is dus de gedateerde lokale snapshot van het gefilterde resultaat; Wayback wordt voor dit domein overgeslagen (zie archive-script).\n"
+        },
+        {
+          "id": "site-200-2026-12",
+          "type": "website",
+          "url": "https://www.yogamoves.nl/yoga-moves-vinyasa-200hr",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261218214517/https://www.yogamoves.nl/yoga-moves-vinyasa-200hr"
+          },
+          "local_snapshot": "data/archives/yoga-moves/site-200-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "200u Vinyasa: weekendprogramma vanaf 22 januari 2027, donderdagprogramma vanaf 30 september 2027. \"Regular Price is €2860 in January\"; voor het najaar van 2027 alleen een vroegboekladder (€2.480 tot €2,980), geen reguliere prijs. \"Prices are exempt from VAT (BTW)\".\n"
+        },
+        {
+          "id": "site-300-2026-12",
+          "type": "website",
+          "url": "https://www.yogamoves.nl/advanceyouryoga",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261218213848/https://www.yogamoves.nl/advanceyouryoga"
+          },
+          "local_snapshot": "data/archives/yoga-moves/site-300-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "300u, sterk herzien: nieuwe ronde april 2027 - november 2028 met 11 modules, \"Everything is now included. No electives to track down.\" Volledig pakket €3.495 tot €3.995. Over de lopende ronde: \"Our current cohort is still mid-journey — deep in their Personal Projects\". Het eerdere \"245+ contact hours\" staat er niet meer.\n"
+        },
+        {
+          "id": "site-ashtanga-2026-12",
+          "type": "website",
+          "url": "https://www.yogamoves.nl/ashtanga-teacher-training",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261218213651/https://www.yogamoves.nl/ashtanga-teacher-training"
+          },
+          "local_snapshot": "data/archives/yoga-moves/site-ashtanga-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "Ashtanga TT, editie 8 oktober 2027 - 11 juni 2028; \"€2850 Regular\", vroegboek vanaf €2350, termijnen €2900.\n"
+        },
+        {
+          "id": "ya-register-ym-2026-12",
+          "type": "register",
+          "url": "https://app.yogaalliance.org/schoolpublicprofile?id=0013g000002pgfOAAQ&sid=0013g000002nmHJAAY&name=Yoga-Moves-studio-ONE",
+          "public_archive": {
+            "kind": "impossible",
+            "reason": "JS-shell (Salesforce): Wayback bewaart header/footer zonder registergegevens"
+          },
+          "local_snapshot": "data/archives/yoga-moves/ya-register-ym-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "Salesforce-LWC, browser-gerenderd. \"Upcoming Training Dates\": RYS 200 \"Sep 24, 2026 - May 26, 2027\" en \"Jan 22, 2027 - Jul 10, 2027\".\n"
         }
       ],
       "depth": "listed",
-      "last_verified": "2026-06-18"
+      "last_verified": "2026-12-18"
     },
     {
       "id": "yoga-nature-studio",
@@ -15235,10 +16059,11 @@
             {
               "id": "ytt-2026-10",
               "start": "2026-10",
+              "end": "2027-05",
               "status": "announced",
-              "source": "site-academy-tt-2026-06",
+              "source": "pdf-schedule-2026-06",
               "language": "en",
-              "note": "Volgende cohort, start oktober 2026 (live sessies do 18:00 CET; zie schedule-PDF)."
+              "note": "Live sessies van 15 oktober 2026 t/m 6 mei 2027 volgens het schema. Stand 2026-12-18: de opleidingspagina kondigt deze start nog aan als toekomstig. Niet als gedraaid vastgelegd: wij vonden geen pagina die zegt dat deze editie heeft plaatsgevonden (§8).\n"
             }
           ],
           "teachers": [
@@ -15369,7 +16194,7 @@
           },
           "local_snapshot": "data/archives/yogaeasy/pdf-schedule-2026-06-2026-06-28.pdf",
           "captured": "2026-06",
-          "note": "Downloadbare 'October 2026 — Live sessions schedule' (weekschema live sessies + rustweken). Niet machine-gelezen; pointer."
+          "note": "Downloadbare \"October 2026 — Live sessions schedule\": live sessies op donderdag vanaf 18:00 CET, eerste 15 oktober 2026, laatste 6 mei 2027, met rustweken.\n"
         },
         {
           "id": "crkbo-register-2026-06",
@@ -15383,10 +16208,22 @@
           "local_snapshot": "data/archives/yogaeasy/crkbo-register-2026-06-2026-06-28.pdf",
           "captured": "2026-06",
           "note": "Negatieve check: website-kolom \"yogaeasy\" + \"ekhart\" en naam \"Ekhart\" → 0 in het Instellingenregister (2026-06-28). Gefilterde (lege) snapshots zijn het bewijs; Wayback overgeslagen voor crkbo.nl/Register/*.\n"
+        },
+        {
+          "id": "site-academy-tt-2026-12",
+          "type": "website",
+          "url": "https://studio.yogaeasy.com/pages/academy-tt",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261218214025/https://studio.yogaeasy.com/pages/academy-tt"
+          },
+          "local_snapshot": "data/archives/yogaeasy/site-academy-tt-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "Hercapture: nog steeds \"Starting October 2026\", €2500 en een inschrijfknop. Geen volgende startdatum.\n"
         }
       ],
       "depth": "listed",
-      "last_verified": "2026-06-28"
+      "last_verified": "2026-12-18"
     },
     {
       "id": "yogaplace",
@@ -15718,8 +16555,8 @@
             "published": "yes",
             "includes": "studiemateriaal, opdrachten, certificaten, persoonlijke begeleiding",
             "excludes": "literatuur zelf aanschaffen",
-            "note": "incl. 21% btw, 'aftrekbaar voor zzp'ers'",
-            "source": "site-2026-06"
+            "note": "incl. 21% btw, 'aftrekbaar voor zzp'ers'. Stand 2026-12-18: de prijs staat er nog, maar de opleiding is \"tijdelijk ON HOLD\" en dus niet te boeken.\n",
+            "source": "site-2026-12"
           },
           "hours_claimed": {
             "total": 300,
@@ -15772,21 +16609,21 @@
               "start": "2026-02",
               "status": "announced",
               "source": "site-2026-06",
-              "note": "module 1"
+              "note": "module 1. Niet als gedraaid vastgelegd: wij vonden geen pagina die zegt dat deze editie heeft plaatsgevonden (§8).\n"
             },
             {
               "id": "m2-2026-09",
               "start": "2026-09",
               "status": "announced",
               "source": "site-2026-06",
-              "note": "module 2"
+              "note": "module 2. Stand 2026-12-18: de opleiding is \"tijdelijk ON HOLD\"; sinds wanneer staat er niet bij. Niet als gedraaid vastgelegd: wij vonden geen pagina die zegt dat deze editie heeft plaatsgevonden (§8).\n"
             },
             {
               "id": "m3-2027-02",
               "start": "2027-02",
-              "status": "announced",
-              "source": "site-2026-06",
-              "note": "module 3"
+              "status": "unknown",
+              "source": "site-2026-12",
+              "note": "module 3. In juli aangekondigd voor februari 2027; op 2026-12-18 is de opleiding \"tijdelijk ON HOLD\" en is de datum van de pagina verdwenen. De school noemt het uitgesteld noch afgelast, dus de status is onbekend en niet \"cancelled\".\n"
             }
           ],
           "derived": {
@@ -15913,10 +16750,34 @@
           },
           "local_snapshot": "data/archives/yogapoint/crkbo-register-2026-06-2026-07-14.pdf",
           "captured": "2026-06-12"
+        },
+        {
+          "id": "site-2026-12",
+          "type": "website",
+          "url": "https://yogapoint.nl/yoga-docenten-opleiding/yoga-verdiepingsopleiding-300-uur/",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261218214057/https://yogapoint.nl/yoga-docenten-opleiding/yoga-verdiepingsopleiding-300-uur/"
+          },
+          "local_snapshot": "data/archives/yogapoint/site-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "DE OPLEIDING IS STILGELEGD: \"Locatie: Yogapoint Den Bosch | TIJDELIJK ON HOLD\" en \"Deze opleiding is tijdelijk ON HOLD.\" De startmaanden (feb/sep 2026, feb 2027) zijn van de pagina verdwenen. Prijzen staan er nog: 1.452 euro per module, 3.993 euro voor 300 uur.\n"
+        },
+        {
+          "id": "overzicht-2026-12",
+          "type": "website",
+          "url": "https://yogapoint.nl/yoga-docenten-opleiding/",
+          "public_archive": {
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20261218214130/https://yogapoint.nl/yoga-docenten-opleiding/"
+          },
+          "local_snapshot": "data/archives/yogapoint/overzicht-2026-12-2026-12-18.pdf",
+          "captured": "2026-12-18",
+          "note": "Opleidingenoverzicht: de 300-uursopleiding staat op \"TIJDELIJK NIET BESCHIKBAAR\"; de 200-uurs Hatha Teacher Training op \"Datum TBA\".\n"
         }
       ],
       "depth": "listed",
-      "last_verified": "2026-06-12"
+      "last_verified": "2026-12-18"
     },
     {
       "id": "yogaschool-noord",

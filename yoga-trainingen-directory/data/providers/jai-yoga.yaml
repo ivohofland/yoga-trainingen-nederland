@@ -25,7 +25,7 @@ registrations:
     verified_in_register: "yes"
     source: ya-register-2026-06
 depth: listed
-last_verified: "2026-06-12"
+last_verified: "2026-12-18"
 sources:
   - id: site-att-2026-06
     type: website
@@ -61,6 +61,31 @@ sources:
         de gezochte rij"
     captured: "2026-06-12"
     local_snapshot: data/archives/jai-yoga/crkbo-register-2026-06-2026-06-12.pdf
+  - id: site-att-2026-12
+    type: website
+    url: https://reinierdorrepaal.nl/ashtanga-teacher-training/
+    public_archive:
+      kind: archived
+      url: https://web.archive.org/web/20261218212331/https://reinierdorrepaal.nl/ashtanga-teacher-training/
+    captured: "2026-12-18"
+    local_snapshot: data/archives/jai-yoga/site-att-2026-12-2026-12-18.pdf
+    note: >
+      Hercapture. Inhoudelijk ongewijzigd, inclusief de tegenstrijdige
+      jaartallen: "Op 14 maart 2026 start de nieuwe opleiding" naast "Opleiding
+      2028 – 2029 … De laatste opleidingsdag van deze opleiding is in november
+      2029".
+  - id: lesdagen-att-2026-12
+    type: website
+    url: https://reinierdorrepaal.nl/wp-content/uploads/2026/01/Foto-27-01-2026-om-13.15.png
+    public_archive:
+      kind: archived
+      url: https://web.archive.org/web/20261218212505/https://reinierdorrepaal.nl/wp-content/uploads/2026/01/Foto-27-01-2026-om-13.15.png
+    captured: "2026-12-18"
+    local_snapshot: data/archives/jai-yoga/lesdagen-att-2026-12-2026-12-18.pdf
+    note: >
+      Afbeelding achter de link "Training days Ashtanga TT 2026 2027": 23
+      lesdagen van zaterdag 14 maart 2026 t/m zondag 14 november 2027. Door ons
+      van de afbeelding afgelezen.
 
 programs:
   - id: ashtanga-tt
@@ -115,8 +140,12 @@ programs:
       - id: att-2026-03
         start: "2026-03"
         status: announced
-        source: site-att-2026-06
-        note: "start 14 maart 2026"
+        source: lesdagen-att-2026-12
+        note: >
+          23 lesdagen, 14 maart 2026 - 14 november 2027 (afbeelding met
+          lesdagen). Volgens dat schema is de opleiding nu halverwege, maar geen
+          pagina zegt dat zij is begonnen: status blijft aangekondigd (§8).
+        end: "2027-11"
 
   - id: pranayama-tt
     name: "Pranayama Teacher Training (200+ hours)"
@@ -163,8 +192,11 @@ programs:
         end: "2027-07"
         status: announced
         source: site-ptt-2026-06
-        note: "start 16 mei 2026, afronding 4 juli 2027; volledige datumlijst als
-          afbeelding gepubliceerd"
+        note: >
+          start 16 mei 2026, afronding 4 juli 2027; volledige datumlijst als
+          afbeelding gepubliceerd. Stand 2026-12-18: pagina ongewijzigd ("The
+          new course will start on Saturday May 16th, 2026"); niet als gedraaid
+          vastgelegd (§8).
         language: en
 
 claims:

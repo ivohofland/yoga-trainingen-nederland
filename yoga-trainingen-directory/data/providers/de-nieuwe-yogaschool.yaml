@@ -54,7 +54,7 @@ founded_year:
   note: "Studio opgericht in 2013 door Johan Noorloos, Mariken Hogenhout en
     Sijbrand Maal; YA-RYS sinds 2014-05."
 depth: listed
-last_verified: "2026-06-20"
+last_verified: "2026-12-18"
 sources:
   - id: site-vinyasa-2026-06
     type: website
@@ -153,6 +153,54 @@ sources:
       "Yoga Teacher Trainingen Boekenlijst") en dekt alleen de NL Yin- en
       Vinyasa-200u — NIET de Engelstalige Vinyasa Teacher Training Intensive.
     local_snapshot: data/archives/de-nieuwe-yogaschool/boekenlijst-2026-07-2026-07-16.pdf
+  - id: site-vinyasa-2026-12
+    type: website
+    url: https://denieuweyogaschool.nl/dnys-academie/vinyasa-yoga-opleiding-200-uur/
+    public_archive:
+      kind: archived
+      url: https://web.archive.org/web/20261218211240/https://denieuweyogaschool.nl/dnys-academie/vinyasa-yoga-opleiding-200-uur/
+    captured: "2026-12-18"
+    local_snapshot: data/archives/de-nieuwe-yogaschool/site-vinyasa-2026-12-2026-12-18.pdf
+    note: >
+      Vinyasa 200u: editie 2027 (start 23 januari, Amsterdam), lesdata, prijs
+      (ongewijzigd), early bird vergeven. Noemt ook "Leeuwarden tweede start (9
+      oktober)", zonder jaartal; de boekingspagina daarvan meldt op 2026-12-18
+      dat de klas voorbij is.
+  - id: site-yin-2026-12
+    type: website
+    url: https://denieuweyogaschool.nl/dnys-academie/yin-yoga-opleiding-200-uur/
+    public_archive:
+      kind: archived
+      url: https://web.archive.org/web/20261218211336/https://denieuweyogaschool.nl/dnys-academie/yin-yoga-opleiding-200-uur/
+    captured: "2026-12-18"
+    local_snapshot: data/archives/de-nieuwe-yogaschool/site-yin-2026-12-2026-12-18.pdf
+    note: >
+      Yin 200u: editie 2027 (start 30 januari, Amsterdam), lesdata, prijs
+      (ongewijzigd); in termijnen €3050 incl. btw.
+  - id: site-intensive-2026-12
+    type: website
+    url: https://denieuweyogaschool.nl/dnys-academie/vinyasa-teacher-training-intensive/
+    public_archive:
+      kind: archived
+      url: https://web.archive.org/web/20261218211000/https://denieuweyogaschool.nl/dnys-academie/vinyasa-teacher-training-intensive/
+    captured: "2026-12-18"
+    local_snapshot: data/archives/de-nieuwe-yogaschool/site-intensive-2026-12-2026-12-18.pdf
+    note: >
+      Summer Intensive (EN): editie 2027, 12 juli - 4 augustus, dagelijks
+      10:00-17:00; prijs ongewijzigd.
+  - id: club-yoga-2026-12
+    type: website
+    url: https://club-yoga.nl/teacher-training/
+    public_archive:
+      kind: archived
+      url: https://web.archive.org/web/20261218211416/https://club-yoga.nl/teacher-training/
+    captured: "2026-12-18"
+    local_snapshot: data/archives/de-nieuwe-yogaschool/club-yoga-2026-12-2026-12-18.pdf
+    note: >
+      Club Yoga Leeuwarden (gastlocatie). Zegt letterlijk: "De laatste vinyasa
+      opleiding is gestart in september 2026. De volgende Yin start september
+      2027.", met lesdata t/m juni 2028 en de prijs €2.450,- ex. btw (€2.964,50
+      incl. btw).
 
 programs:
   - id: 200-vinyasa
@@ -194,9 +242,10 @@ programs:
       note: >
         € 2.450 excl. btw → € 2.964,50 incl. 21% btw (consumentenprijs). Let op:
         mét btw verkocht, ondanks CRKBO bij de Online B.V. (zie crkbo-note).
-        Vroegboek €121 korting (eerste 5; code EARLYBIRD-VINYASA-AUG).
-        Termijnbetaling mogelijk. Inclusief lessenkaart cadeau.
-      source: site-vinyasa-2026-06
+        Vroegboek €121 korting voor de eerste 5; voor de editie van januari 2027
+        zijn die plekken vergeven. Termijnbetaling mogelijk. Inclusief
+        lessenkaart cadeau.
+      source: site-vinyasa-2026-12
     hours_claimed:
       total: 200
       contact: null
@@ -231,14 +280,29 @@ programs:
         status: announced
         source: site-vinyasa-2026-06
         language: nl
-        note: "Start 28 aug 2026, Amsterdam (Laurierstraat); lesdata t/m 16-18 apr
-          2027."
+        note: >
+          Start 28 aug 2026, Amsterdam (Laurierstraat); lesdata t/m 16-18 apr
+          2027. Stand 2026-12-18: de pagina toont alleen nog de editie van
+          januari 2027. Niet als gedraaid vastgelegd: wij vonden geen pagina die
+          zegt dat deze editie heeft plaatsgevonden (§8).
       - id: vinyasa-2026-08-leeuwarden
-        start: "2026-08"
-        status: announced
-        source: site-vinyasa-2026-06
+        start: "2026-09"
+        status: confirmed_ran
+        source: club-yoga-2026-12
         language: nl
-        note: "Start 15 aug 2026, Leeuwarden (Club Yoga); weekendritme za/zo."
+        note: >
+          Gastlocatie Club Yoga Leeuwarden meldt: "De laatste vinyasa opleiding
+          is gestart in september 2026." In juni kondigde DNYS de start aan voor
+          15 aug 2026; de startmaand hier volgt de pagina die zegt dat hij
+          begonnen is. DNYS noemt daarnaast een "Leeuwarden tweede start (9
+          oktober)"; of die groep is doorgegaan staat nergens.
+      - id: vinyasa-2027-01-adam
+        start: "2027-01"
+        end: "2027-09"
+        status: announced
+        source: site-vinyasa-2026-12
+        language: nl
+        note: "23 jan - 12 sep 2027, Amsterdam; weekenden plus een midweek (15-19 mrt)."
 
   - id: 200-yin
     name: "Yin yoga opleiding 200 uur"
@@ -269,9 +333,10 @@ programs:
       vat: incl
       published: yes
       excludes: "verplichte literatuur"
-      note: "€ 2.450 excl. btw → € 2.964,50 incl. 21% btw. Vroegboek €121 (code
-        EARLYBIRD-YIN-OCT26). Termijnbetaling mogelijk."
-      source: site-yin-2026-06
+      note: >
+        € 2.450 excl. btw → € 2.964,50 incl. 21% btw. Vroegboek €121 voor de
+        eerste vijf deelnemers. Betaling in termijnen: totaal €3050 incl. btw.
+      source: site-yin-2026-12
     hours_claimed:
       total: 200
       contact: null
@@ -297,7 +362,25 @@ programs:
         status: announced
         source: site-yin-2026-06
         language: nl
-        note: "Start 3 okt 2026, ~7 maanden."
+        note: >
+          Start 3 okt 2026, ~7 maanden. Stand 2026-12-18: de pagina toont alleen
+          nog de editie van januari 2027. Niet als gedraaid vastgelegd: wij
+          vonden geen pagina die zegt dat deze editie heeft plaatsgevonden (§8).
+      - id: yin-2027-01-adam
+        start: "2027-01"
+        end: "2027-09"
+        status: announced
+        source: site-yin-2026-12
+        language: nl
+        note: "30 jan - 5 sep 2027, Amsterdam; weekenden plus een midweek (15-19 mrt)."
+      - id: yin-2027-09-leeuwarden
+        start: "2027-09"
+        end: "2028-06"
+        status: announced
+        source: club-yoga-2026-12
+        language: nl
+        note: "11 sep 2027 - 11 jun 2028, Leeuwarden (Club Yoga); circa één weekend per
+          maand."
 
   - id: 200-vinyasa-intensive
     name: "Vinyasa Yoga Teacher Training Intensive (EN)"
@@ -326,9 +409,10 @@ programs:
       amount_eur: 2964.50
       vat: incl
       published: yes
-      note: "€ 2.450 excl. VAT → € 2.964,50 incl. 21% VAT. Early Bird €121 (eerste 5;
-        code EARLYBIRD-VINYASA-INTENSIVE)."
-      source: site-intensive-2026-06
+      note: >
+        € 2.450 excl. VAT → € 2.964,50 incl. 21% VAT. Early Bird €121 (eerste 5;
+        code EARLYBIRD-VINYASA-SUMMER-INTENSIVE-2027).
+      source: site-intensive-2026-12
     hours_claimed:
       total: 200
       contact: null
@@ -365,7 +449,17 @@ programs:
         status: announced
         source: site-intensive-2026-06
         language: en
-        note: "Start 27 jul 2026, 3,5 weken, dagelijks 10-17u, Amsterdam."
+        note: >
+          Start 27 jul 2026, 3,5 weken, dagelijks 10-17u, Amsterdam. Niet als
+          gedraaid vastgelegd: wij vonden geen pagina die zegt dat deze editie
+          heeft plaatsgevonden (§8).
+      - id: intensive-2027-07
+        start: "2027-07"
+        end: "2027-08"
+        status: announced
+        source: site-intensive-2026-12
+        language: en
+        note: "12 jul - 4 aug 2027, 3,5 weken, dagelijks 10:00-17:00, Amsterdam."
 
 claims:
   - id: hny-zelfcertificering

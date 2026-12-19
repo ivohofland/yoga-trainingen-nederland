@@ -46,7 +46,7 @@ legal:
   note: "KvK-nr van de footer (Tula Yogastudio's). CRKBO-holder eveneens 'TULA
     Amsterdam bv'."
 depth: listed
-last_verified: "2026-06-21"
+last_verified: "2026-12-18"
 claims:
   - id: ryt-rys-labeling
     scope: provider
@@ -106,6 +106,18 @@ sources:
       een substring-match, niet Tula). Register zonder permalink; bewijs is de
       gefilterde snapshot; Wayback overgeslagen voor crkbo.nl/Register/*.
     local_snapshot: data/archives/tula/crkbo-register-2026-06-2026-06-21.pdf
+  - id: site-vinyasa-2026-12
+    type: website
+    url: https://www.tulayogastudios.nl/vinyasa-yoga-teacher-training
+    public_archive:
+      kind: archived
+      url: https://web.archive.org/web/20261218211035/https://www.tulayogastudios.nl/vinyasa-yoga-teacher-training
+    captured: "2026-12-18"
+    local_snapshot: data/archives/tula/site-vinyasa-2026-12-2026-12-18.pdf
+    note: >
+      Hercapture: pagina nog altijd op de editie van oktober 2025 ("This
+      training is fully booked. The next training will start in October 2026.").
+      Geen data, prijs of inschrijving voor een editie 2026 of 2027.
 
 programs:
   - id: 200-vinyasa
@@ -192,10 +204,12 @@ programs:
       - id: vinyasa-2026-10
         start: "2026-10"
         status: announced
-        source: site-vinyasa-2026-06
+        source: site-vinyasa-2026-12
         language: en
-        note: "'The next training will start in October 2026' — aangekondigd, nog geen
-          gepubliceerde datumlijst."
+        note: >
+          "The next training will start in October 2026": op 2026-12-18 staat
+          deze zin er nog, zonder datumlijst of inschrijving. Of de groep is
+          begonnen is niet vast te stellen; niet als gedraaid vastgelegd (§8).
     teachers:
       - person_id: moena-de-jong
         role: "hoofddocent / mede-ontwerper"
