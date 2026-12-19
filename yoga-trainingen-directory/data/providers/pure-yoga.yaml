@@ -63,7 +63,7 @@ legal:
     partner Pepijn van Sandijk (onderwijskundige achtergrond). Juridische naam /
     KvK niet doorzocht → legal_name onbekend.
 depth: listed
-last_verified: "2026-06-30"
+last_verified: "2026-12-19"
 sources:
   - id: site-pureteacher-2026-06
     type: website
@@ -163,7 +163,8 @@ sources:
       "Approved Training Provider" van Yoga Alliance Professionals (wereldwijd
       erkend, leden op elk continent). Na de Pureteacher 200u kan de cursist
       zich als Registered Yoga Teacher met YAP-membership registreren. Bron voor
-      de YAP-claim (los van de US Yoga Alliance).
+      de YAP-claim (los van de US Yoga Alliance). Op 2026-12-19 geeft deze URL
+      "404 - Artikel niet gevonden"; de gearchiveerde kopie blijft het bewijs.
     local_snapshot: data/archives/pure-yoga/site-accreditatie-2026-06-2026-06-30.pdf
   - id: lesdata-image-2026-06
     type: brochure
