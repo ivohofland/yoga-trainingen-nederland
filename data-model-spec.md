@@ -2,6 +2,8 @@
 
 *Follow-up to `yoga-opleidingen-directory-overwegingen.md`. This document makes the deferred decisions concrete: storage/stack, the flat-vs-entity question, the full schema with layer markings, and two example records.*
 
+**v0.16 (2026-12-19)** — Cohort `status` gains **`started`**: a source states the cohort has BEGUN and states nothing about it having been completed. Until now the enum had one word for "it exists beyond the announcement", `confirmed_ran`, rendered *"bevestigd gedraaid"* — so a training still mid-way ("De laatste vinyasa opleiding is gestart in september 2026"; "Our current cohort is still mid-journey"; "De 2026 training is al begonnen") was published as one that RAN, which no page had said. That is §8's trap one step further along: an announcement recorded as a start was already forbidden; a start recorded as a completion was not expressible as a mistake. `started` sits between the two and is evidenced the same way — a page that SAYS it began (a schedule whose dates have passed is not that page, nor is "volgeboekt": both stay `announced`). `confirmed_ran` now requires a source that the cohort was completed or held in full (graduates, certification, "afgelopen", a register entry closing it). A `started` cohort is not offered as the eerstvolgende start. When the end of a cohort is not established — two of the provider's own pages give different dates — `end` stays empty and the note carries both.
+
 **v0.15 (2026-08-04)** — §4.1b's citation form is now `[[ref:<id>]]`, MARKED — the bare-id
 form this section instructed until now (*"…zie referentie `ya-standards-2026-07`"*) is
 checked by nothing and renders as an ordinary word, indistinguishable from any other, so a
@@ -275,8 +277,8 @@ it. `applies_to` and the `note` must make the boundary explicit, with page range
 | `id` | slug | L3 | |
 | `program` | id | L3 | |
 | `start` | YYYY-MM | L3 | |
-| `end` | YYYY-MM? | L3 | |
-| `status` | enum | L3 | `announced \| confirmed_ran \| cancelled \| unknown` — **required** |
+| `end` | YYYY-MM? | L3 | empty when the sources do not establish it — never pick one of two conflicting dates (v0.16) |
+| `status` | enum | L3 | `announced \| started \| confirmed_ran \| cancelled \| unknown` — **required**. `started` = a source says it BEGAN; `confirmed_ran` = a source says it was COMPLETED (v0.16). A passed schedule or "volgeboekt" proves neither and stays `announced` |
 | `source` | Source id | L3 | **required**; `wayback` sources reconstruct history (§8) |
 | `price_at_time` | `{amount_eur, vat}`? | **L2** | **the price and VAT treatment as they stood WHEN THIS COHORT RAN.** Populated in 0 records and rendered nowhere until v0.7 — and that absence had a cost: when a training's price or VAT treatment changed between runs, the change had nowhere to live, so a second `Program` was created to hold it. Bluebirds' 2025 cohort was sold *"€3150,- Excl BTW"* on the teacher's own site; its 2026 cohort is *"0% VAT as we are CRKBO registered"* under Bluebirds BV. Two runs, two treatments — a **fact about the school**, and one the methodology's own promise of a visible change history exists to show. Record it here, with the cohort's `source`; render it on the cohort row. A price that moved is not a correction to hide — it is a finding. |
 | `lead_teachers` | string[]? | L3 | teacher stability across runs |

@@ -605,6 +605,7 @@ export const nl = {
 
   cohortStatus: {
     announced: "aangekondigd",
+    started: "gestart",
     confirmed_ran: "bevestigd gedraaid",
     cancelled: "geannuleerd",
     unknown: "status onbekend",
