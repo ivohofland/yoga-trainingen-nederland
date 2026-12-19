@@ -127,7 +127,8 @@ sources:
     type: website
     url: https://newnatureyoga.com/200-uur-yin-yoga-opleiding/
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261219102428/https://www.newnatureyoga.com/.well-known/sgcaptcha/?r=%2Fonline-yin-yoga-opleiding%2F&y=ipr:207.241.239.65:1797675867.919
     captured: "2026-12-19"
     local_snapshot: data/archives/newnature-yoga/site-yin-2026-12-2026-12-19.pdf
     note: >

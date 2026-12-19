@@ -118,7 +118,8 @@ sources:
     type: website
     url: https://poyomicenter.nl/pages/the-awakening-yoga-soul-teacher-training-retreat
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261219102521/https://poyomicenter.nl/pages/the-awakening-yoga-soul-teacher-training-retreat
     captured: "2026-12-19"
     local_snapshot: data/archives/poyomi/site-overview-2026-12-2026-12-19.pdf
     note: >
@@ -130,7 +131,8 @@ sources:
     type: website
     url: https://poyomicenter.nl/products/the-aweking-yoga-soul-teacher-training-retreat
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261219102615/https://poyomicenter.nl/products/the-aweking-yoga-soul-teacher-training-retreat
     captured: "2026-12-19"
     local_snapshot: data/archives/poyomi/site-product-2026-12-2026-12-19.pdf
     note: >

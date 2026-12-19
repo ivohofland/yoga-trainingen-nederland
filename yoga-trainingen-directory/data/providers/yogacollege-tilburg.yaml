@@ -118,7 +118,8 @@ sources:
     type: website
     url: https://yogacentrumtilburg.nl/ryt-500-allround-yogaopleiding/
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261219104935/https://yogacentrumtilburg.nl/ryt-500-allround-yogaopleiding/
     captured: "2026-12-19"
     local_snapshot: data/archives/yogacollege-tilburg/site-opleiding-2026-12-2026-12-19.pdf
     note: >
@@ -128,7 +129,8 @@ sources:
     type: website
     url: https://yogacentrumtilburg.nl/wp-content/uploads/2026/10/YCT-opleiding-2027.pdf
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261219105028/https://yogacentrumtilburg.nl/wp-content/uploads/2026/10/YCT-opleiding-2027.pdf
     captured: "2026-12-19"
     local_snapshot: data/archives/yogacollege-tilburg/planning-2027-2026-12-2026-12-19.pdf
     note: >

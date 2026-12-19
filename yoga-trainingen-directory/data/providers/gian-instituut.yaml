@@ -119,7 +119,8 @@ sources:
     type: website
     url: https://gurugian.nl/ky-teachertraining/
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261219102226/https://gurugian.nl/ky-teachertraining/
     captured: "2026-12-19"
     local_snapshot: data/archives/gian-instituut/site-ytt-2026-12-2026-12-19.pdf
     note: >

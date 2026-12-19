@@ -69,7 +69,8 @@ sources:
     type: website
     url: https://www.7yoga.nl/service-page/yoga-teacher-training-ryt-200-1
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261219101203/https://www.7yoga.nl/service-page/yoga-teacher-training-ryt-200-1
     captured: "2026-12-19"
     local_snapshot: data/archives/7-yoga-academy/site-2026-12-2026-12-19.pdf
     note: >

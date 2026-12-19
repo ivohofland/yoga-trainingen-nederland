@@ -81,7 +81,8 @@ sources:
     type: website
     url: https://yogaplace.nl/academy/opleidingen/yoga-docentenopleiding/
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261219105111/https://yogaplace.nl/academy/opleidingen/yoga-docentenopleiding/
     captured: "2026-12-19"
     local_snapshot: data/archives/yogaplace/site-2026-12-2026-12-19.pdf
     note: >

@@ -154,7 +154,8 @@ sources:
     type: website
     url: https://balanzs.nl/trainingen/200h-utrecht/
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261219101645/https://balanzs.nl/trainingen/200h-utrecht/
     captured: "2026-12-19"
     local_snapshot: data/archives/balanzs/site-utrecht-2026-12-2026-12-19.pdf
     note: >
@@ -164,7 +165,8 @@ sources:
     type: website
     url: https://balanzs.nl/trainingen/200-hour-teacher-training/
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261219101741/https://balanzs.nl/trainingen/200-hour-teacher-training/
     captured: "2026-12-19"
     local_snapshot: data/archives/balanzs/site-rotterdam-2026-12-2026-12-19.pdf
     note: >

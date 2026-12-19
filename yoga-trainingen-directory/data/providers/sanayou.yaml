@@ -125,7 +125,8 @@ sources:
     type: website
     url: https://sanayou.com/yin-yang-yoga-teacher-training-ryt200-klassikaal
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261219102953/https://sanayou.com/yin-yang-yoga-teacher-training-ryt200-klassikaal
     captured: "2026-12-19"
     local_snapshot: data/archives/sanayou/site-klassikaal-2026-12-2026-12-19.pdf
     note: >
@@ -138,7 +139,8 @@ sources:
     type: website
     url: https://sanayou.com/overzicht-online-ryt200-yoga-opleidingen
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261219103154/https://sanayou.com/overzicht-online-ryt200-yoga-opleidingen
     captured: "2026-12-19"
     local_snapshot: data/archives/sanayou/site-online-2026-12-2026-12-19.pdf
     note: >
@@ -149,7 +151,8 @@ sources:
     type: website
     url: https://sanayou.com/overzicht-ryt300-yoga-opleidingen
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261219103308/https://sanayou.com/overzicht-ryt300-yoga-opleidingen
     captured: "2026-12-19"
     local_snapshot: data/archives/sanayou/site-300-2026-12-2026-12-19.pdf
     note: "RYT300: pakketprijs Yin Mastery € 2.475,- (was € 2.250,-), \"los gekocht

@@ -105,7 +105,8 @@ sources:
     type: website
     url: https://www.druyogaopleiding.nl
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261219101957/https://www.druyogaopleiding.nl/
     captured: "2026-12-19"
     local_snapshot: data/archives/dru-yoga/site-2026-12-2026-12-19.pdf
     note: >
@@ -116,7 +117,8 @@ sources:
     type: website
     url: https://drunetherlands.plugandpay.nl/checkout/dydo2027-aanbetaling
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261219102033/https://drunetherlands.plugandpay.nl/checkout/dydo2027-aanbetaling
     captured: "2026-12-19"
     local_snapshot: data/archives/dru-yoga/checkout-2026-12-2026-12-19.pdf
     note: >

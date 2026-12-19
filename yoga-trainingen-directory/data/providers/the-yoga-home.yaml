@@ -108,7 +108,8 @@ sources:
     type: website
     url: https://www.theyogahome.nl/teacher-training-bhakti-vinyasa-26/
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261219103417/https://www.theyogahome.nl/teacher-training-bhakti-vinyasa-26/
     captured: "2026-12-19"
     local_snapshot: data/archives/the-yoga-home/site-tt-2026-12-2026-12-19.pdf
     note: >

@@ -86,7 +86,8 @@ sources:
     type: website
     url: https://neoyogatrainingen.nl/yoga-teacher-training/
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261219102308/https://neoyogatrainingen.nl/yoga-teacher-training/
     captured: "2026-12-19"
     local_snapshot: data/archives/neo-yoga-delft/site-2026-12-2026-12-19.pdf
     note: >

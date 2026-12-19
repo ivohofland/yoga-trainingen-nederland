@@ -38,7 +38,8 @@ sources:
     type: website
     url: https://criticalalignment.nl/lerarenopleiding/yoga-lerarenopleiding/
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261219101538/https://criticalalignment.nl/lerarenopleiding/yoga-lerarenopleiding/
     captured: "2026-12-19"
     local_snapshot: data/archives/critical-alignment/site-2026-12-2026-12-19.pdf
     note: >

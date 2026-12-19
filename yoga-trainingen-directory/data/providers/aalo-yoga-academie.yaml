@@ -79,7 +79,8 @@ sources:
     type: website
     url: https://www.aalo.nl/yoga-academie/yin-yang-yoga-teacher-training-ryt-200/
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261219101245/https://www.aalo.nl/yoga-academie/yin-yang-yoga-teacher-training-ryt-200/
     captured: "2026-12-19"
     local_snapshot: data/archives/aalo-yoga-academie/site-yin-yang-2026-12-2026-12-19.pdf
     note: >
@@ -90,7 +91,8 @@ sources:
     type: website
     url: https://www.aalo.nl/yoga-academie/yin-yoga-teacher-training-ryt-200/
     public_archive:
-      kind: not_yet
+      kind: archived
+      url: https://web.archive.org/web/20261219101326/https://www.aalo.nl/yoga-academie/yin-yoga-teacher-training-ryt-200/
     captured: "2026-12-19"
     local_snapshot: data/archives/aalo-yoga-academie/site-yin-2026-12-2026-12-19.pdf
     note: >
