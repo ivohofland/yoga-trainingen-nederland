@@ -44,7 +44,7 @@ founded_year:
   source: ya-register-2026-06
   note: "YA-RYS sinds dec 2019."
 depth: listed
-last_verified: "2026-06-25"
+last_verified: "2026-12-19"
 sources:
   - id: site-2026-06
     type: website
@@ -96,6 +96,17 @@ sources:
       zonder permalink; bewijs is de gefilterde snapshot; Wayback overgeslagen
       voor crkbo.nl/Register/*.
     local_snapshot: data/archives/yoga-spot-amsterdam/crkbo-register-2026-06-2026-06-27.pdf
+  - id: site-2026-12
+    type: website
+    url: https://yogaspot.nl/hatha-yoga-teacher-training/
+    public_archive:
+      kind: not_yet
+    captured: "2026-12-19"
+    local_snapshot: data/archives/yoga-spot-amsterdam/site-2026-12-2026-12-19.pdf
+    note: >
+      Editie 2027-2028: 8 oktober 2027 t/m retraite 29 mei - 2 juni 2028. "De
+      prijs voor deze opleiding is €3150,=, inclusief een 5-daagse retreat in
+      Winterswijk. Wekelijkse lessen niet inbegrepen." "vrij van BTW".
 
 programs:
   - id: 200-hatha-flow
@@ -136,12 +147,15 @@ programs:
           Ervaringseis, geen aankoop — en let op: de school verleent expliciet
           "geen vrijstellingen", dus de eis is hard.
     price:
-      amount_eur: 2950
+      amount_eur: 3150
       vat: exempt_crkbo
       published: yes
-      includes: "3-daags retreat in Winterswijk"
-      note: "€2950, incl. 3-daags retreat. EXPLICIET 'vrij van BTW' (CRKBO)."
-      source: site-2026-06
+      includes: "5-daagse retreat in Winterswijk"
+      excludes: "wekelijkse lessen"
+      note: >
+        EXPLICIET "vrij van BTW" (CRKBO). PRIJS BEWOGEN: de editie 2025-2026
+        kostte €2950, met een 3-daagse retreat.
+      source: site-2026-12
     hours_claimed:
       total: 200
       contact: null
@@ -173,9 +187,21 @@ programs:
         status: confirmed_ran
         source: site-2026-06
         language: nl
-        note: "Start 10 okt 2025; 11 weekenden t/m examens + retreat 26-29 mei 2026
-          (Winterswijk); reserveweekend 11 jul 2026 voor herexamens. Geen
-          nieuwer cohort aangekondigd op de pagina."
+        note: >
+          Start 10 okt 2025; 11 weekenden t/m examens + retreat 26-29 mei 2026
+          (Winterswijk); reserveweekend 11 jul 2026 voor herexamens.
+        price_at_time:
+          amount_eur: 2950
+          vat: exempt_crkbo
+      - id: hatha-2027-10
+        start: "2027-10"
+        end: "2028-06"
+        status: announced
+        source: site-2026-12
+        language: nl
+        note: >
+          11 weekenden van 8-9 oktober 2027 t/m 12-13 mei 2028, retraite 29 mei
+          - 2 juni 2028; reserveweekend 24 juni 2028.
     teachers:
       - person_id: margriet-verhagen
         role: "hoofddocent"
