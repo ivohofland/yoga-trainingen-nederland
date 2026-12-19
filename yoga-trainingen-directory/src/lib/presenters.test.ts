@@ -722,8 +722,13 @@ test("STATS: the freshness line never dates the corpus by its freshest record", 
   // were jun 2026 and two were jul. One re-verification next year would have
   // re-dated all 48. The stat now carries BOTH ends, and the oldest — the floor
   // every record clears — is the one that anchors the line.
-  const stats = datasetStats(providers);
-  const all = providers.map((p) => p.last_verified).sort();
+  //
+  // ONE RECORD IS MADE OLDER HERE. On 2026-12-19 the whole corpus had been re-verified within
+  // one month, so the live data no longer spans two — good news that would have turned this
+  // build red. The rule must hold for the next partial round, so the span is constructed.
+  const corpus = [{ ...providers[0], last_verified: "2020-01-15" }, ...providers.slice(1)];
+  const stats = datasetStats(corpus);
+  const all = corpus.map((p) => p.last_verified).sort();
   assert.ok(stats.verified, "the corpus is not empty, so it has a window");
   assert.equal(stats.verified.oldest, all[0], "the oldest verification is not the oldest in the data");
   assert.equal(stats.verified.newest, all.at(-1), "the newest verification is not the newest in the data");

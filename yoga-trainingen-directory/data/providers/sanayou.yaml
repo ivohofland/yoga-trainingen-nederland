@@ -250,7 +250,7 @@ programs:
       - id: klassikaal-2026-09
         start: "2026-09"
         end: "2027-06"
-        status: confirmed_ran
+        status: started
         source: site-klassikaal-2026-12
         language: nl
         note: >

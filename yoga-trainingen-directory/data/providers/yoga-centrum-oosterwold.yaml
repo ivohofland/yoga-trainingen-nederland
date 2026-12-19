@@ -282,16 +282,16 @@ programs:
     cohorts:
       - id: yin-2026-11
         start: "2026-11"
-        end: "2027-05"
         status: announced
         source: site-yin-2026-12
         language: nl
         note: >
           Start 1 november 2026; zondagen, een intensive 3-9 januari,
           stilteweekend 27-29 maart en weekenden 10-11 en 24-25 april 2027,
-          "evtl 2 mei als examendag". Het YA-register noemde in juni een einde
-          op 25 juli 2027. Niet als gedraaid vastgelegd: wij vonden geen pagina
-          die zegt dat deze editie heeft plaatsgevonden (§8).
+          "evtl 2 mei als examendag" (site). Het YA-register noemde in juni een
+          einde op 25 juli 2027. Twee bronnen, twee einddata: het einde blijft
+          daarom leeg (v0.16). Niet als gestart vastgelegd: wij vonden geen
+          pagina die zegt dat de groep is begonnen (§8).
     teachers:
       - person_id: petra-meirink
         role: "lead teacher (practice, didactiek, filosofie, westerse anatomie)"

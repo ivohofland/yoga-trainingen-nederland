@@ -184,12 +184,15 @@ programs:
       - id: hatha-2025-10
         start: "2025-10"
         end: "2026-05"
-        status: confirmed_ran
+        status: announced
         source: site-2026-06
         language: nl
         note: >
-          Start 10 okt 2025; 11 weekenden t/m examens + retreat 26-29 mei 2026
-          (Winterswijk); reserveweekend 11 jul 2026 voor herexamens.
+          Aangekondigd: start 10 okt 2025; 11 weekenden t/m examens + retreat
+          26-29 mei 2026 (Winterswijk); reserveweekend 11 jul 2026 voor
+          herexamens. De bron toont alleen het schema. Een verstreken schema
+          bewijst niet dat de groep is begonnen of afgerond (v0.16); eerder
+          stond hier ten onrechte "bevestigd gedraaid".
         price_at_time:
           amount_eur: 2950
           vat: exempt_crkbo
