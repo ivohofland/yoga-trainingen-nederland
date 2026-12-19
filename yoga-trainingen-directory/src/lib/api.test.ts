@@ -153,11 +153,11 @@ test("API: the exported total_price is OUR arithmetic, flagged as ours, and neve
   assert.match(sum, /1\.305/);
 
   // …and on a school that publishes a whole-course price, the total IS theirs. Wahé states
-  // € 2.495 on the page we cite; relabelling it `derived: true` is the same falsehood
+  // € 2.750 on the page we cite; relabelling it `derived: true` is the same falsehood
   // pointing the other way, and no smaller.
   const wahe = PAYLOAD.providers.find((p) => p.id === "wahe")!;
   const vinyasa = wahe.programs.find((p) => p.id === "200-vinyasa-ayurveda")!;
-  assert.deepEqual(vinyasa.derived.total_price, { kind: "published", value: 2495 });
+  assert.deepEqual(vinyasa.derived.total_price, { kind: "published", value: 2750 });
   // NO `working` KEY AT ALL — not `working: null`, no key. The key set IS the claim, and a
   // consumer holding this object cannot be told that our arithmetic produced it.
   assert.ok(!("working" in vinyasa.derived.total_price),
@@ -165,20 +165,20 @@ test("API: the exported total_price is OUR arithmetic, flagged as ours, and neve
 });
 
 test("API: the exported total_path_cost is what it costs to QUALIFY — and it is always ours", () => {
-  // A consumer that bands or ranks on `total_price` publishes € 4.590 for a training you
+  // A consumer that bands or ranks on `total_price` publishes € 4.770 for a training you
   // cannot enrol in without first buying a € 1.590 one. The rule that fixes that (v0.9) must
   // be reachable by anyone holding nothing but this JSON file — the same reason `price_state`
   // and `total_hours` ship here at all.
   const enschede = PAYLOAD.providers.find((p) => p.id === "de-yogaschool-enschede")!;
   const docent = enschede.programs.find((p) => p.id === "docentenopleiding-raja")!;
-  assert.equal(docent.derived.total_price.value, 4590, "guard: the course itself");
-  assert.equal(docent.derived.total_path_cost.value, 6180, "…and € 1.590 more to be allowed to start it");
+  assert.equal(docent.derived.total_price.value, 4770, "guard: the course itself");
+  assert.equal(docent.derived.total_path_cost.value, 6360, "…and € 1.590 more to be allowed to start it");
   assert.equal(docent.derived.total_path_cost.kind, "computed",
-    "the PATH is never the school's own figure, even where the course price is — € 6.180 is on no page of theirs");
+    "the PATH is never the school's own figure, even where the course price is — € 6.360 is on no page of theirs");
   assert.match(ourWorking(docent.derived.total_path_cost) ?? "", /Basisopleiding/);
 
   const meester = enschede.programs.find((p) => p.id === "meesteropleiding-raja")!;
-  assert.equal(meester.derived.total_path_cost.value, 10770, "three links: Basis → Docenten → Meester");
+  assert.equal(meester.derived.total_path_cost.value, 11130, "three links: Basis → Docenten → Meester");
 
   // Where nothing must be bought first it EQUALS total_price — so a consumer that always
   // reads the path cost is never worse off, and is protected on the gated ones.
@@ -193,7 +193,7 @@ test("API: the exported total_path_cost is what it costs to QUALIFY — and it i
   // And, like every derived value: nowhere in data/ (§6).
   const yaml = fs.readFileSync(path.join(process.cwd(), "data/providers/de-yogaschool-enschede.yaml"), "utf8");
   assert.ok(!/^\s*total_path_cost\s*:/m.test(yaml), "a derived field found a home in the data");
-  assert.ok(!/6180|6\.180/.test(yaml), "€ 6.180 is stored in the record — it is our sum, not a fact we hold");
+  assert.ok(!/6360|6\.360/.test(yaml), "€ 6.360 is stored in the record — it is our sum, not a fact we hold");
 });
 
 test("API: the exported total_hours says whose figure it is — ours or the school's", () => {

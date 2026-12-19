@@ -355,8 +355,24 @@ function priceDisplay(provider: Provider, program: Program): string | null {
   // actually publish. The suffix is the whole difference between the two.
   const amount = p.period === "total" ? money : nl.pricePerPeriod(money, nl.pricePeriod[p.period]);
   const base = `${amount} · ${nl.vat[p.vat]}`;
-  const extra = p.variants?.length ? ` · ${nl.priceVariants(p.variants.length + 1)}` : "";
+  const n = priceVariantCount(p.amount_eur, p.variants);
+  const extra = n > 1 ? ` · ${nl.priceVariants(n)}` : "";
   return base + extra;
+}
+
+/**
+ * How many tariffs the provider publishes: the base price plus its variants — but the
+ * base only ONCE. Records list `variants` two ways: as the alternatives to the base
+ * (Balanzs' module prices beside its 200u price) or as the full tariff table with the
+ * base among them (Arhanta's slaapzaal, Heart of Connection's "regulier"). Counting
+ * `variants.length + 1` for both told readers a school with two prices publishes three.
+ */
+export function priceVariantCount(
+  base: number,
+  variants: readonly { amount_eur: number }[] | undefined,
+): number {
+  if (!variants?.length) return 1;
+  return variants.length + (variants.some((v) => v.amount_eur === base) ? 0 : 1);
 }
 
 /**
@@ -433,7 +449,8 @@ function pphCaveatFor(provider: Provider, program: Program, state: Quad): string
 function nextCohort(program: Program, now: Date): NextCohort | null {
   const currentYm = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, "0")}`;
   const upcoming = (program.cohorts ?? [])
-    .filter((c) => c.status !== "cancelled" && c.start.slice(0, 7) >= currentYm)
+    // A cancelled cohort will not run; a started one can no longer be joined (v0.16).
+    .filter((c) => c.status !== "cancelled" && c.status !== "started" && c.start.slice(0, 7) >= currentYm)
     .sort((a, b) => a.start.localeCompare(b.start));
   const c = upcoming[0];
   if (!c) return null;

@@ -32,7 +32,7 @@ registrations:
       YA-directory-enumeratie. Beide niveaus worden ook daadwerkelijk
       aangeboden.
 depth: listed
-last_verified: "2026-06-20"
+last_verified: "2026-12-18"
 sources:
   - id: site-basis-2026-06
     type: website
@@ -88,11 +88,36 @@ sources:
       Groningen". Register zonder permalink; bewijs is de gefilterde snapshot;
       Wayback overgeslagen voor crkbo.nl/Register/*.
     local_snapshot: data/archives/open-yoga/crkbo-register-2026-06-2026-06-20.pdf
+  - id: site-basis-2026-12
+    type: website
+    url: https://openyoga.nl/basis-yoga-opleiding/
+    public_archive:
+      kind: archived
+      url: https://web.archive.org/web/20261218212527/https://openyoga.nl/basis-yoga-opleiding/
+    captured: "2026-12-18"
+    local_snapshot: data/archives/open-yoga/site-basis-2026-12-2026-12-18.pdf
+    note: >
+      De Nederlandstalige pagina zegt nu: "In 2027 komt er geen Nederlandse
+      versie van de Basis Yoga Opleiding. Onze originele Engelstalige
+      Fundamental Teacher Training start in februari 2027." De prijs van 2026
+      (€2890) staat er "ter referentie (deze prijzen zijn niet meer geldig voor
+      komende trainingen)".
+  - id: site-fundamental-2026-12
+    type: website
+    url: https://openyoga.nl/fundamental-yoga-teacher-training/
+    public_archive:
+      kind: archived
+      url: https://web.archive.org/web/20261218214559/https://openyoga.nl/fundamental-yoga-teacher-training/
+    captured: "2026-12-18"
+    local_snapshot: data/archives/open-yoga/site-fundamental-2026-12-2026-12-18.pdf
+    note: >
+      Engelstalige 200hr Fundamental Teacher Training 2027: €2990 incl. €175
+      application fee, data 5 feb - 4 jul 2027, lestijden. Geen btw-vermelding.
 
 programs:
   - id: 200-basis
     name: "Basis Yoga Opleiding (200u) / Fundamental Teacher Training"
-    url: https://openyoga.nl/basis-yoga-opleiding/
+    url: https://openyoga.nl/fundamental-yoga-teacher-training/
     format_label: "200"
     style_claimed: "Algemene 200u-basis: functioneel uitgevoerde asana, functionele
       anatomie (botten/spieren), meditatie, pranayama, lesgeven & sequencing,
@@ -109,19 +134,23 @@ programs:
       mode: in_person
       structure: weekends
       duration_months_min: 4
-      language: nl
+      language: mixed
     prerequisites_claimed: "voor iedereen; geen vooropleiding (zowel aankomend
       docent als verdieping eigen practice)"
     price:
-      amount_eur: 2890
+      amount_eur: 2990
       vat: unknown
       published: yes
-      includes: "€175 inschrijfkosten; gratis lessen bij Open Yoga + 10% korting op
-        workshops tijdens de opleiding"
-      excludes: "boeken (±€125)"
-      note: "€2890 incl. €175 inschrijfkosten; termijnbetaling mogelijk. Geen
-        btw-vermelding → vat unknown (§4.11), ondanks CRKBO."
-      source: site-basis-2026-06
+      includes: >
+        €175 application fee; alle eigen trainingsmanuals; gratis lessen bij
+        Open Yoga + 10% korting op workshops tijdens de opleiding
+      excludes: "één verplicht boek (± €30)"
+      note: >
+        Prijs van de Engelstalige editie 2027; termijnbetaling mogelijk. PRIJS
+        BEWOGEN: de Nederlandstalige editie van 2026 kostte €2890 (boeken ± €125
+        niet inbegrepen), en de school noemt die prijs zelf niet meer geldig.
+        Geen btw-vermelding → vat unknown (§4.11), ondanks CRKBO.
+      source: site-fundamental-2026-12
     hours_claimed:
       total: 200
       contact: null
@@ -129,13 +158,12 @@ programs:
       supervised_teaching_practice: null
       breakdown_published: not_published
       contact_published: not_published
-      source: site-basis-2026-06
+      source: site-fundamental-2026-12
       note: >
-        200u over 8 trainingsweekenden (vr/za/zo 09:00-17:00, jun-sep 2026).
-        Functionele anatomie is een kernonderdeel. Lesgeven is onderdeel maar
-        niet als geïsoleerd uren-/lespraktijk-urental gepubliceerd. NB: ook een
-        Engelstalige variant ('Fundamental Teacher Training', zie
-        site-fundamental).
+        Editie 2027: zes weekenden (vr 17:00-21:00, za en zo 09:00-17:00) en
+        twee vijfdaagse blokken (wo-zo 09:00-17:00). Functionele anatomie is een
+        kernonderdeel. Lesgeven is onderdeel, maar niet als afzonderlijk urental
+        gepubliceerd.
     assessment_described:
       exists: not_published
       quote: "De diploma uitreiking is op 27 september."
@@ -151,7 +179,27 @@ programs:
         source: site-basis-2026-06
         language: nl
         lead_teachers: [ "Dieuwertje Homan", "Esther van der Hoef", "Sarah van der Sman" ]
-        note: "Start 5-6-7 jun 2026, 8 weekenden, diploma-uitreiking 27 sep 2026."
+        note: >
+          Nederlandstalige editie: start 5-6-7 jun 2026, 8 weekenden,
+          diploma-uitreiking 27 sep 2026. Stand 2026-12-18: "De aanmeldingen
+          voor de editie van 2026 zijn gesloten." Niet als gedraaid vastgelegd:
+          wij vonden geen pagina die zegt dat deze editie heeft plaatsgevonden
+          (§8).
+        price_at_time:
+          amount_eur: 2890
+          vat: unknown
+      - id: fundamental-2027-02
+        start: "2027-02"
+        end: "2027-07"
+        status: announced
+        source: site-fundamental-2026-12
+        language: en
+        lead_teachers:
+          - Dieuwertje Homan
+          - Esther van der Hoef
+        note: >
+          5 feb - 4 jul 2027, Engelstalig. In 2027 is er geen Nederlandstalige
+          editie (site-basis-2026-12).
 
   - id: 300-advanced
     name: "Advanced Teacher Training (300hr) — Continuing Education"

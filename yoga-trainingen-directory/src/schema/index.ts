@@ -266,8 +266,10 @@ export const Cohort = strictObject({
   program: slug.optional(), // redundant when nested, kept for cross-checking
   start: YearMonth,
   end: YearMonth.optional(),
-  /** REQUIRED: an advertised cohort recorded as if it ran is the trap (§8). */
-  status: z.enum(["announced", "confirmed_ran", "cancelled", "unknown"]),
+  /** REQUIRED: an advertised cohort recorded as if it ran is the trap (§8).
+   *  `started` (v0.16) = a source says it BEGAN; `confirmed_ran` = a source says it
+   *  was COMPLETED. A start recorded as a completion is the same trap, one step on. */
+  status: z.enum(["announced", "started", "confirmed_ran", "cancelled", "unknown"]),
   /** REQUIRED: the source makes the difference between claim and fact. */
   source: z.string(),
   price_at_time: z

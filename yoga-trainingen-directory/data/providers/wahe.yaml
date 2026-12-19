@@ -54,7 +54,7 @@ founded_year:
   source: ya-register-2026-06
   note: "YA-RYS (200 + 500) sinds mei 2024; Gitty de Gier YA-docent sinds sep 2023."
 depth: listed
-last_verified: "2026-06-28"
+last_verified: "2026-12-18"
 sources:
   - id: ya-register-2026-06
     type: register
@@ -186,6 +186,53 @@ sources:
       prijspresentatie-observatie bij Wahé (geen juridisch oordeel van deze
       gids).
     local_snapshot: data/archives/wahe/acm-consumentenprijs-2026-06-28.pdf
+  - id: site-vinyasa200-2026-12
+    type: website
+    url: https://wahe-by-gitty.nl/vinyasa-flow-yoga-opleiding/
+    public_archive:
+      kind: archived
+      url: https://web.archive.org/web/20261218213144/https://wahe-by-gitty.nl/vinyasa-flow-yoga-opleiding/
+    captured: "2026-12-18"
+    local_snapshot: data/archives/wahe/site-vinyasa200-2026-12-2026-12-18.pdf
+    note: >
+      200u Vinyasa: "Opleiding 2027 / 2028 is nu open voor aanmelding", data 24
+      sep 2027 - 8 apr 2028, "Investering excl. btw: € 2.750,-". "De opleiding
+      die start in 2026 is helemaal volgeboekt." De bloklijst begint bij blok 2
+      en telt tien blokken, terwijl de pagina 22 dagen noemt.
+  - id: site-yin150-2026-12
+    type: website
+    url: https://wahe-by-gitty.nl/lunar-flow-yin-pad/
+    public_archive:
+      kind: archived
+      url: https://web.archive.org/web/20261218213225/https://wahe-by-gitty.nl/lunar-flow-yin-pad/
+    captured: "2026-12-18"
+    local_snapshot: data/archives/wahe/site-yin150-2026-12-2026-12-18.pdf
+    note: >
+      150u Yin/Lunar: edities 2026-2027 ("volgeboekt") en 2027-2028 met
+      volledige data; "Investering excl. btw: € 2.450,-".
+  - id: site-restorative100-2026-12
+    type: website
+    url: https://wahe-by-gitty.nl/restorative-yoga-opleiding/
+    public_archive:
+      kind: archived
+      url: https://web.archive.org/web/20261218213327/https://wahe-by-gitty.nl/restorative-yoga-opleiding/
+    captured: "2026-12-18"
+    local_snapshot: data/archives/wahe/site-restorative100-2026-12-2026-12-18.pdf
+    note: >
+      100u Restorative: editie 2027-2028 met data; 2026-2027 "helemaal
+      volgeboekt"; "Investering excl. btw: € 1.495,-" (ongewijzigd).
+  - id: site-overview-2026-12
+    type: website
+    url: https://wahe-by-gitty.nl/overzicht-yoga-opleidingen/
+    public_archive:
+      kind: archived
+      url: https://web.archive.org/web/20261218213405/https://wahe-by-gitty.nl/overzicht-yoga-opleidingen/
+    captured: "2026-12-18"
+    local_snapshot: data/archives/wahe/site-overview-2026-12-2026-12-18.pdf
+    note: >
+      Opleidingsoverzicht. TWEE PAGINA'S, TWEE DATA: hier start de 150u
+      Yin/Lunar op 29 september 2027, op de eigen opleidingspagina op 29 oktober
+      2027.
 
 modules:
   # De vier onderdelen van de gestapelde 500-uursroute, zoals de school ze zelf
@@ -199,7 +246,7 @@ modules:
     hours: { total: 200 }
     type: core_pedagogy
     sold_separately: yes
-    price: { amount_eur: 2495, vat: excl, source: site-vinyasa200-2026-06 }
+    price: { amount_eur: 2750, vat: excl, source: site-vinyasa200-2026-12 }
     note: >
       "De basis van de opleiding is de 200-uurs Vinyasa Teacher Training." Eigen
       opleidingspagina met data en inschrijving; ook los te volgen. Zie
@@ -212,15 +259,19 @@ modules:
     sold_separately: yes
     note: >
       Eén van de drie verdiepingsmodules die samen de 300 uur vormen. Eigen
-      opleidingspagina met data; prijs niet gepubliceerd. Zie programma
+      opleidingspagina met data; prijs €2450 excl. btw. Zie programma
       150-yin-lunar.
+    price:
+      amount_eur: 2450
+      vat: excl
+      source: site-yin150-2026-12
   - id: restorative-100
     name: "100 uur Restorative Yoga (verdiepingsmodule)"
     url: https://wahe-by-gitty.nl/restorative-yoga-opleiding/
     hours: { total: 100 }
     type: specialization
     sold_separately: yes
-    price: { amount_eur: 1495, vat: excl, source: site-restorative100-2026-06 }
+    price: { amount_eur: 1495, vat: excl, source: site-restorative100-2026-12 }
     note: >
       Eén van de drie verdiepingsmodules die samen de 300 uur vormen. Eigen
       opleidingspagina met data en inschrijving. Zie programma
@@ -266,24 +317,25 @@ programs:
       aankomend docenten ('Yoga is voor iedereen, ook als je geen les wilt
       geven')."
     price:
-      amount_eur: 2495
+      amount_eur: 2750
       vat: excl
       published: yes
       includes: "contacturen + uitgebreide online ondersteuning + theorie-/werkboek"
       note: >
-        €2495 excl. btw (€500 aanbetaling; gespreide betaling bespreekbaar).
+        €2750 excl. btw voor 2027-2028 (€500 aanbetaling; gespreide betaling
+        bespreekbaar). PRIJS BEWOGEN: voor 2026-2027 was het €2495 excl. btw.
         "Excl. btw" → er wordt btw geheven (geen CRKBO-vrijstelling waargenomen;
         zie crkbo). OPVALLEND/SIGNAAL (geen juridisch oordeel): de prijs wordt
         consument-gericht als "excl. btw" gecommuniceerd, terwijl de ACM-regel
         is dat prijzen aan consumenten ALTIJD incl. btw getoond moeten worden —
         alleen een uitsluitend/ onmiskenbaar B2B-aanbod mag excl. btw (zie bron
         acm-consumentenprijs). De feitelijke prijs voor een consument is dus
-        ~€3019 (incl. 21% btw). Mogelijke B2B-redenering (afgestudeerden worden
+        ~€3328 (incl. 21% btw). Mogelijke B2B-redenering (afgestudeerden worden
         zzp-yogadocent) weegt zwak: de opleiding wordt expliciet óók aan
         niet-lesgevers / "eigen verdieping" aangeboden ("Yoga is voor iedereen,
         ook als je geen les wilt geven"), dus geen "uitsluitend/onmiskenbaar"
         B2B-aanbod.
-      source: site-vinyasa200-2026-06
+      source: site-vinyasa200-2026-12
     hours_claimed:
       total: 200
       contact: null
@@ -319,8 +371,22 @@ programs:
         lead_teachers: [ gitty-de-gier ]
         note: >
           11 blokken: 11-12 sep 2026 (openingsceremonie) t/m 28-29 mei 2027
-          (closing). "Was vol, maar door verschuiving 1 plek vrij." Daarnaast
-          een start-2027-cohort (datum nog onbekend, wachtlijst open).
+          (closing). Stand 2026-12-18: "De opleiding die start in 2026 is
+          helemaal volgeboekt." Volgeboekt is niet hetzelfde als gestart; niet
+          als gedraaid vastgelegd (§8).
+        price_at_time:
+          amount_eur: 2495
+          vat: excl
+      - id: vinyasa-2027-09
+        start: "2027-09"
+        end: "2028-04"
+        status: announced
+        source: site-vinyasa200-2026-12
+        language: nl
+        lead_teachers:
+          - gitty-de-gier
+        note: "24-25 sep 2027 (openingsceremonie) t/m 7-8 apr 2028 (closing), tien
+          gepubliceerde blokken."
     teachers:
       - person_id: gitty-de-gier
         role: "lead teacher / oprichter"
@@ -346,12 +412,16 @@ programs:
       language: nl
     prerequisites_claimed: "voor eigen verdieping én aankomend docenten."
     price:
-      amount_eur: null
+      amount_eur: 2450
       vat: excl
-      published: not_published
-      note: "Prijs niet op de pagina vermeld; overige Wahé-opleidingen prijzen 'excl.
-        btw'."
-      source: site-yin150-2026-06
+      published: yes
+      note: >
+        €2450 excl. btw. CORRECTIE: dit record zei dat de prijs niet
+        gepubliceerd was, maar de capture van juni 2026 vermeldt al "Investering
+        excl. btw: € 2.200,-" (site-yin150-2026-06). Wij hadden die regel
+        gemist. PRIJS BEWOGEN: van €2200 naar €2450. Zelfde excl-btw-presentatie
+        als de 200u; zie de ACM-observatie daar.
+      source: site-yin150-2026-12
     hours_claimed:
       total: 150
       contact: null
@@ -371,11 +441,27 @@ programs:
       - id: yin-2026-11
         start: "2026-11"
         status: announced
-        source: site-yin150-2026-06
+        source: site-yin150-2026-12
         language: nl
         lead_teachers: [ gitty-de-gier ]
-        note: "Start 6 nov 2026 (volgeboekt; wachtlijst). Eerdere start 6 feb 2026
-          (vol)."
+        note: >
+          8 blokken: 6-7 nov 2026 t/m 21-22 mei 2027; "volgeboekt". Volgeboekt
+          is niet hetzelfde als gestart; niet als gedraaid vastgelegd (§8).
+        end: "2027-05"
+        price_at_time:
+          amount_eur: 2200
+          vat: excl
+      - id: yin-2027-10
+        start: "2027-10"
+        end: "2028-04"
+        status: announced
+        source: site-yin150-2026-12
+        language: nl
+        lead_teachers:
+          - gitty-de-gier
+        note: >
+          8 blokken: 29-30 okt 2027 t/m 31 mrt-1 apr 2028. Het overzicht
+          (site-overview-2026-12) noemt als start 29 september 2027.
     teachers:
       - person_id: gitty-de-gier
         role: "lead teacher / oprichter"
@@ -410,7 +496,7 @@ programs:
       note: "€1495 excl. btw (~€1809 incl. 21% btw); €250 aanbetaling. Zelfde
         excl-btw-presentatie als de 200u — zie de ACM-observatie daar +
         acm-consumentenprijs."
-      source: site-restorative100-2026-06
+      source: site-restorative100-2026-12
     hours_claimed:
       total: 100
       contact: null
@@ -433,8 +519,19 @@ programs:
         source: site-restorative100-2026-06
         language: nl
         lead_teachers: [ gitty-de-gier ]
-        note: "4 weekenden: 13-14 nov, 4-5 dec 2026, 15-16 jan, 5-6 feb 2027 (nog 1
-          plek)."
+        note: >
+          4 weekenden: 13-14 nov, 4-5 dec 2026, 15-16 jan, 5-6 feb 2027. Stand
+          2026-12-18: "helemaal volgeboekt". Volgeboekt is niet hetzelfde als
+          gestart; niet als gedraaid vastgelegd (§8).
+      - id: restorative-2027-11
+        start: "2027-11"
+        end: "2028-01"
+        status: announced
+        source: site-restorative100-2026-12
+        language: nl
+        lead_teachers:
+          - gitty-de-gier
+        note: "4 blokken: 5-6 nov, 3-4 dec 2027, 7-8 jan, 28-29 jan 2028."
     teachers:
       - person_id: gitty-de-gier
         role: "lead teacher / oprichter"
@@ -475,11 +572,11 @@ programs:
       published: not_published
       note: >
         Geen totaalbedrag voor de route gepubliceerd; de losse opleidingen zijn
-        wel geprijsd (200u €2495, 100u €1495, beide excl. btw; 150u geen prijs).
-        vat = unknown (§4.11): de routepagina noemt geen btw, en een
-        btw-behandeling wordt waargenomen of is niet bekend — de excl-btw van de
-        losse opleidingen is een feit óver die opleidingen, niet over deze
-        route.
+        wel geprijsd (200u €2750, 150u €2450, 100u €1495, alle excl. btw; de
+        50-uursmodule heeft geen prijs). vat = unknown (§4.11): de routepagina
+        noemt geen btw, en een btw-behandeling wordt waargenomen of is niet
+        bekend — de excl-btw van de losse opleidingen is een feit óver die
+        opleidingen, niet over deze route.
       source: site-yoga-alliance-2026-07
     hours_claimed:
       total: 500

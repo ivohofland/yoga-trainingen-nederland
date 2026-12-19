@@ -50,7 +50,7 @@ founded_year:
   note: "YA-RYS sinds okt 2024; eerste YTT-cohort jan 2025 (per afgestudeerden-
     testimonials). Het YogaEasy-platform zelf bestaat langer."
 depth: listed
-last_verified: "2026-06-28"
+last_verified: "2026-12-18"
 sources:
   - id: ya-register-2026-06
     type: register
@@ -95,8 +95,10 @@ sources:
       kind: archived
       url: https://web.archive.org/web/20260628151316/https://www.yogaeasy.com/wp-content/uploads/2026/06/October-2026_-Live-sessions-schedule.pdf
     captured: "2026-06"
-    note: "Downloadbare 'October 2026 — Live sessions schedule' (weekschema live
-      sessies + rustweken). Niet machine-gelezen; pointer."
+    note: >
+      Downloadbare "October 2026 — Live sessions schedule": live sessies op
+      donderdag vanaf 18:00 CET, eerste 15 oktober 2026, laatste 6 mei 2027, met
+      rustweken.
     local_snapshot: data/archives/yogaeasy/pdf-schedule-2026-06-2026-06-28.pdf
   - id: crkbo-register-2026-06
     type: register
@@ -112,6 +114,17 @@ sources:
       in het Instellingenregister (2026-06-28). Gefilterde (lege) snapshots zijn
       het bewijs; Wayback overgeslagen voor crkbo.nl/Register/*.
     local_snapshot: data/archives/yogaeasy/crkbo-register-2026-06-2026-06-28.pdf
+  - id: site-academy-tt-2026-12
+    type: website
+    url: https://studio.yogaeasy.com/pages/academy-tt
+    public_archive:
+      kind: archived
+      url: https://web.archive.org/web/20261218214025/https://studio.yogaeasy.com/pages/academy-tt
+    captured: "2026-12-18"
+    local_snapshot: data/archives/yogaeasy/site-academy-tt-2026-12-2026-12-18.pdf
+    note: >
+      Hercapture: nog steeds "Starting October 2026", €2500 en een
+      inschrijfknop. Geen volgende startdatum.
 
 programs:
   - id: 200-hatha-vinyasa
@@ -209,10 +222,14 @@ programs:
       - id: ytt-2026-10
         start: "2026-10"
         status: announced
-        source: site-academy-tt-2026-06
+        source: pdf-schedule-2026-06
         language: en
-        note: "Volgende cohort, start oktober 2026 (live sessies do 18:00 CET; zie
-          schedule-PDF)."
+        note: >
+          Live sessies van 15 oktober 2026 t/m 6 mei 2027 volgens het schema.
+          Stand 2026-12-18: de opleidingspagina kondigt deze start nog aan als
+          toekomstig. Niet als gedraaid vastgelegd: wij vonden geen pagina die
+          zegt dat deze editie heeft plaatsgevonden (§8).
+        end: "2027-05"
     teachers:
       - person_id: esther-ekhart
         role: "docent (meditatie & zenuwstelsel); EkhartYoga-oprichter"

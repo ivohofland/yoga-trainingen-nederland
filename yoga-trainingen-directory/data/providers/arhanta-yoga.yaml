@@ -22,7 +22,7 @@ registrations:
     verified_in_register: "yes"
     source: ya-register-2026-06
 depth: listed
-last_verified: "2026-06-12"
+last_verified: "2026-12-18"
 sources:
   - id: site-2026-06
     type: website
@@ -58,6 +58,33 @@ sources:
         de gezochte rij"
     captured: "2026-06-12"
     local_snapshot: data/archives/arhanta-yoga/crkbo-register-2026-06-2026-07-14.pdf
+  - id: site-2026-12
+    type: website
+    url: https://www.arhantayoga.nl/yoga-opleiding-nederland/
+    public_archive:
+      kind: archived
+      url: https://archive.ph/3QAnz
+    captured: "2026-12-18"
+    note: >
+      WAYBACK-EXCLUSIE (domeinbreed, zie site-2026-06): publieke kopie alleen
+      via archive.today, gemaakt op 2026-12-19. Geheel herschreven
+      opleidingspagina ("Laatst bijgewerkt: 7 december 2026"): prijs per
+      kamertype, vier startdata voor 2027, examenvorm.
+    local_snapshot: data/archives/arhanta-yoga/site-2026-12-2026-12-18.pdf
+  - id: data-2026-12
+    type: website
+    url: https://www.arhantayoga.nl/overzicht-data-yoga-opleidingen/
+    public_archive:
+      kind: archived
+      url: https://archive.ph/GBi3X
+    captured: "2026-12-18"
+    note: >
+      WAYBACK-EXCLUSIE (domeinbreed, zie site-2026-06): publieke kopie alleen
+      via archive.today, gemaakt op 2026-12-19. Overzicht van data en kosten.
+      TWEE PAGINA'S, TWEE DATA: hier begint de meigroep op 17 mei (t/m 6 juni
+      2027), op de opleidingspagina op 10 mei (t/m 30 mei 2027). De overige drie
+      data en de prijzen zijn gelijk.
+    local_snapshot: data/archives/arhanta-yoga/data-2026-12-2026-12-18.pdf
 
 programs:
   - id: 200-hatha-residentieel
@@ -90,16 +117,26 @@ programs:
       duration_months_min: 1
       language: en
     price:
-      amount_eur: 3250
+      amount_eur: 3550
       variants:
-        - { label: "slaapzaal (4-7 bedden)", amount_eur: 3250 }
-        - { label: "tweepersoonskamer", amount_eur: 3650 }
-        - { label: "eenpersoonskamer", amount_eur: 4150 }
+        - label: "slaapzaal (4-7 bedden)"
+          amount_eur: 3550
+        - label: "tweepersoonskamer"
+          amount_eur: 3950
+        - label: "eenpersoonskamer"
+          amount_eur: 4450
+        - label: "vroegboek slaapzaal (eerste 10 inschrijvingen per datum)"
+          amount_eur: 3250
       vat: unknown
-      published: "yes"
+      published: yes
       includes: "accommodatie, 3 maaltijden per dag, cursusmateriaal"
-      note: "vroegboekkorting €300 voor eerste 10 inschrijvingen"
-      source: site-2026-06
+      note: >
+        Vroegboekkorting €300 voor de eerste tien inschrijvingen per datum.
+        PRIJS BEWOGEN: de capture van 2026-07-14 noemt voor de data van 2026
+        regulier €3250 / €3650 / €4150 (vroegboek €2950 / €3350 / €3850); voor
+        2027 is elk kamertype €300 duurder. De oude basisprijs staat per cohort
+        in `price_at_time`.
+      source: site-2026-12
     hours_claimed:
       total: 200
       contact: null
@@ -109,7 +146,10 @@ programs:
       contact_published: not_published
       source: site-2026-06
     assessment_described:
-      exists: not_published
+      exists: yes
+      final: yes
+      quote: "Bij Arhanta bestaat dat uit een praktijkexamen lesgeven en een
+        theorietoets."
     track_record:
       first_seen_year: 2010
       source: ya-register-2026-06
@@ -123,8 +163,47 @@ programs:
         end: "2026-08"
         status: announced
         source: site-2026-06
+        price_at_time:
+          amount_eur: 3250
+          vat: unknown
+        note: >
+          13 juli - 2 augustus 2026. Niet als gedraaid vastgelegd: wij vonden
+          geen pagina die zegt dat deze editie heeft plaatsgevonden (§8).
       - id: c-2026-08
         start: "2026-08"
         end: "2026-08"
         status: announced
         source: site-2026-06
+        price_at_time:
+          amount_eur: 3250
+          vat: unknown
+        note: >
+          10 - 30 augustus 2026. Niet als gedraaid vastgelegd: wij vonden geen
+          pagina die zegt dat deze editie heeft plaatsgevonden (§8).
+      - id: c-2027-03
+        start: "2027-03"
+        end: "2027-04"
+        status: announced
+        source: site-2026-12
+        note: "29 maart - 18 april 2027."
+      - id: c-2027-05
+        start: "2027-05"
+        status: announced
+        source: site-2026-12
+        note: >
+          10 - 30 mei 2027 volgens de opleidingspagina; de datapagina
+          (data-2026-12) noemt voor deze groep 17 mei - 6 juni 2027. Beide staan
+          online; welke geldt is niet vast te stellen, dus geen einddatum
+          (v0.16).
+      - id: c-2027-08
+        start: "2027-08"
+        end: "2027-08"
+        status: announced
+        source: site-2026-12
+        note: "2 - 22 augustus 2027."
+      - id: c-2027-08-30
+        start: "2027-08"
+        end: "2027-09"
+        status: announced
+        source: site-2026-12
+        note: "30 augustus - 19 september 2027."

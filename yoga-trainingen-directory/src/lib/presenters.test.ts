@@ -10,6 +10,7 @@ import {
   cohortLabel,
   nextCohortLabel,
   toProviderView,
+  priceVariantCount,
   type KeyValueRow,
 } from "./presenters";
 import { pphQuad, priceAmountIsOurGap, priceQuad } from "./rules";
@@ -433,7 +434,8 @@ test("PPH: every caveat string in strings.ts is reachable", () => {
   // nobody maintains and nobody reads. Each must be produced by some row.
   //
   // "REACHABLE" MEANS REACHABLE BY THE RULE — not "happens to be hit by today's corpus".
-  // Three of the four are produced by real records. The fourth, `pphPriceNotInRecord`, is
+  // Two of the four are produced by real records. `pphHoursNotInRecord` is constructed below
+  // for the same reason as `pphPriceNotInRecord`, which is
   // the copy for a programme that publishes a price whose amount we do not hold: five
   // records were once that shape, and none is today — all five have been researched,
   // sourced, archived and their amounts extracted. The string is NOT dead copy; it is the
@@ -455,8 +457,20 @@ test("PPH: every caveat string in strings.ts is reachable", () => {
   assert.ok(!/publiceert geen/.test(gapRow.pphCaveat!),
     "the caveat accuses a school that DOES publish its price of publishing none");
 
+  // The HOURS gap, constructed for the same reason. de Blikopener was the last record whose
+  // contact hours were `unknown`; its "Uren opleiding" page was captured on 2026-12-18, so no
+  // record is in this state today — and the rule must still hold for the next one that is.
+  const hoursBase = providers.find((p) => p.id === "dru-yoga")!;
+  const hoursGap: Program = {
+    ...hoursBase.programs[0],
+    hours_claimed: { ...hoursBase.programs[0].hours_claimed, contact: null, contact_published: "unknown" },
+  };
+  const hoursRow = toListingRows([{ ...hoursBase, programs: [hoursGap] }], NOW)[0];
+  assert.equal(hoursRow.pphState, "unknown", "contact hours we have not investigated are OUR gap");
+
   const shown = new Set(
-    toListingRows([...providers, gapProvider], NOW).map((r) => r.pphCaveat).filter(Boolean),
+    [...toListingRows([...providers, gapProvider], NOW), hoursRow]
+      .map((r) => r.pphCaveat).filter(Boolean),
   );
   for (const key of [
     "pphPriceNotPublished",
@@ -918,19 +932,19 @@ test("RENDER: Wahé's 500 stays THEIRS — no “onze optelling” row is invent
 });
 
 test("RENDER: the path cost is a row of ITS OWN, muted, uncited — and only where there is a gate", () => {
-  // de Yogaschool. The Prijs row is THEIRS (€ 1.530 / studiejaar, cited). The Totaalprijs row
-  // is OURS (± € 4.590, 3 × € 1.530). And the row this test is about is also ours, and it is
-  // the one the reader actually came for: € 6.180 to qualify, because you may not start the
+  // de Yogaschool. The Prijs row is THEIRS (€ 1.590 / studiejaar, cited). The Totaalprijs row
+  // is OURS (± € 4.770, 3 × € 1.590). And the row this test is about is also ours, and it is
+  // the one the reader actually came for: € 6.360 to qualify, because you may not start the
   // Docentenopleiding without first buying the Basisopleiding.
   const p = providers.find((prov) => prov.id === "de-yogaschool-enschede")!;
   const docent = toProviderView(p).programs.find((v) => v.id === "docentenopleiding-raja")!;
 
   const path = docent.rows.find((r) => r.label === nl.rowTotalPathCost)!;
-  assert.ok(path, "the gated programme shows no path cost — the reader is told € 4.590 and nothing else");
+  assert.ok(path, "the gated programme shows no path cost — the reader is told € 4.770 and nothing else");
   assert.equal(path.state, "yes");
-  assert.match(path.value ?? "", /6\.180/, "€ 4.590 + € 1.590");
+  assert.match(path.value ?? "", /6\.360/, "€ 4.770 + € 1.590");
   assert.equal(path.derived, true,
-    "unflagged, the page paints € 6.180 in de Yogaschool's own fact ink — a figure they never published");
+    "unflagged, the page paints € 6.360 in de Yogaschool's own fact ink — a figure they never published");
   assert.equal(path.source, undefined,
     "our arithmetic carries a citation; it cites no page of theirs — the parts carry the citations");
   assert.match(path.note ?? "", /Basisopleiding/, "the working must say what was added, and for how much");
@@ -944,7 +958,7 @@ test("RENDER: the path cost is a row of ITS OWN, muted, uncited — and only whe
 
   // The three-link chain, on the other programme.
   const meester = toProviderView(p).programs.find((v) => v.id === "meesteropleiding-raja")!;
-  assert.match(meester.rows.find((r) => r.label === nl.rowTotalPathCost)?.value ?? "", /10\.770/);
+  assert.match(meester.rows.find((r) => r.label === nl.rowTotalPathCost)?.value ?? "", /11\.130/);
 });
 
 test("RENDER: a programme with nothing to buy first shows NO path-cost row", () => {
@@ -982,7 +996,7 @@ test("RENDER: `derived` is on the SIX derived figures and on NOTHING else", () =
   // corpus publishes — and it carried no flag, so it went through <Quad> in FACT INK, one row
   // under a Prijs row and an Urenuitsplitsing row that really are theirs and that carry the
   // citations to prove it. On de Yogaschool it is our arithmetic OVER our arithmetic:
-  // (3 × € 1.530) ÷ 360, in the school's own colours.
+  // (3 × € 1.590) ÷ 360, in the school's own colours.
   //
   // THE SCHEDULE CEILING AND THE DISCONNECT ARE THE FIFTH AND SIXTH (v0.12). Both are OUR
   // arithmetic over the school's own published session times — a strict upper bound summed
@@ -1155,6 +1169,7 @@ test("RECORD: an announced cohort is never labelled as one that ran — on the r
   // constructible at all, and this test pins the one function that writes it.
   let announced = 0;
   let ran = 0;
+  let started = 0;
   let cancelled = 0;
   for (const p of providers) {
     for (const prog of toProviderView(p).programs) {
@@ -1174,6 +1189,13 @@ test("RECORD: an announced cohort is never labelled as one that ran — on the r
           assert.match(c.label, /gedraaid/, `${where}: confirmed to have run, and the label does not say so`);
           ran++;
         }
+        if (c.status === "started") {
+          // v0.16: begun is not completed — the label says it started, never that it ran.
+          assert.match(c.label, /gestart/, `${where}: started, and the label does not say so`);
+          assert.doesNotMatch(c.label, /gedraaid|aangekondigd/,
+            `${where}: a cohort that only STARTED, presented as one that ran or as an announcement`);
+          started++;
+        }
         if (c.status === "cancelled") cancelled++;
         // The date is still there — the status replaces nothing.
         assert.ok(c.label.includes(formatMonth(c.start.slice(0, 7))), `${where}: the label lost its date`);
@@ -1184,7 +1206,8 @@ test("RECORD: an announced cohort is never labelled as one that ran — on the r
   // "gedraaid" assertions vacuous, and an all-ran one the reverse.
   assert.ok(announced > 0, "no announced cohort on any record page — the trap direction is untested");
   assert.ok(ran > 0, "no confirmed_ran cohort any more — the branch that says 'this really happened' is dead");
-  assert.ok(announced + ran + cancelled > 0);
+  assert.ok(started > 0, "no started cohort any more — the v0.16 branch is untested");
+  assert.ok(announced + ran + started + cancelled > 0);
 });
 
 test("RECORD: the bundle delta says which SIDE of the sum the package price is on", () => {
@@ -2070,7 +2093,7 @@ test("TYPE: a total cannot be ours without its working, or theirs with one", () 
   // `{ value }` and ignores `derived` prints our multiplication as de Blikopener's price.
   // `working` now exists ONLY on `kind: "computed"`, and is REQUIRED there.
 
-  const theirs: TotalPrice = { kind: "published", value: 2495 };
+  const theirs: TotalPrice = { kind: "published", value: 2750 };
   const ourSum: TotalPrice = { kind: "computed", value: 5160, working: "onze berekening: 4 × € 1.290" };
   assert.equal(ourWorking(theirs), null, "a school's own figure has no working — that is the whole signal");
   assert.equal(ourWorking(ourSum), "onze berekening: 4 × € 1.290");
@@ -2080,10 +2103,10 @@ test("TYPE: a total cannot be ours without its working, or theirs with one", () 
   // @ts-expect-error `working` is required on the computed variant
   const noWorking: TotalPrice = { kind: "computed", value: 5160 };
 
-  // THEIR PUBLISHED FIGURE, WEARING OUR WORKING. Wahé states € 2.495 on the page we cite;
+  // THEIR PUBLISHED FIGURE, WEARING OUR WORKING. Wahé states € 2.750 on the page we cite;
   // dressing it as our arithmetic strips them of a statement they made.
   // @ts-expect-error the published variant has no `working` key
-  const forged: TotalPrice = { kind: "published", value: 2495, working: "onze berekening: …" };
+  const forged: TotalPrice = { kind: "published", value: 2750, working: "onze berekening: …" };
 
   // AND THE HOURS, THE SAME WAY (v0.6).
   // @ts-expect-error `working` is required on the computed variant
@@ -2141,7 +2164,7 @@ test("LISTING: the derived whole-course total reaches the Prijs cell — as OURS
   // ...and a school that publishes a whole-course total gets NO second line. Printing their own
   // number twice, once under "onze berekening", would relabel their published price as our sum.
   const wahe = row("wahe", "200-vinyasa-ayurveda");
-  assert.match(wahe.priceDisplay ?? "", /2\.495/);
+  assert.match(wahe.priceDisplay ?? "", /2\.750/);
   assert.equal(wahe.priceDerivedTotal, null,
     "a school's PUBLISHED total was given a second line labelled as our arithmetic — v0.5's error, backwards");
 });
@@ -2177,9 +2200,9 @@ test("LISTING: exactly the programmes whose total is OURS carry a derived line �
   assert.equal(ours, 6,
     "the number of totals rendered as OUR arithmetic changed: adhouna/200-yin-xl, de-blikopener x2, " +
     "de-yogaschool-enschede x2, samsara/4jarige-allround-500");
-  // 56 since 2026-12-19: three programmes gained a
-  // published price (yogatreat, queno cyt200-yin, yoga-centrum-oosterwold 200-yin).
-  assert.equal(theirs, 56, "the number of totals rendered as the schools' own published figures changed");
+  // 57 since 2026-12-19: wahe/150-yin-lunar publishes a price our record had missed, and three
+  // programmes gained a published price (yogatreat, queno cyt200-yin, yoga-centrum-oosterwold 200-yin).
+  assert.equal(theirs, 57, "the number of totals rendered as the schools' own published figures changed");
 });
 
 test("LISTING: the €/contactuur is rendered as OURS, with its working, on every row that has one", () => {
@@ -2335,4 +2358,43 @@ test("record: a schedule with NO total at all → ceiling row present, disconnec
   assert.equal(rows.some((r) => r.label === nl.rowScheduleCeiling), true);
   assert.equal(rows.some((r) => r.label === nl.rowHoursDisconnect), false,
     "totalHours() is no_total with no total/contact/self_study at all, so hoursDisconnect is no_comparison");
+});
+
+test("COHORT: a STARTED cohort is labelled as started and never offered as the next start (v0.16)", () => {
+  // Begun is not completed. "bevestigd gedraaid" on a training still mid-way states
+  // something no page said; and a cohort that has begun can no longer be joined, so it
+  // is not the eerstvolgende start either.
+  const label = cohortLabel(cohort("s", "2026-09", "started"));
+  assert.match(label, /gestart/);
+  assert.doesNotMatch(label, /gedraaid|aangekondigd/);
+  const next = nextOf([cohort("s", "2026-07", "started"), cohort("a", "2026-10", "announced")]);
+  assert.equal(next?.status, "announced");
+  assert.equal(next?.start, "2026-10");
+  assert.equal(nextOf([cohort("s", "2026-07", "started")]), null);
+});
+
+test("PRICE: the variant count counts the base price once, whichever way variants are listed", () => {
+  // Alternatives beside the base: base + 2 = 3 tariffs.
+  assert.equal(priceVariantCount(3115, [{ amount_eur: 2650 }, { amount_eur: 3400 }]), 3);
+  // Full table with the base among them (Heart of Connection: €1.800 / €1.950): 2, not 3.
+  assert.equal(priceVariantCount(1950, [{ amount_eur: 1800 }, { amount_eur: 1950 }]), 2);
+  assert.equal(priceVariantCount(1950, []), 1);
+  assert.equal(priceVariantCount(1950, undefined), 1);
+  // And on the real listing: no programme claims more tariffs than it has distinct amounts + base.
+  for (const p of providers) {
+    for (const prog of p.programs) {
+      const pr = prog.price;
+      if (pr.amount_eur == null || !pr.variants?.length) continue;
+      const distinct = new Set([pr.amount_eur, ...pr.variants.map((v) => v.amount_eur)]).size;
+      const row = toListingRows([p], NOW).find((r) => r.programId === prog.id)!;
+      const m = row.priceDisplay?.match(/(\d+) varianten/);
+      const shown = m ? Number(m[1]) : 1;
+      assert.ok(shown <= pr.variants.length + 1 && shown >= distinct,
+        `${p.id}/${prog.id}: shows ${shown} tariffs for ${distinct} distinct amounts`);
+    }
+  }
+  const hoc = providers.find((p) => p.id === "heart-of-connection")!;
+  const yin = toListingRows([hoc], NOW).find((r) => r.priceDisplay?.includes("1.950"));
+  assert.ok(yin, "heart-of-connection Yin row not found");
+  assert.match(yin!.priceDisplay!, /2 varianten/);
 });
