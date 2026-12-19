@@ -231,14 +231,14 @@ programs:
       - id: hatha-2025-08
         start: "2025-08"
         end: "2026-06"
-        status: confirmed_ran
+        status: started
         source: ya-register-2026-06
         language: en
         note: "YA-register: 30 aug 2025 - 28 jun 2026 (Hatha & Tantra focus); loopt."
       - id: hatha-2026-02
         start: "2026-02"
         end: "2027-01"
-        status: confirmed_ran
+        status: started
         source: ya-register-2026-06
         language: nl
         note: "YA-register: 7 feb 2026 - 10 jan 2027; gestart (feb 2026)."
