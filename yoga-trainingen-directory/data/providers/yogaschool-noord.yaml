@@ -54,7 +54,7 @@ founded_year:
   note: "De Vinyasa-opleiding is in 2017 ontwikkeld (Esther van Voorst + Sina
     Kaden); oprichtingsjaar van de studio zelf niet apart geverifieerd."
 depth: listed
-last_verified: "2026-06-28"
+last_verified: "2026-12-19"
 sources:
   - id: site-vinyasa-2026-06
     type: website
@@ -135,6 +135,16 @@ sources:
       (Instellingenregister). Register zonder permalink; bewijs is de gefilterde
       snapshot; Wayback overgeslagen voor crkbo.nl/Register/*.
     local_snapshot: data/archives/yogaschool-noord/crkbo-register-2026-06-2026-06-28.pdf
+  - id: site-vinyasa-2026-12
+    type: website
+    url: https://www.yogaschoolnoord.nl/vinyasa-yoga-opleiding
+    public_archive:
+      kind: not_yet
+    captured: "2026-12-19"
+    local_snapshot: data/archives/yogaschool-noord/site-vinyasa-2026-12-2026-12-19.pdf
+    note: >
+      Hercapture: data en prijzen van de editie 2026-2027 ongewijzigd. Nog geen
+      data voor een volgende editie.
 
 programs:
   - id: 200-vinyasa
@@ -185,7 +195,7 @@ programs:
       published: yes
       note: "Early bird €2997 (tot 1 aug 2026), daarna €3497. 'Vrijgesteld van BTW
         door CRKBO' → exempt_crkbo."
-      source: site-vinyasa-2026-06
+      source: site-vinyasa-2026-12
     hours_claimed:
       total: 200
       contact: null
@@ -221,13 +231,14 @@ programs:
         start: "2026-10"
         end: "2027-05"
         status: announced
-        source: site-vinyasa-2026-06
+        source: site-vinyasa-2026-12
         language: nl
         lead_teachers: [ esther-van-voorst ]
         note: >
           8 weekenden: 23-25 okt, 20-22 nov, 18-20 dec 2026, 15-17 jan, 19-21
           feb, 26-28 mrt, 23-25 apr, 14-16 mei 2027 (YSN NDSM Amsterdam). Early
-          bird tot 1 aug 2026.
+          bird tot 1 aug 2026. Niet als gedraaid vastgelegd: wij vonden geen
+          pagina die zegt dat deze editie heeft plaatsgevonden (§8).
     teachers:
       - person_id: esther-van-voorst
         role: "founder / hoofddocent"
