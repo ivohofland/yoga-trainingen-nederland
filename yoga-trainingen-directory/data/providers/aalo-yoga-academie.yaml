@@ -23,7 +23,7 @@ registrations:
     verified_in_register: "yes"
     source: ya-register-2026-06
 depth: listed
-last_verified: "2026-06-13"
+last_verified: "2026-12-19"
 sources:
   - id: site-2026-06
     type: website
@@ -75,6 +75,27 @@ sources:
     public_archive:
       kind: archived
       url: https://web.archive.org/web/20260712070739/https://www.aalo.nl/yoga-academie/yin-yoga-teacher-training-ryt-200/
+  - id: site-yin-yang-2026-12
+    type: website
+    url: https://www.aalo.nl/yoga-academie/yin-yang-yoga-teacher-training-ryt-200/
+    public_archive:
+      kind: not_yet
+    captured: "2026-12-19"
+    local_snapshot: data/archives/aalo-yoga-academie/site-yin-yang-2026-12-2026-12-19.pdf
+    note: >
+      Yin/Yang RYT-200: nieuwe startdata en locaties voor 2027. Prijzen
+      ongewijzigd: € 2.988,- / € 2.838,60 met 5% korting / 12 × € 249,-,
+      examengeld € 553,-. Geen btw-vermelding.
+  - id: site-yin-2026-12
+    type: website
+    url: https://www.aalo.nl/yoga-academie/yin-yoga-teacher-training-ryt-200/
+    public_archive:
+      kind: not_yet
+    captured: "2026-12-19"
+    local_snapshot: data/archives/aalo-yoga-academie/site-yin-2026-12-2026-12-19.pdf
+    note: >
+      Yin RYT-200: nieuwe startdata en locaties voor 2027. Prijzen ongewijzigd,
+      examengeld € 435,-. Geen btw-vermelding.
 
 programs:
   - id: yin-yang-ryt200
@@ -122,7 +143,7 @@ programs:
         2.988,-). Examengeld € 553,- komt daar bovenop. De overzichtspagina
         (site-2026-06) noemt geen enkel bedrag; die citeren wij hier dus niet
         meer."
-      source: site-yin-yang-2026-07
+      source: site-yin-yang-2026-12
     hours_claimed:
       total: 200
       contact: null
@@ -157,6 +178,21 @@ programs:
       first_seen_year: 2015
       source: ya-register-2026-06
       note: "AALO afficheert 'Feedback Company 8.8' studentbeoordeling als marketing"
+    cohorts:
+      - id: yin-yang-2027-05
+        start: "2027-05"
+        status: announced
+        source: site-yin-yang-2026-12
+        language: nl
+        note: >
+          Start van de eerste opleiding in het pakket (Yang yoga 1 - Power
+          yoga): 8 mei 2027, Amsterdam. De vier modules zijn los gepland.
+      - id: yin-yang-2027-09
+        start: "2027-09"
+        status: announced
+        source: site-yin-yang-2026-12
+        language: nl
+        note: "Start van Yang yoga 1 - Power yoga: 18 september 2027, Utrecht."
 
   - id: yin-ryt200
     name: "Yin Yoga Teacher Training (RYT-200)"
@@ -194,7 +230,7 @@ programs:
         examengeld is hier € 435,-, tegen € 553,- bij de Yin/Yang-training:
         hetzelfde lesgeld, verschillende verplichte meerkosten. De
         overzichtspagina (site-2026-06) noemt geen enkel bedrag."
-      source: site-yin-2026-07
+      source: site-yin-2026-12
     hours_claimed:
       total: 200
       contact: null
@@ -217,3 +253,19 @@ programs:
       source: site-2026-06
     assessment_described:
       exists: not_published
+    cohorts:
+      - id: yin-2027-02
+        start: "2027-02"
+        status: announced
+        source: site-yin-2026-12
+        language: nl
+        note: >
+          Start van de eerste opleiding in het pakket (Yin yoga 1 - Het fysieke
+          lichaam): 6 februari 2027, Amsterdam. De vier modules zijn los
+          gepland.
+      - id: yin-2027-09
+        start: "2027-09"
+        status: announced
+        source: site-yin-2026-12
+        language: nl
+        note: "Start van Yin yoga 1: 17 september 2027, Utrecht."
