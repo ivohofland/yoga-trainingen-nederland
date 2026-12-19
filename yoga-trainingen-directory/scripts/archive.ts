@@ -136,6 +136,38 @@ async function applyRegisterFilter(
 }
 
 /**
+ * The digest of a file AS IT IS ON DISK, checked against what we meant to write.
+ *
+ * A published `.sha256` claims one thing: this hash proves the body on disk is unaltered.
+ * The bodies are gitignored, so the hash is the only part that ships. Hashing the string or
+ * buffer in memory attests to what we MEANT to write instead.
+ *
+ * READING IT BACK IS NOT ENOUGH ON ITS OWN. A short write whose sidecar disagrees with it is
+ * caught loudly by the sync's Rule 1. Hash only the file and they AGREE: a truncated capture
+ * ships under a receipt that fits it, and the sync cannot catch a body that agrees with its
+ * own receipt. So the disk read is the CHECK and `expected` is what it is checked against.
+ *
+ * WHAT THIS DOES NOT PROVE: that the bytes reached the physical disk. The read usually comes
+ * from the OS cache. It catches a truncated or altered file, not a later hardware failure.
+ *
+ * It reads and compares; it does NOT write.
+ * See docs/superpowers/specs/2026-08-06-hash-the-artifact-design.md.
+ */
+export function verifiedDigest(file: string, expected: Buffer | string): string {
+  const landed = sha256(fs.readFileSync(file));
+  if (landed !== sha256(expected)) {
+    // Says only what holds in every case. On a same-day --force an OLDER sidecar and an older
+    // record may still point at this name, so "nothing refers to this file" would be false.
+    throw new Error(
+      `de weggeschreven ${path.basename(file)} is niet wat we vastlegden. Er is GEEN nieuwe ` +
+        ".sha256 geschreven en het record is niet bijgewerkt: dit bestand is geen bewijs. " +
+        "Draai hetzelfde commando opnieuw",
+    );
+  }
+  return landed;
+}
+
+/**
  * Hash whatever this capture actually produced, and return the artifact the record should
  * name. Split out of `saveLocalCopy` so it is testable without a browser — the same move
  * #10 made for `captureNode`: the decision comes out, the Playwright IO stays in the caller.
@@ -147,8 +179,15 @@ async function applyRegisterFilter(
  */
 export function finishCapture(base: string, html: string): string {
   const name = path.basename(base);
+  // COMPUTED BEFORE THE SIDECAR IS WRITTEN, and that ordering is load-bearing: a throw here
+  // must leave no new .sha256 behind, so a fresh body we cannot vouch for is an orphan the
+  // sync SKIPS (issue #7). `html` is no longer the thing we hash; it is what we CHECK AGAINST.
+  const htmlDigest = verifiedDigest(`${base}.html`, html);
   const hashes = [
-    `${sha256(html)}  ${name}.html`,
+    `${htmlDigest}  ${name}.html`,
+    // .pdf and .png are hashed from disk with NO comparison, and that is a boundary rather than
+    // an oversight: Playwright writes them straight to a path, so nobody holds a second witness
+    // to check a round-trip against.
     fs.existsSync(`${base}.pdf`) ? `${sha256(fs.readFileSync(`${base}.pdf`))}  ${name}.pdf` : null,
     fs.existsSync(`${base}.png`) ? `${sha256(fs.readFileSync(`${base}.png`))}  ${name}.png` : null,
   ].filter(Boolean);
