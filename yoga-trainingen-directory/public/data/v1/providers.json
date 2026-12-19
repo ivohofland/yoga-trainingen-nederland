@@ -13731,11 +13731,12 @@
           "type": "website",
           "url": "https://yoga-academie.nl/.cm4all/uproc.php/0/YAN_datakosten.pdf",
           "public_archive": {
-            "kind": "not_yet"
+            "kind": "archived",
+            "url": "https://web.archive.org/web/20260714093940/https://yoga-academie.nl/.cm4all/mediadb/YAN_datakosten.pdf"
           },
           "local_snapshot": "data/archives/yoga-academie-nederland/datakosten-pdf-2026-12-2026-12-19.pdf",
           "captured": "2026-12-19",
-          "note": "Hercapture: tekst ongewijzigd ten opzichte van juli 2026. Alle prijzen gelijk; \"op dit moment zijn er geen data gepland voor nieuwe groepen\".\n"
+          "note": "Hercapture: tekst ongewijzigd ten opzichte van juli 2026. Alle prijzen gelijk; \"op dit moment zijn er geen data gepland voor nieuwe groepen\". De publieke kopie is die van 14 juli 2026: het bestand van 19 december is daar byte voor byte gelijk aan (zelfde SHA-256).\n"
         }
       ],
       "depth": "listed",
