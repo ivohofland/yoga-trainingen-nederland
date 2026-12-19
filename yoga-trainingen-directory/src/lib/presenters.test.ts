@@ -2177,7 +2177,9 @@ test("LISTING: exactly the programmes whose total is OURS carry a derived line â
   assert.equal(ours, 6,
     "the number of totals rendered as OUR arithmetic changed: adhouna/200-yin-xl, de-blikopener x2, " +
     "de-yogaschool-enschede x2, samsara/4jarige-allround-500");
-  assert.equal(theirs, 53, "the number of totals rendered as the schools' own published figures changed");
+  // 56 since 2026-12-19: three programmes gained a
+  // published price (yogatreat, queno cyt200-yin, yoga-centrum-oosterwold 200-yin).
+  assert.equal(theirs, 56, "the number of totals rendered as the schools' own published figures changed");
 });
 
 test("LISTING: the â‚¬/contactuur is rendered as OURS, with its working, on every row that has one", () => {
