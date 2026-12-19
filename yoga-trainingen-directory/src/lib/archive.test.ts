@@ -5,7 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
 import { parseDocument } from "yaml";
-import { captureNode, finishCapture, verifiedDigest, type CaptureDeps, type Capture } from "../../scripts/archive";
+import { captureNode, finishCapture, saveDirectFile, verifiedDigest, type CaptureDeps, type Capture } from "../../scripts/archive";
 
 /** A source-like node from YAML text. A provider's is an item in `sources[]`;
  *  a reference's IS the document root — both are a YAMLMap, which is the point. */
@@ -546,4 +546,25 @@ test("DIGEST: what LANDED disagreeing with what we meant to write is a throw, no
     /niet wat we vastlegden/,
     "a body that is not what we captured must never be given a receipt",
   );
+});
+
+test("DIRECT: a downloaded file's receipt is the hash of the file on disk", async () => {
+  // WHAT THIS DOES NOT PROVE: with only the fetch injected, the write cannot be made to land
+  // short, so this shows saveDirectFile's receipt is right on a healthy write, not that the
+  // throw fires from here. The throw is pinned by "DIGEST: what LANDED disagreeing…".
+  const archiveDir = fs.mkdtempSync(path.join(os.tmpdir(), "direct-"));
+  const brochure = Buffer.from("%PDF-1.4 de brochure zoals hij gedownload werd");
+  const fetchImpl = (async () => new Response(brochure, { status: 200 })) as unknown as typeof fetch;
+
+  await saveDirectFile("testco", "tarieven", "https://example.test/tarieven.pdf", { fetchImpl, archiveDir });
+
+  // Found by extension, not by name: the capture carries today's date, and a test rebuilding
+  // that string would be one midnight away from failing for no reason.
+  const dir = path.join(archiveDir, "testco");
+  const pdf = fs.readdirSync(dir).find((f) => f.endsWith(".pdf"))!;
+  const sidecar = fs.readdirSync(dir).find((f) => f.endsWith(".sha256"))!;
+  const [hash, named] = fs.readFileSync(path.join(dir, sidecar), "utf8").trim().split(/\s+/);
+
+  assert.equal(named, pdf, "the receipt must name the file sitting beside it");
+  assert.equal(hash, crypto.createHash("sha256").update(fs.readFileSync(path.join(dir, pdf))).digest("hex"));
 });

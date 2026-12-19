@@ -91,28 +91,41 @@ function isDirectFileUrl(url: string): boolean {
   }
 }
 
+/** Injected so a test can drive this without the network and, more importantly, without
+ *  writing into the real evidence tree: ARCHIVE_DIR is derived from process.cwd(). */
+export interface DirectFileDeps {
+  fetchImpl: typeof fetch;
+  archiveDir: string;
+}
+
 /** Haalt een binair bestand (bijv. PDF-brochure) rechtstreeks op via fetch en
  *  bewaart het + SHA-256. Geen HTML-kopie: het bestand is zelf het bewijs.
  *  Retourneert het relatieve pad naar de bewaarde kopie. */
-async function saveDirectFile(
+export async function saveDirectFile(
   providerId: string,
   sourceId: string,
   url: string,
+  deps: DirectFileDeps = { fetchImpl: fetch, archiveDir: ARCHIVE_DIR },
 ): Promise<string> {
-  const dir = path.join(ARCHIVE_DIR, providerId);
+  const dir = path.join(deps.archiveDir, providerId);
   fs.mkdirSync(dir, { recursive: true });
   const ext = (path.extname(new URL(url).pathname) || ".pdf").toLowerCase();
   const base = path.join(dir, `${sourceId}-${today}`);
 
   // User-Agent meesturen: sommige servers weigeren de standaard-fetch-UA.
-  const res = await fetch(url, {
+  const res = await deps.fetchImpl(url, {
     redirect: "follow",
     headers: { "User-Agent": "Mozilla/5.0 (yoga-trainingen archiveerscript)" },
   });
   if (!res.ok) throw new Error(`HTTP ${res.status} bij ophalen van ${url}`);
   const buf = Buffer.from(await res.arrayBuffer());
   fs.writeFileSync(`${base}${ext}`, buf);
-  fs.writeFileSync(`${base}.sha256`, `${sha256(buf)}  ${path.basename(base)}${ext}\n`);
+  // Same rule as the .html: the receipt attests to the FILE, checked against the buffer we
+  // fetched — see verifiedDigest.
+  fs.writeFileSync(
+    `${base}.sha256`,
+    `${verifiedDigest(`${base}${ext}`, buf)}  ${path.basename(base)}${ext}\n`,
+  );
 
   return path.relative(process.cwd(), `${base}${ext}`).replaceAll("\\", "/");
 }
